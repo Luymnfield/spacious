@@ -9,10 +9,11 @@ struct ToolulaCleanerApp: App {
     @StateObject private var duplicates = DuplicateStore()
     @StateObject private var startup = StartupStore()
     @StateObject private var diskMap = DiskMapStore()
+    @StateObject private var maintenance = MaintenanceStore()
     /// 界面语言 (改了之后整个界面重画, 菜单栏也跟着变)
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system
-    /// 在菜单栏显示 (剩余空间 + 快捷操作)
-    @AppStorage("menuBarExtra") private var menuBar = false
+    /// 在菜单栏显示 Spacious 品牌图标与实时状态卡片（默认开启）
+    @AppStorage("menuBarExtra") private var menuBar = true
 
     init() {
         // 端到端测试: --fake-home <临时文件夹>  把这个文件夹当成个人文件夹 (scripts/e2e.swift 用).
@@ -32,82 +33,15 @@ struct ToolulaCleanerApp: App {
             Startup.systemDirs = []
             Startup.launchctl = FakeLaunchctl.run
         }
-        // 给脚本用: ToolulaCleaner --json  扫描所有类别, 用 JSON 打印结果, 不删除任何东西
-        if CommandLine.arguments.contains("--json") {
-            let ctx = ScanContext(running: Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier)),
-                                  largeThreshold: 500_000_000, downloadsDays: 90)
-            var cats: [[String: Any]] = []
-            for k in CategoryKind.allCases where k != .largeFiles {
-                let r = Scanner.scan(k, ctx)
-                cats.append(["category": k.rawValue, "title": k.longTitle, "total": r.items.reduce(0) { $0 + $1.size },
-                             "error": r.error as Any,
-                             "items": r.items.map { i -> [String: Any] in
-                                 var d: [String: Any] = ["name": i.name, "size": i.size, "safe": i.safe, "detail": i.detail]
-                                 if let c = i.command { d["command"] = c.args; d["admin"] = c.admin } else { d["path"] = i.url.path }
-                                 if let n = i.note { d["note"] = n }
-                                 if let days = i.idleDays { d["idleDays"] = days }
-                                 return d
-                             }])
+        // 命令行模式: status / history / clean / installer / slim / optimize / --json / --report
+        if let cliResult = CLI.run(args: CommandLine.arguments) {
+            if !cliResult.stdout.isEmpty {
+                FileHandle.standardOutput.write(Data(cliResult.stdout.utf8))
             }
-            let disk = (try? URL(fileURLWithPath: "/").resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey]))
-            let out: [String: Any] = ["app": "Spacious", "date": ISO8601DateFormatter().string(from: Date()),
-                                      "disk": ["total": disk?.volumeTotalCapacity ?? 0, "free": disk?.volumeAvailableCapacityForImportantUsage ?? 0],
-                                      "categories": cats]
-            if let d = try? JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys]) {
-                FileHandle.standardOutput.write(d)
-                print()
+            if !cliResult.stderr.isEmpty {
+                FileHandle.standardError.write(Data(cliResult.stderr.utf8))
             }
-            exit(0)
-        }
-        // 命令行自测: ToolulaCleaner --report  只扫描并打印结果, 不删除任何东西
-        if CommandLine.arguments.contains("--report") {
-            let ctx = ScanContext(running: Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier)),
-                                  largeThreshold: 500_000_000, downloadsDays: 90)
-            for k in CategoryKind.allCases {
-                let start = Date()
-                let r = Scanner.scan(k, ctx)
-                let total = r.items.reduce(0) { $0 + $1.size }
-                print("\(k.longTitle): \(r.items.count) 项, \(Scanner.bytes(total)), \(String(format: "%.1f", Date().timeIntervalSince(start)))s \(r.error ?? "")")
-                for i in r.items.prefix(4) {
-                    print("    \(i.selected ? "☑" : "☐") \(i.name)  \(Scanner.bytes(i.size))  \(i.note ?? "")  safe=\(Safety.allowed(i.url, kind: k))")
-                }
-            }
-            // 卸载: 列应用 / 算大小 / 找残留
-            var t = Date()
-            let apps = Uninstaller.listApps()
-            print(String(format: "应用列表: %d 个, %.2fs", apps.count, Date().timeIntervalSince(t)))
-            t = Date()
-            let sizes = FastWalker.sizes(apps.map(\.url.path))
-            print(String(format: "应用大小: %@, %.2fs", Scanner.bytes(sizes.reduce(0, +)), Date().timeIntervalSince(t)))
-            for name in ["Google Chrome", "Claude", "Lightroom Classic"] {
-                guard let a = apps.first(where: { $0.name.contains(name) }) else { continue }
-                t = Date()
-                let l = Uninstaller.leftovers(for: a, others: apps.map(\.bundleID))
-                print(String(format: "  %@ (%@): %d 个残留, %@, %.2fs", a.name, a.bundleID, l.count,
-                             Scanner.bytes(l.reduce(0) { $0 + $1.size }), Date().timeIntervalSince(t)))
-                for i in l.prefix(6) { print("      \(i.detail) / \(i.name)  \(Scanner.bytes(i.size))  safe=\(Uninstaller.allowed(i.url, isApp: false))") }
-            }
-            t = Date()
-            let o = Uninstaller.orphans(installed: apps)
-            print(String(format: "已删除应用残留: %d 项, %@, %.2fs", o.count, Scanner.bytes(o.reduce(0) { $0 + $1.size }), Date().timeIntervalSince(t)))
-            for i in o.prefix(12) { print("      \(i.name)  \(i.detail)  \(Scanner.bytes(i.size))") }
-            t = Date()
-            let cp = AppCopies.find()
-            print(String(format: "重复的应用: %d 组, %.2fs", cp.count, Date().timeIntervalSince(t)))
-            for g in cp { print("      \(g.name): " + g.copies.map { "\($0.selected ? "☑" : "☐") \(Scanner.short($0.url))\($0.inBuildFolder ? " [编译]" : "")\($0.running ? " [运行中]" : "")" }.joined(separator: " | ")) }
-            t = Date()
-            let d = Duplicates.find(minSize: 1_000_000)
-            print(String(format: "重复文件: %d 组, 可腾出 %@, %.2fs", d.count, Scanner.bytes(d.reduce(0) { $0 + $1.wasted }), Date().timeIntervalSince(t)))
-            for g in d.prefix(5) { print("      \(g.files.count) × \(Scanner.bytes(g.size))  \(g.files.map { Scanner.short($0.url) }.joined(separator: " | "))") }
-            t = Date()
-            let s = Startup.list()
-            print(String(format: "启动项: %d 个, %.2fs", s.count, Date().timeIntervalSince(t)))
-            for i in s { print("      [\(i.scope)] \(i.disabled ? "关" : "开") \(i.running ? "运行中" : "") \(i.name) (\(i.label)) \(i.programMissing ? "程序不存在" : "")") }
-            t = Date()
-            let m = DiskMap.children(of: Scanner.home)
-            print(String(format: "空间地图 (个人文件夹): %@, %.2fs", Scanner.bytes(m.reduce(0) { $0 + $1.size }), Date().timeIntervalSince(t)))
-            for n in m.prefix(6) { print("      \(n.name)  \(Scanner.bytes(n.size))") }
-            exit(0)
+            exit(cliResult.exitCode)
         }
     }
 
@@ -121,6 +55,7 @@ struct ToolulaCleanerApp: App {
                 .environmentObject(duplicates)
                 .environmentObject(startup)
                 .environmentObject(diskMap)
+                .environmentObject(maintenance)
                 .frame(minWidth: 1040, minHeight: 560)
                 .background(WindowAccessor { WindowSetup.apply(to: $0) })
                 .background(MainWindow.Registrar())
@@ -133,8 +68,10 @@ struct ToolulaCleanerApp: App {
                     duplicates.cleaner = store
                     startup.cleaner = store
                     diskMap.cleaner = store
+                    maintenance.cleaner = store
                     SystemInfo.shared.start()
                     MemoryMonitor.shared.start()
+                    AgentUsageMonitor.shared.start()
                     store.scan(CategoryKind.quick)
                     Weekly.start(store)
                     // 调试: --section largeFiles 直接打开某一页
@@ -142,11 +79,18 @@ struct ToolulaCleanerApp: App {
                        let arg = Optional(CommandLine.arguments[i + 1]) {
                         if arg == "uninstall" { store.section = .uninstall }
                         else if arg == "appCopies" { store.section = .uninstall; uninstall.tab = .copies }
+                        else if arg == "appSlim" { store.section = .uninstall; uninstall.tab = .slim }
+                        else if arg == "maintenance" { store.section = .maintenance }
                         else if arg == "memory" { store.section = .memory }
+                        else if arg == "utilities" { store.section = .utilities }
                         else if arg == "startup" { store.section = .startup }
                         else if arg == "duplicates" { store.section = .duplicates }
                         else if arg == "diskMap" { store.section = .diskMap }
                         else if let k = CategoryKind(rawValue: arg) { store.section = .category(k) }
+                    }
+                    // 产品截图: --demo --menubar-preview 把菜单栏弹窗的内容放进一个普通窗口里 (只在演示模式下)
+                    if Demo.on && CommandLine.arguments.contains("--menubar-preview") {
+                        MenuBarPreview.show(store: store)
                     }
                     // 产品截图: 所有类别都扫描一遍, 重复文件也先找好
                     if Demo.on {
@@ -180,10 +124,22 @@ struct ToolulaCleanerApp: App {
                 Button(L("启动项")) { store.section = .startup }.keyboardShortcut("4")
                 Button(L("重复项")) { store.section = .duplicates }.keyboardShortcut("5")
                 Button(L("空间")) { store.section = .diskMap }.keyboardShortcut("6")
-                Button(L("内存")) { store.section = .memory }.keyboardShortcut("7")
+                Button(L("维护")) { store.section = .maintenance }.keyboardShortcut("7")
+                Button(L("监控")) { store.section = .memory }.keyboardShortcut("8")
+                Button(L("工具")) { store.section = .utilities }.keyboardShortcut("9")
                 Divider()
             }
         }
+
+        MenuBarExtra(isInserted: $menuBar) {
+            MenuBarContent()
+                .id(language)
+                .environment(\.locale, Locale(identifier: AppLanguage.resolved))
+                .environmentObject(store)
+        } label: {
+            MenuBarLabel()
+        }
+        .menuBarExtraStyle(.window)
     }
 }
 
@@ -199,6 +155,7 @@ enum SimulatorShutdown {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppAppearance.apply(.current)
         // 关机 / 重启时先把模拟器关掉: 开着的 iOS 模拟器会让 macOS 多等半分钟
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willPowerOffNotification, object: nil, queue: nil) { _ in
             guard SimulatorShutdown.enabled, Commands.hasSimulators else { return }
@@ -223,7 +180,7 @@ enum MainWindow {
     @discardableResult
     static func show() -> Bool {
         NSApp.unhide(nil)
-        if let w = NSApp.windows.first(where: { $0.canBecomeMain && !($0 is NSPanel) && ($0.isMiniaturized || !$0.isVisible) && $0.contentView != nil && $0.identifier?.rawValue.hasPrefix(id) == true }) {
+        if let w = NSApp.windows.first(where: { $0.canBecomeMain && !($0 is NSPanel) && $0.contentView != nil && $0.identifier?.rawValue.hasPrefix(id) == true }) {
             if w.isMiniaturized { w.deminiaturize(nil) }
             w.makeKeyAndOrderFront(nil)
             NSApp.activate()
@@ -280,5 +237,26 @@ enum AppAppearance: String, CaseIterable, Identifiable {
         case .light: NSApp.appearance = NSAppearance(named: .aqua)
         case .dark: NSApp.appearance = NSAppearance(named: .darkAqua)
         }
+    }
+}
+
+/// 截图用: 菜单栏弹窗内容的独立窗口 (只在 --demo 时可用)
+@MainActor
+enum MenuBarPreview {
+    static var window: NSWindow?
+    static func show(store: CleanerStore) {
+        let host = NSHostingView(rootView: MenuBarContent().environmentObject(store))
+        let w = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.titled, .fullSizeContentView],
+                         backing: .buffered, defer: false)
+        w.titlebarAppearsTransparent = true
+        w.titleVisibility = .hidden
+        w.title = "Spacious Menu Bar Preview"
+        w.contentView = host
+        w.setContentSize(host.fittingSize)
+        w.center()
+        w.orderFrontRegardless()
+        window = w
+        // 内容量好高度后再贴合一次
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { w.setContentSize(host.fittingSize) }
     }
 }
