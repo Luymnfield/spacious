@@ -33,12 +33,11 @@ struct UninstallView: View {
 
     var sidebar: some View {
         VStack(spacing: 0) {
-            Picker("", selection: $un.tab) {
-                Text(L("已安装 %@", "\(un.apps.count)")).tag(UninstallStore.Tab.apps)
-                Text(L("重复")).tag(UninstallStore.Tab.copies)
-                Text(L("已删除应用的残留")).tag(UninstallStore.Tab.orphans)
-            }
-            .pickerStyle(.segmented).labelsHidden()
+            TabStrip(selection: $un.tab, tabs: [
+                (UninstallStore.Tab.apps, un.apps.isEmpty ? L("已安装") : L("已安装 %@", "\(un.apps.count)"), L("已安装的应用")),
+                (UninstallStore.Tab.copies, L("重复"), L("同一个应用装了好几份")),
+                (UninstallStore.Tab.orphans, L("残留"), L("已删除应用的残留")),
+            ])
             .padding(.horizontal, 14).padding(.top, 14).padding(.bottom, 10)
 
             if un.tab == .apps {
@@ -121,7 +120,11 @@ struct UninstallView: View {
             Image(systemName: "xmark.app").font(.system(size: 48)).foregroundStyle(Color.toolula)
             Text(L("选择左边的应用")).font(.title2.weight(.semibold))
             Text(L("会找出它在资源库里留下的设置、缓存和数据，一起移到废纸篓")).foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
+        .frame(maxWidth: 420)
+        .padding(.horizontal, 32)
     }
 }
 
@@ -358,5 +361,43 @@ struct OrphanPane: View {
         } message: {
             Text(L("%@ 个文件（%@）会移到废纸篓。", "\(st.selectedCount)", "\(Scanner.bytes(st.selectedSize))"))
         }
+    }
+}
+
+/// 分页按钮: 平分宽度, 文字太长时自动缩小, 不会撑出栏外 (德文、英文都放得下)
+struct TabStrip<T: Hashable>: View {
+    @Binding var selection: T
+    /// (值, 按钮上的字, 鼠标停留时的完整说明)
+    let tabs: [(T, String, String)]
+
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(tabs.indices, id: \.self) { i in
+                let (value, title, help) = tabs[i]
+                let on = selection == value
+                Button { withAnimation(.easeOut(duration: 0.15)) { selection = value } } label: {
+                    Text(title)
+                        .font(.system(size: 12.5, weight: on ? .semibold : .regular))
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .foregroundStyle(on ? Palette.text : Palette.muted)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 26)
+                        .background {
+                            if on {
+                                RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Palette.card)
+                                    .shadow(color: .black.opacity(0.08), radius: 1.5, y: 0.5)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .focusEffectDisabled()
+                .help(help)
+                .accessibilityLabel(help)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Color.primary.opacity(0.06)))
     }
 }

@@ -1500,7 +1500,7 @@
   "zh-Hant": "記憶體",
   "ja": "メモリ",
   "ko": "메모리",
-  "de": "Speicher",
+  "de": "Arbeitsspeicher",
   "fr": "Mémoire",
   "es": "Memoria",
   "pt": "Memória",
@@ -2188,6 +2188,17 @@
   "pt": "Processos do mesmo app são somados · Processos do sistema não aparecem",
   "ru": "Процессы одной программы суммируются · Системные процессы не показаны"
  },
+ "同一个应用装了好几份": {
+  "en": "The same app installed in more than one place",
+  "zh-Hant": "同一個 App 裝了好幾份",
+  "ja": "同じアプリが複数の場所にあります",
+  "ko": "같은 앱이 여러 곳에 설치됨",
+  "de": "Dieselbe App an mehreren Orten",
+  "fr": "La même app installée à plusieurs endroits",
+  "es": "La misma app instalada en varios lugares",
+  "pt": "O mesmo app instalado em vários lugares",
+  "ru": "Одна и та же программа в нескольких местах"
+ },
  "后台程序": {
   "en": "Background process",
   "zh-Hant": "背景程式",
@@ -2551,6 +2562,17 @@
   "pt": "Comprimida",
   "ru": "Сжато"
  },
+ "已安装": {
+  "en": "Installed",
+  "zh-Hant": "已安裝",
+  "ja": "インストール済み",
+  "ko": "설치됨",
+  "de": "Installiert",
+  "fr": "Installées",
+  "es": "Instaladas",
+  "pt": "Instalados",
+  "ru": "Установлено"
+ },
  "已安装 %@": {
   "en": "Installed (%@)",
   "zh-Hant": "已安裝 %@",
@@ -2561,6 +2583,17 @@
   "es": "Instaladas (%@)",
   "pt": "Instalados (%@)",
   "ru": "Установлено (%@)"
+ },
+ "已安装的应用": {
+  "en": "Installed apps",
+  "zh-Hant": "已安裝的 App",
+  "ja": "インストール済みのアプリ",
+  "ko": "설치된 앱",
+  "de": "Installierte Apps",
+  "fr": "Apps installées",
+  "es": "Apps instaladas",
+  "pt": "Apps instalados",
+  "ru": "Установленные программы"
  },
  "已打开「%@」": {
   "en": "Turned on “%@”",
@@ -3739,6 +3772,17 @@
   "pt": "Normal",
   "ru": "Нормальная"
  },
+ "残留": {
+  "en": "Leftovers",
+  "zh-Hant": "殘留",
+  "ja": "残りファイル",
+  "ko": "잔여 파일",
+  "de": "Reste",
+  "fr": "Restes",
+  "es": "Restos",
+  "pt": "Restos",
+  "ru": "Остатки"
+ },
  "每个应用至少要留下一份": {
   "en": "Keep at least one copy of each app",
   "zh-Hant": "每個應用程式至少要留下一份",
@@ -4536,7 +4580,7 @@
   "zh-Hant": "空間",
   "ja": "容量",
   "ko": "공간",
-  "de": "Speicher",
+  "de": "Speicherplatz",
   "fr": "Espace",
   "es": "Espacio",
   "pt": "Espaço",
