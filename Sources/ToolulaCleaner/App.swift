@@ -121,7 +121,7 @@ struct ToolulaCleanerApp: App {
                 .environmentObject(duplicates)
                 .environmentObject(startup)
                 .environmentObject(diskMap)
-                .frame(minWidth: 980, minHeight: 560)
+                .frame(minWidth: 1040, minHeight: 560)
                 .background(WindowAccessor { WindowSetup.apply(to: $0) })
                 .background(MainWindow.Registrar())
                 .onAppear {
@@ -162,7 +162,7 @@ struct ToolulaCleanerApp: App {
             SystemInfo.shared.loadHardware()
         }
         .defaultSize(width: WindowSetup.size.width, height: WindowSetup.size.height)
-        .windowToolbarStyle(.unified)
+        .windowStyle(.hiddenTitleBar)
         .commands {
             CommandGroup(replacing: .newItem) {}
             CommandGroup(replacing: .help) {
@@ -171,6 +171,17 @@ struct ToolulaCleanerApp: App {
             CommandMenu(L("清理")) {
                 Button(L("全面扫描")) { store.scan(CategoryKind.full) }.keyboardShortcut("r")
                 Button(L("清理所选")) { store.requestClean(CategoryKind.allCases) }.keyboardShortcut(.delete, modifiers: .command)
+                Button(L("只勾选放心删的")) { store.selectSafeOnly() }.keyboardShortcut("e")
+            }
+            CommandGroup(after: .sidebar) {
+                Button(L("概览")) { store.section = .home }.keyboardShortcut("1")
+                Button(L("清理")) { store.section = .category(store.lastCategory) }.keyboardShortcut("2")
+                Button(L("卸载")) { store.section = .uninstall }.keyboardShortcut("3")
+                Button(L("启动项")) { store.section = .startup }.keyboardShortcut("4")
+                Button(L("重复项")) { store.section = .duplicates }.keyboardShortcut("5")
+                Button(L("空间")) { store.section = .diskMap }.keyboardShortcut("6")
+                Button(L("内存")) { store.section = .memory }.keyboardShortcut("7")
+                Divider()
             }
         }
     }
@@ -239,10 +250,6 @@ enum Toolula {
     static let website = URL(string: "https://toolula.com/")!
 }
 
-/// Toolula 的品牌绿 (取自变色龙 logo)
-extension Color {
-    static let toolula = Color(red: 0.29, green: 0.78, blue: 0.52)
-}
 
 // MARK: - 白天 / 夜间模式
 

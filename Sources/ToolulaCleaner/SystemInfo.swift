@@ -200,7 +200,7 @@ final class SystemInfo: ObservableObject {
 struct UsageBar: View {
     let fraction: Double
     var height: CGFloat? = nil     // 设了就画成圆角粗条（主页大卡片用）
-    var color: Color { fraction > 0.9 ? .red : fraction > 0.75 ? .orange : .green }
+    var color: Color { fraction > 0.9 ? Palette.clay : fraction > 0.75 ? Palette.brass : Palette.forest }
     var body: some View {
         if let h = height {
             GeometryReader { g in

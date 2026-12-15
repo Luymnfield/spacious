@@ -3,7 +3,7 @@ import SwiftUI
 
 /// 窗口固定的启动大小 (每次打开都是这个大小, 位置居中)
 enum WindowSetup {
-    static let size = NSSize(width: 1138, height: 767)
+    static let size = NSSize(width: 1220, height: 780)
 
     /// 不让系统记住上次的窗口大小, 每次都用固定大小并居中
     static func apply(to window: NSWindow) {

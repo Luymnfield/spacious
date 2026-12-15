@@ -11,64 +11,49 @@ struct HomeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 22) {
                 header
                 if !store.hasFullDiskAccess { AccessBanner() }
-                scanPanel
+                hero
+                Text(L("工具")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.muted)
+                    .padding(.top, 4).padding(.bottom, -10)
                 grid
                 HStack(alignment: .top, spacing: 16) {
                     historyBox
                     safetyBox
                 }
             }
-            .padding(36)
-            .frame(maxWidth: 1000)
+            .padding(.horizontal, 36).padding(.vertical, 30)
+            .frame(maxWidth: 1040)
             .frame(maxWidth: .infinity)
             .overlayScrollers()
         }
     }
 
     var header: some View {
-        HStack(alignment: .center, spacing: 22) {
-            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96)
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Toolula Trim").font(.system(size: 34, weight: .bold))
-                Text(L("先扫描给你看，确认了才清理，默认移到废纸篓")).foregroundStyle(.secondary)
-                Link(destination: Toolula.website) {
-                    HStack(spacing: 4) {
-                        Text(verbatim: "toolula.com")
-                        Image(systemName: "arrow.up.right").font(.caption2)
-                    }
-                }
-                .font(.callout)
-                .help(L("Toolula 官网"))
-                .accessibilityIdentifier("home-website")
+        HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("概览")).font(.system(size: 28, weight: .semibold))
                 HStack(spacing: 6) {
-                    Circle().fill(store.isScanning ? Color.orange : Color.green).frame(width: 8, height: 8)
+                    Circle().fill(store.isScanning ? Palette.brass : Palette.mint).frame(width: 7, height: 7)
                     Group {
-                        if store.isScanning { Text(L("正在扫描…")) }
+                        if store.isScanning { Text(L("正在扫描 %@…", "\(store.scanningTitle ?? "")")) }
                         else if let d = store.lastScan { Text(L("上次扫描 ")) + Text(d, style: .time) }
-                        else { Text(L("准备就绪")) }
+                        else { Text(L("先扫描给你看，确认了才清理，默认移到废纸篓")) }
                     }
-                    .font(.callout).foregroundStyle(.secondary)
+                    .font(.callout).foregroundStyle(Palette.muted)
                 }
             }
             Spacer(minLength: 20)
-            // 点电脑信息卡片 → 内存页面
+            // 电脑和内存: 点一下看内存
             Button { store.section = .memory } label: {
-                VStack(alignment: .leading, spacing: 12) {
-                    MachineBadge(large: true)
-                    HStack(spacing: 6) {
-                        Circle().fill(mem.snap.pressure.color).frame(width: 8, height: 8)
-                        Text(L("内存压力：%@", "\(mem.snap.pressure.title)")).font(.callout)
-                        Spacer()
-                        Text(L("查看内存")).font(.callout).foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
-                    }
+                HStack(spacing: 10) {
+                    Circle().fill(mem.snap.pressure.color).frame(width: 7, height: 7)
+                    Text(L("内存压力：%@", "\(mem.snap.pressure.title)")).font(.callout)
+                    Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary)
                 }
-                .padding(20)
-                .frame(width: 400)
-                .background(RoundedRectangle(cornerRadius: 16).fill(Color.primary.opacity(machineHover ? 0.07 : 0.045)))
+                .padding(.horizontal, 14).padding(.vertical, 8)
+                .card(hover: machineHover, radius: 10)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -77,27 +62,44 @@ struct HomeView: View {
         }
     }
 
-    /// 扫描结果大卡片: 可清理多少 + 一键清理
-    var scanPanel: some View {
-        HStack(alignment: .center, spacing: 24) {
-            ZStack {
-                Circle().fill(Color.toolula.opacity(0.14))
-                if store.isScanning {
-                    ProgressView().controlSize(.large)
-                } else {
-                    Image(systemName: store.junkTotal > 0 ? "sparkles" : "checkmark.seal.fill")
-                        .font(.system(size: 34, weight: .medium)).foregroundStyle(Color.toolula)
+    /// 主卡片: 一共能腾出多少 + 三档 + 一个主按钮
+    var hero: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(store.anyScanned ? L("可以腾出") : L("还没有扫描")).font(.callout).foregroundStyle(Palette.muted)
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Text(store.anyScanned ? Scanner.bytes(store.safeTotal + store.reviewTotal) : "—")
+                            .font(.system(size: 46, weight: .semibold, design: .rounded))
+                            .monospacedDigit()
+                            .foregroundStyle(Palette.forest)
+                            .contentTransition(.numericText())
+                            .animation(.easeOut, value: store.safeTotal + store.reviewTotal)
+                        if store.isScanning { ProgressView().controlSize(.small) }
+                        if let g = ScanHistory.shared.weeklyGrowth(), abs(g) >= 500_000_000 {
+                            Text(g > 0 ? L("比上周多 %@", Scanner.bytes(g)) : L("比上周少 %@", Scanner.bytes(-g)))
+                                .font(.callout).foregroundStyle(g > 0 ? Palette.brass : Palette.muted)
+                        }
+                    }
+                }
+                Spacer()
+            }
+            HStack(spacing: 12) {
+                TierCard(title: L("放心删"), hint: L("会自己重新生成"), value: store.safeTotal, color: Palette.forest,
+                         scanned: store.anyScanned, id: "tier-safe") {
+                    store.selectSafeOnly()
+                    store.show(L("只勾选了会自己重新生成的"))
+                }
+                TierCard(title: L("看一眼再删"), hint: L("删前确认一下"), value: store.reviewTotal, color: Palette.brass,
+                         scanned: store.anyScanned, id: "tier-review") {
+                    store.section = .category(store.biggestReviewKind ?? .systemData)
+                }
+                TierCard(title: L("你自己的文件"), hint: L("下载、大文件、废纸篓"), value: store.yourTotal, color: Palette.muted,
+                         scanned: store.anyScanned, id: "tier-yours") {
+                    store.section = .category(.downloads)
                 }
             }
-            .frame(width: 84, height: 84)
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text(store.isScanning ? L("正在扫描 %@…", "\(store.scanningTitle ?? "")") : L("可清理")).font(.callout).foregroundStyle(.secondary)
-                Text(Scanner.bytes(store.junkTotal))
-                    .font(.system(size: 44, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                    .animation(.easeOut, value: store.junkTotal)
+            HStack(spacing: 10) {
                 Group {
                     if store.selectedCount > 0 {
                         Text(L("已勾选 %@ 项，共 %@", "\(store.selectedCount)", "\(Scanner.bytes(store.selectedTotal))"))
@@ -107,36 +109,38 @@ struct HomeView: View {
                         Text(" ")
                     }
                 }
-                .font(.callout).foregroundStyle(.secondary)
-            }
-            Spacer()
-            VStack(alignment: .trailing, spacing: 10) {
-                Button {
-                    store.requestClean(CategoryKind.allCases)
-                } label: {
-                    Label(store.cleaning ? L("正在清理…") : L("清理所选"), systemImage: "wand.and.stars")
-                        .frame(minWidth: 140)
-                }
-                .buttonStyle(.borderedProminent).tint(Color.toolula).controlSize(.large)
-                .disabled(store.selectedCount == 0 || store.cleaning || store.isScanning)
-                .accessibilityIdentifier("home-clean")
-
-                Button {
-                    store.scan(CategoryKind.full)
-                } label: {
-                    Label(L("全面扫描"), systemImage: "arrow.clockwise").frame(minWidth: 140)
+                .font(.callout).foregroundStyle(Palette.muted)
+                Spacer()
+                Button { store.scan(CategoryKind.full) } label: {
+                    Label(L("全面扫描"), systemImage: "arrow.clockwise")
                 }
                 .controlSize(.large)
                 .disabled(store.isScanning)
+                Menu {
+                    ForEach([5, 10, 20, 50, 100], id: \.self) { gb in
+                        Button(L("腾出 %@ GB", "\(gb)")) { store.selectToFree(Int64(gb) * 1_000_000_000) }
+                    }
+                } label: {
+                    Label(L("腾出空间…"), systemImage: "gauge.with.dots.needle.33percent")
+                }
+                .frame(width: 130)
+                .controlSize(.large)
+                .disabled(store.isScanning)
+                .accessibilityIdentifier("home-free-up")
+                Button {
+                    store.requestClean(CategoryKind.allCases)
+                } label: {
+                    Text(store.cleaning ? L("正在清理…")
+                         : store.selectedTotal > 0 ? L("清理 %@", Scanner.bytes(store.selectedTotal)) : L("清理所选"))
+                        .frame(minWidth: 120)
+                }
+                .buttonStyle(.borderedProminent).tint(Palette.forest).controlSize(.large)
+                .disabled(store.selectedCount == 0 || store.cleaning || store.isScanning)
+                .accessibilityIdentifier("home-clean")
             }
         }
         .padding(24)
-        .background(
-            RoundedRectangle(cornerRadius: 18)
-                .fill(LinearGradient(colors: [Color.toolula.opacity(0.10), Color.toolula.opacity(0.03)],
-                                     startPoint: .topLeading, endPoint: .bottomTrailing))
-        )
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.toolula.opacity(0.18)))
+        .card(radius: 18)
     }
 
     var grid: some View {
@@ -174,7 +178,7 @@ struct HomeView: View {
     var historyBox: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text(L("清理记录")).font(.headline)
+                Text(L("清理记录")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.muted)
                 Spacer()
                 if store.totalCleaned > 0 {
                     Text(L("累计 %@", "\(Scanner.bytes(store.totalCleaned))")).font(.caption).foregroundStyle(.secondary)
@@ -197,8 +201,8 @@ struct HomeView: View {
                             .help(L("把这次移到废纸篓的东西放回原处"))
                     }
                 }
-                .padding(.vertical, 6).padding(.horizontal, 10)
-                .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.04)))
+                .padding(.vertical, 8).padding(.horizontal, 12)
+                .card(radius: 10)
             }
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
@@ -206,23 +210,23 @@ struct HomeView: View {
 
     var safetyBox: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(L("安全说明")).font(.headline)
+            Text(L("安全说明")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.muted)
             VStack(alignment: .leading, spacing: 8) {
                 bullet(L("只清理你用户目录里的缓存和垃圾，不碰系统文件"))
                 bullet(L("默认移到废纸篓，后悔了还能拿回来"))
                 bullet(L("正在运行的应用和浏览器会自动跳过"))
                 bullet(L("下载和大文件是你自己的文件，默认不勾选"))
             }
-            .padding(12)
+            .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.04)))
+            .card(radius: 12)
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }
 
     func bullet(_ s: String) -> some View {
         Label { Text(s).font(.callout).foregroundStyle(.secondary) } icon: {
-            Image(systemName: "checkmark.shield").foregroundStyle(Color.toolula)
+            Image(systemName: "checkmark.shield").foregroundStyle(Palette.sage)
         }
     }
 }
@@ -240,23 +244,22 @@ struct HomeCard<Trailing: View>: View {
         Button(action: action) {
             HStack(alignment: .center, spacing: 14) {
                 Image(systemName: icon)
-                    .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(Color.toolula)
-                    .frame(width: 44, height: 44)
-                    .background(Circle().fill(Color.toolula.opacity(0.13)))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.title3.weight(.semibold))
-                    Text(desc).font(.callout).foregroundStyle(.secondary)
+                    .font(.system(size: 17, weight: .medium))
+                    .foregroundStyle(Palette.forest)
+                    .frame(width: 40, height: 40)
+                    .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(Palette.tint))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.system(size: 14.5, weight: .semibold))
+                    Text(desc).font(.system(size: 12)).foregroundStyle(Palette.muted)
                         .lineLimit(3).fixedSize(horizontal: false, vertical: true)   // 其他语言的说明更长
                 }
                 Spacer(minLength: 8)
                 trailing()
                 Image(systemName: "chevron.right").foregroundStyle(.tertiary)
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, minHeight: 88, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 14).fill(Color.primary.opacity(hover ? 0.07 : 0.04)))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.primary.opacity(hover ? 0.12 : 0.06)))
+            .padding(14)
+            .frame(maxWidth: .infinity, minHeight: 80, alignment: .leading)
+            .card(hover: hover)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -293,5 +296,44 @@ struct CategoryCard: View {
         } else {
             Text(L("未扫描")).font(.callout).foregroundStyle(.tertiary)
         }
+    }
+}
+
+/// 主页的一档: 名字 + 说明 + 大小, 顶部一条细色带
+struct TierCard: View {
+    let title: String
+    let hint: String
+    let value: Int64
+    let color: Color
+    let scanned: Bool
+    let id: String
+    let action: () -> Void
+    @State private var hover = false
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 7) {
+                    Circle().fill(color).frame(width: 8, height: 8)
+                    Text(title).font(.system(size: 13, weight: .semibold))
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary).opacity(hover ? 1 : 0)
+                }
+                Text(scanned ? Scanner.bytes(value) : "—")
+                    .font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(color)
+                    .contentTransition(.numericText())
+                Text(hint).font(.system(size: 11.5)).foregroundStyle(Palette.muted).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(color.opacity(hover ? 0.09 : 0.05)))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .focusEffectDisabled()
+        .onHover { hover = $0 }
+        .animation(.easeOut(duration: 0.12), value: hover)
+        .accessibilityIdentifier(id)
     }
 }

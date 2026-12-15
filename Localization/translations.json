@@ -989,6 +989,17 @@
   "pt": "Downloads",
   "ru": "Загрузки"
  },
+ "下载、大文件、废纸篓": {
+  "en": "Downloads, large files, Trash",
+  "zh-Hant": "下載、大檔案、垃圾桶",
+  "ja": "ダウンロード、大きなファイル、ゴミ箱",
+  "ko": "다운로드, 큰 파일, 휴지통",
+  "de": "Downloads, große Dateien, Papierkorb",
+  "fr": "Téléchargements, gros fichiers, Corbeille",
+  "es": "Descargas, archivos grandes, Papelera",
+  "pt": "Downloads, arquivos grandes, Lixeira",
+  "ru": "Загрузки, большие файлы, Корзина"
+ },
  "下载和大文件是你自己的文件，默认不勾选": {
   "en": "Downloads and large files are your own files, so they’re not selected by default",
   "zh-Hant": "下載項目和大型檔案是你自己的檔案，預設不勾選",
@@ -1220,6 +1231,17 @@
   "pt": "É baixado de novo automaticamente",
   "ru": "Скачается заново автоматически"
  },
+ "会自己重新生成": {
+  "en": "Regenerates on its own",
+  "zh-Hant": "會自己重新產生",
+  "ja": "自動で再生成されます",
+  "ko": "자동으로 다시 생성됨",
+  "de": "Entsteht von selbst neu",
+  "fr": "Se recrée tout seul",
+  "es": "Se regenera solo",
+  "pt": "Recriado sozinho",
+  "ru": "Создаётся заново само"
+ },
  "会运行这些命令（不能撤销）：": {
   "en": "These commands will run (cannot be undone):",
   "zh-Hant": "會執行這些命令（不能復原）：",
@@ -1241,6 +1263,17 @@
   "es": "Tus ítems de arranque",
   "pt": "Seus itens de inicialização",
   "ru": "Ваши объекты автозапуска"
+ },
+ "你自己的文件": {
+  "en": "Your files",
+  "zh-Hant": "你自己的檔案",
+  "ja": "あなたのファイル",
+  "ko": "내 파일",
+  "de": "Deine Dateien",
+  "fr": "Vos fichiers",
+  "es": "Tus archivos",
+  "pt": "Seus arquivos",
+  "ru": "Ваши файлы"
  },
  "保留": {
   "en": "Keep",
@@ -1582,6 +1615,17 @@
   "es": "Listo",
   "pt": "Pronto",
   "ru": "Готово"
+ },
+ "删前确认一下": {
+  "en": "Check before removing",
+  "zh-Hant": "刪前確認一下",
+  "ja": "削除前に確認",
+  "ko": "삭제 전에 확인",
+  "de": "Vor dem Löschen prüfen",
+  "fr": "Vérifiez avant de supprimer",
+  "es": "Compruébalo antes de eliminar",
+  "pt": "Confira antes de remover",
+  "ru": "Проверьте перед удалением"
  },
  "删掉后用到时，Xcode 会提示重新下载": {
   "en": "Xcode offers to download it again when needed",
@@ -1935,6 +1979,28 @@
   "pt": "Restam só %@. Abra o Toolula Trim e use “Liberar espaço” para escolher o que pode ser removido com segurança.",
   "ru": "Осталось только %@. Откройте Toolula Trim и с помощью «Освободить место» выберите, что можно безопасно удалить."
  },
+ "只勾选了会自己重新生成的": {
+  "en": "Selected only items that regenerate on their own",
+  "zh-Hant": "只勾選了會自己重新產生的",
+  "ja": "自動で再生成されるものだけを選択しました",
+  "ko": "자동으로 다시 생기는 항목만 선택했습니다",
+  "de": "Nur selbst regenerierende Einträge ausgewählt",
+  "fr": "Seuls les éléments régénérables sont sélectionnés",
+  "es": "Solo se seleccionó lo que se regenera solo",
+  "pt": "Só foram selecionados itens que se recriam sozinhos",
+  "ru": "Выбрано только то, что создаётся заново само"
+ },
+ "只勾选放心删的": {
+  "en": "Select Only Safe Items",
+  "zh-Hant": "只勾選放心刪的",
+  "ja": "安全な項目だけ選択",
+  "ko": "안전한 항목만 선택",
+  "de": "Nur Sicheres auswählen",
+  "fr": "Ne sélectionner que le sûr",
+  "es": "Seleccionar solo lo seguro",
+  "pt": "Selecionar só o seguro",
+  "ru": "Выбрать только безопасное"
+ },
  "只找个人文件夹里你自己的文件（不含资源库、隐藏文件夹和照片图库）。每组默认留下最早的那份，开发项目里的文件默认不勾选。": {
   "en": "Only looks at your own files in your Home folder (not Library, hidden folders or the Photos library). The oldest copy in each group is kept by default, and files in dev projects are unchecked by default.",
   "zh-Hant": "只找個人專屬資料夾裡你自己的檔案（不含資源庫、隱藏資料夾和照片圖庫）。每組預設留下最早的那份，開發專案裡的檔案預設不勾選。",
@@ -2001,6 +2067,17 @@
   "pt": "Seguro remover",
   "ru": "Можно удалить"
  },
+ "可以腾出": {
+  "en": "You can free up",
+  "zh-Hant": "可以騰出",
+  "ja": "空けられる容量",
+  "ko": "확보 가능",
+  "de": "Freigebbar",
+  "fr": "Récupérable",
+  "es": "Puedes liberar",
+  "pt": "Dá para liberar",
+  "ru": "Можно освободить"
+ },
  "可清理": {
   "en": "Can be cleaned",
   "zh-Hant": "可清理",
@@ -2044,6 +2121,17 @@
   "es": "%@ disponibles de %@",
   "pt": "%@ disponíveis de %@",
   "ru": "Доступно %@ из %@"
+ },
+ "可用 · 共 %@": {
+  "en": "free of %@",
+  "zh-Hant": "可用 · 共 %@",
+  "ja": "空き · 全 %@",
+  "ko": "사용 가능 · 전체 %@",
+  "de": "frei von %@",
+  "fr": "libres sur %@",
+  "es": "libres de %@",
+  "pt": "livres de %@",
+  "ru": "свободно из %@"
  },
  "可能有你的数据": {
   "en": "May hold your data",
@@ -2363,6 +2451,17 @@
   "es": "Se eliminaron sus versiones del sistema, ya no se pueden abrir",
   "pt": "As versões do sistema foram removidas; esses simuladores não abrem mais",
   "ru": "Их версии системы удалены, эти симуляторы больше не запустятся"
+ },
+ "工具": {
+  "en": "Tools",
+  "zh-Hant": "工具",
+  "ja": "ツール",
+  "ko": "도구",
+  "de": "Werkzeuge",
+  "fr": "Outils",
+  "es": "Herramientas",
+  "pt": "Ferramentas",
+  "ru": "Инструменты"
  },
  "已使用": {
   "en": "Used",
@@ -3177,6 +3276,17 @@
   "es": "Deshacer",
   "pt": "Desfazer",
   "ru": "Отменить"
+ },
+ "放心删": {
+  "en": "Safe to remove",
+  "zh-Hant": "放心刪",
+  "ja": "安全に削除",
+  "ko": "안심하고 삭제",
+  "de": "Sicher zu löschen",
+  "fr": "Sans risque",
+  "es": "Seguro de eliminar",
+  "pt": "Seguro remover",
+  "ru": "Безопасно"
  },
  "数据库之类的数据常放在这里，删了就没了": {
   "en": "Databases often keep their data here; removing it loses that data",
@@ -4014,6 +4124,17 @@
   "pt": "Limpar",
   "ru": "Очистка"
  },
+ "清理 %@": {
+  "en": "Clean %@",
+  "zh-Hant": "清理 %@",
+  "ja": "%@ を削除",
+  "ko": "%@ 정리",
+  "de": "%@ bereinigen",
+  "fr": "Nettoyer %@",
+  "es": "Limpiar %@",
+  "pt": "Limpar %@",
+  "ru": "Очистить %@"
+ },
  "清理了 %@ 项会自动重新生成的缓存，腾出 %@。": {
   "en": "Cleaned %@ regenerable cache items and freed %@.",
   "zh-Hant": "清理了 %@ 項會自動重新產生的快取，騰出 %@。",
@@ -4244,6 +4365,17 @@
   "es": "Claro",
   "pt": "Claro",
   "ru": "Светлое"
+ },
+ "看一眼再删": {
+  "en": "Review first",
+  "zh-Hant": "看一眼再刪",
+  "ja": "確認してから削除",
+  "ko": "확인 후 삭제",
+  "de": "Erst prüfen",
+  "fr": "À vérifier",
+  "es": "Revisar primero",
+  "pt": "Revisar antes",
+  "ru": "Сначала проверить"
  },
  "看看空间都被谁占了，一层层点进去找": {
   "en": "See what’s taking up space, folder by folder",
@@ -4772,6 +4904,17 @@
   "es": "En ejecución",
   "pt": "Em execução",
   "ru": "Работает"
+ },
+ "还没有扫描": {
+  "en": "Not scanned yet",
+  "zh-Hant": "還沒有掃描",
+  "ja": "まだスキャンしていません",
+  "ko": "아직 검사하지 않음",
+  "de": "Noch nicht gescannt",
+  "fr": "Pas encore analysé",
+  "es": "Aún sin analizar",
+  "pt": "Ainda não verificado",
+  "ru": "Ещё не сканировалось"
  },
  "还没有清理过": {
   "en": "Nothing cleaned yet",

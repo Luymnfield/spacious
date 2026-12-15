@@ -12,7 +12,7 @@ struct RootView: View {
     var body: some View {
         HStack(spacing: 0) {
             rail
-            Divider()
+            Rectangle().fill(Palette.hairline).frame(width: 1)
             Group {
                 switch store.section {
                 case .home: HomeView()
@@ -25,8 +25,9 @@ struct RootView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color(nsColor: .windowBackgroundColor))
+            .background(Palette.canvas)
         }
+        .tint(Palette.forest)
         .overlay(alignment: .bottom) {
             if let t = store.toast {
                 HStack(spacing: 12) {
@@ -75,149 +76,181 @@ struct RootView: View {
         return L("安全清理你的 Mac")
     }
 
-    /// 左侧栏: 按窗口高度分几档, 保证底部总有东西, 不留空白
-    ///   1. 完整的机器信息  2. 小的硬盘圆环  3. 按钮缩小 + 硬盘圆环  4. 按钮缩小, 不显示底部
+    /// 左侧栏 (森林 Sage): 顶部 logo, 硬盘卡片, 文字导航, 底部设置.
+    /// 窗口矮时先收掉硬盘卡片里的电脑信息, 再收掉整张卡片
     var rail: some View {
         ViewThatFits(in: .vertical) {
-            railBody(compact: false, bottom: .full)
-            railBody(compact: false, bottom: .medium)
-            railBody(compact: false, bottom: .mini)
-            railBody(compact: true, bottom: .medium)
-            railBody(compact: true, bottom: .mini)
-            railBody(compact: true, bottom: .none)
+            railBody(disk: .full)
+            railBody(disk: .small)
+            railBody(disk: .none)
         }
-        .frame(width: 86)
+        .frame(width: 212)
         .frame(maxHeight: .infinity, alignment: .top)
-        .background(.regularMaterial)
+        .background(Palette.sidebar.ignoresSafeArea())
     }
 
-    enum RailBottom { case full, medium, mini, none }
+    enum RailDisk { case full, small, none }
 
-    func railBody(compact: Bool, bottom: RailBottom) -> some View {
-        VStack(spacing: compact ? 1 : 3) {
+    func railBody(disk: RailDisk) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
             Button { store.section = .home } label: {
-                Image(nsImage: NSApp.applicationIconImage)
-                    .resizable().frame(width: compact ? 40 : 46, height: compact ? 40 : 46)
-                    .shadow(color: .black.opacity(store.section == .home ? 0.25 : 0.1), radius: store.section == .home ? 4 : 2)
-                    .contentShape(Rectangle())
+                HStack(spacing: 10) {
+                    Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 34, height: 34)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(verbatim: "Toolula Trim").font(.system(size: 14, weight: .semibold))
+                        Text(verbatim: "toolula.com").font(.system(size: 10.5)).foregroundStyle(Palette.muted)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .focusEffectDisabled()
-            .help(L("概览"))
-            .accessibilityLabel(L("概览"))
-            .accessibilityIdentifier("rail-home")
-            .padding(.top, compact ? 8 : 10).padding(.bottom, compact ? 3 : 6)
+            .accessibilityIdentifier("rail-logo")
+            .padding(.horizontal, 6).padding(.top, 12).padding(.bottom, 12)
 
+            if disk != .none {
+                SidebarDisk(showMachine: disk == .full) { store.section = .diskMap }
+                    .padding(.bottom, 14)
+            }
+
+            RailButton(icon: "house", title: L("概览"), selected: store.section == .home, sub: nil, id: "rail-home", shortcut: "1") {
+                store.section = .home
+            }
             RailButton(icon: "sparkles", title: L("清理"), selected: isCleaning,
-                       sub: store.isScanning ? L("扫描中") : !store.anyScanned ? L("未扫描")
-                            : store.junkTotal > 0 ? Scanner.bytes(store.junkTotal) : L("很干净"),
-                       dimSub: !store.anyScanned || store.junkTotal == 0, compact: compact) {
+                       sub: store.isScanning ? L("扫描中") : !store.anyScanned ? nil
+                            : store.junkTotal > 0 ? Scanner.bytes(store.junkTotal) : L("很干净"), shortcut: "2") {
                 if !isCleaning { store.section = .category(store.lastCategory) }
             }
             RailButton(icon: "xmark.app", title: L("卸载"), selected: store.section == .uninstall,
-                       sub: un.apps.isEmpty ? L("应用") : L("%@ 个", "\(un.apps.count)"), dimSub: un.apps.isEmpty, compact: compact) {
+                       sub: un.apps.isEmpty ? nil : "\(un.apps.count)", shortcut: "3") {
                 store.section = .uninstall
             }
             RailButton(icon: "power", title: L("启动项"), selected: store.section == .startup,
-                       sub: startup.loaded ? L("%@ 个开启", "\(startup.enabledCount)") : L("登录时"), dimSub: !startup.loaded,
-                       compact: compact) { store.section = .startup }
+                       sub: startup.loaded ? "\(startup.enabledCount)" : nil, shortcut: "4") { store.section = .startup }
             RailButton(icon: "doc.on.doc", title: L("重复项"), selected: store.section == .duplicates,
-                       sub: dup.scanning ? L("扫描中") : !dup.scanned ? L("未扫描") : dup.wasted > 0 ? Scanner.bytes(dup.wasted) : L("很干净"),
-                       dimSub: !dup.scanned || dup.wasted == 0, compact: compact) { store.section = .duplicates }
-            RailButton(icon: "square.grid.2x2", title: L("空间"), selected: store.section == .diskMap,
-                       sub: SystemInfo.shared.systemDisk.map { L("剩 %@", "\(SystemInfo.size($0.free))") }, dimSub: true,
-                       compact: compact) { store.section = .diskMap }
-            RailButton(icon: "memorychip", title: L("内存"), selected: store.section == .memory,
-                       sub: L("压力%@", mem.snap.pressure.title), subColor: mem.snap.pressure == .normal ? nil : mem.snap.pressure.color,
-                       compact: compact) { store.section = .memory }
-            Spacer(minLength: 6)
-            switch bottom {
-            case .full:
-                MachineBadge(compact: true).frame(width: 70).padding(.bottom, 4)
-            case .medium:
-                DiskRing(showChip: true).padding(.bottom, 4)
-            case .mini:
-                DiskRing().padding(.bottom, 4)
-            case .none:
-                EmptyView()
+                       sub: dup.scanning ? L("扫描中") : !dup.scanned ? nil : dup.wasted > 0 ? Scanner.bytes(dup.wasted) : L("很干净"), shortcut: "5") {
+                store.section = .duplicates
             }
-            // 和 Windows 版一样: 设置在左下角
-            SettingsMenu().padding(.bottom, compact ? 6 : 10)
+            RailButton(icon: "square.grid.2x2", title: L("空间"), selected: store.section == .diskMap, sub: nil, shortcut: "6") {
+                store.section = .diskMap
+            }
+            RailButton(icon: "memorychip", title: L("内存"), selected: store.section == .memory,
+                       sub: mem.snap.pressure == .normal ? nil : mem.snap.pressure.title,
+                       subColor: mem.snap.pressure == .normal ? nil : mem.snap.pressure.color, shortcut: "7") { store.section = .memory }
+            Spacer(minLength: 10)
+            HStack(spacing: 0) {
+                SettingsMenu()
+                Spacer()
+                Link(destination: Toolula.website) {
+                    Image(systemName: "safari").font(.system(size: 14)).foregroundStyle(Palette.muted)
+                        .frame(width: 30, height: 28)
+                }
+                .help(L("Toolula 官网"))
+            }
+            .padding(.bottom, 10)
         }
+        .padding(.horizontal, 12)
     }
 }
 
-/// 左侧栏底部的小硬盘圆环: 用了多少 + 还剩多少
-struct DiskRing: View {
+/// 侧栏里的硬盘卡片: 圆环 + 还剩多少, 点一下打开空间地图
+struct SidebarDisk: View {
     @ObservedObject var info = SystemInfo.shared
-    /// 上面再显示芯片和内存 (例如 "M3 Max · 96 GB")
-    var showChip = false
+    var showMachine = true
+    let action: () -> Void
+    @State private var hover = false
+
     var body: some View {
         if let d = info.systemDisk {
-            VStack(spacing: 3) {
-                if showChip, !info.chip.isEmpty {
-                    Image(systemName: info.machine.contains("Book") ? "laptopcomputer" : "desktopcomputer")
-                        .font(.system(size: 13)).foregroundStyle(.secondary)
-                    Text(info.chip.replacingOccurrences(of: "Apple ", with: "")).font(.system(size: 10, weight: .semibold))
-                        .lineLimit(1).minimumScaleFactor(0.7)
-                    Text(info.memory).font(.system(size: 9)).foregroundStyle(.secondary).padding(.bottom, 4)
+            Button(action: action) {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack(spacing: 12) {
+                        ZStack {
+                            Circle().stroke(Palette.sage.opacity(0.35), lineWidth: 6)
+                            Circle().trim(from: 0, to: d.usedFraction)
+                                .stroke(UsageBar(fraction: d.usedFraction).color, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                                .rotationEffect(.degrees(-90))
+                            Text("\(Int((d.usedFraction * 100).rounded()))%")
+                                .font(.system(size: 10, weight: .semibold, design: .rounded)).monospacedDigit()
+                                .foregroundStyle(Palette.muted)
+                        }
+                        .frame(width: 44, height: 44)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(SystemInfo.size(d.free)).font(.system(size: 17, weight: .semibold, design: .rounded)).monospacedDigit()
+                                .lineLimit(1).minimumScaleFactor(0.7)
+                            Text(L("可用 · 共 %@", SystemInfo.size(d.total))).font(.system(size: 10.5)).foregroundStyle(Palette.muted)
+                                .lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    if showMachine, !info.chip.isEmpty {
+                        Divider().overlay(Palette.hairline)
+                        HStack(spacing: 6) {
+                            Image(systemName: info.machine.contains("Book") ? "laptopcomputer" : "desktopcomputer")
+                            Text(info.chip.replacingOccurrences(of: "Apple ", with: "") + " · " + info.memory)
+                                .lineLimit(1).minimumScaleFactor(0.7)
+                        }
+                        .font(.system(size: 10.5)).foregroundStyle(Palette.muted)
+                    }
                 }
-                ZStack {
-                    Circle().stroke(Color.primary.opacity(0.1), lineWidth: 5)
-                    Circle().trim(from: 0, to: d.usedFraction)
-                        .stroke(UsageBar(fraction: d.usedFraction).color, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                    Image(systemName: "internaldrive").font(.system(size: 12)).foregroundStyle(.secondary)
-                }
-                .frame(width: 36, height: 36)
-                Text(L("剩 %@", "\(SystemInfo.size(d.free))")).font(.system(size: 9.5, weight: .medium)).monospacedDigit()
-                    .lineLimit(1).minimumScaleFactor(0.7)
-                    .foregroundStyle(.secondary)
+                .padding(12)
+                .card(hover: hover, radius: 12)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .focusEffectDisabled()
+            .onHover { hover = $0 }
             .help(L("硬盘（%@）可用 %@ / 共 %@", "\(d.name)", "\(SystemInfo.size(d.free))", "\(SystemInfo.size(d.total))"))
+            .accessibilityIdentifier("rail-disk")
         }
     }
 }
 
-/// 左侧栏按钮: 图标 + 名字 + 下面一行小字 (大小 / 数量)
+/// 侧栏的一行: 图标 + 名字 + 右边的小字 (大小 / 数量)
 struct RailButton: View {
     let icon: String
     let title: String
     let selected: Bool
     let sub: String?
-    /// 小字用浅色 (未扫描 / 很干净)
-    var dimSub = false
     /// 小字用特别的颜色 (例如内存压力偏高时的橙色)
     var subColor: Color? = nil
-    var compact = false
+    var id: String? = nil
+    /// 快捷键提示 (⌘1…⌘7)
+    var shortcut: String? = nil
     let action: () -> Void
     @State private var hover = false
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 2) {
-                Image(systemName: icon).font(.system(size: compact ? 16 : 19, weight: selected ? .semibold : .regular))
-                    .frame(height: compact ? 18 : 22)
-                // 其他语言的词可能更长 (例如德文), 放不下时自动缩小字号
-                Text(title).font(.system(size: compact ? 11 : 11.5, weight: selected ? .semibold : .regular))
-                    .lineLimit(1).minimumScaleFactor(0.65)
-                Text(sub ?? " ")
-                    .font(.system(size: 9, weight: .medium)).monospacedDigit()
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .font(.system(size: 14, weight: selected ? .semibold : .regular))
+                    .frame(width: 20)
+                    .foregroundStyle(selected ? Palette.forest : Palette.muted)
+                Text(title).font(.system(size: 13, weight: selected ? .semibold : .regular))
                     .lineLimit(1).minimumScaleFactor(0.7)
-                    .foregroundStyle(subColor ?? (selected ? Color.toolula : Color.secondary.opacity(dimSub ? 0.5 : 0.85)))
+                    .foregroundStyle(selected ? Palette.forest : Color.primary.opacity(0.85))
+                Spacer(minLength: 4)
+                if let sub {
+                    Text(sub).font(.system(size: 11, weight: .medium)).monospacedDigit()
+                        .lineLimit(1)
+                        .foregroundStyle(subColor ?? (selected ? Palette.forest : Palette.muted))
+                }
             }
-            .frame(width: 70, height: compact ? 48 : 60)
-            .foregroundStyle(selected ? Color.toolula : (hover ? Color.primary : Color.secondary))
+            .padding(.horizontal, 10)
+            .frame(height: 34)
             .background(
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(selected ? Color.toolula.opacity(0.14) : (hover ? Color.primary.opacity(0.06) : .clear))
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .fill(selected ? Palette.tint : (hover ? Color.primary.opacity(0.045) : .clear))
             )
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .focusEffectDisabled()
         .accessibilityLabel(title)
-        .accessibilityIdentifier("rail-" + icon)
+        .accessibilityIdentifier(id ?? "rail-" + icon)
+        .help(shortcut.map { title + "  ⌘" + $0 } ?? title)
         .onHover { hover = $0 }
         .animation(.easeOut(duration: 0.12), value: hover)
     }
@@ -293,10 +326,13 @@ struct SettingsMenu: View {
                 Label(L("Toolula 官网"), systemImage: "safari")
             }
         } label: {
-            Image(systemName: "gearshape")
-                .font(.system(size: 17))
-                .foregroundStyle(.secondary)
-                .frame(width: 44, height: 30)
+            HStack(spacing: 6) {
+                Image(systemName: "gearshape").font(.system(size: 14))
+                Text(L("设置")).font(.system(size: 12.5))
+            }
+                .foregroundStyle(Palette.muted)
+                .frame(height: 28)
+                .padding(.horizontal, 8)
                 .contentShape(Rectangle())
         }
         .menuStyle(.borderlessButton)

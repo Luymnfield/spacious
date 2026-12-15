@@ -146,6 +146,27 @@ final class CleanerStore: ObservableObject {
     var selectedCount: Int { CategoryKind.allCases.reduce(0) { $0 + state($1).selectedCount } }
     var anyScanned: Bool { states.values.contains { $0.scanned } }
     var totalCleaned: Int64 { history.reduce(0) { $0 + $1.bytes } }
+    // 主页的三档: 放心删 / 看一眼再删 / 你自己的文件
+    static let yourKinds: Set<CategoryKind> = [.downloads, .largeFiles, .trash]
+    func tierTotal(safe: Bool) -> Int64 {
+        CategoryKind.allCases.filter { !Self.yourKinds.contains($0) }
+            .reduce(0) { $0 + state($1).items.filter { $0.safe == safe }.reduce(0) { $0 + $1.size } }
+    }
+    var safeTotal: Int64 { tierTotal(safe: true) }
+    var reviewTotal: Int64 { tierTotal(safe: false) }
+    var yourTotal: Int64 { Self.yourKinds.reduce(0) { $0 + state($1).total } }
+    /// 「看一眼再删」最多的类别
+    var biggestReviewKind: CategoryKind? {
+        CategoryKind.allCases.filter { !Self.yourKinds.contains($0) }
+            .max { a, b in state(a).items.filter { !$0.safe }.reduce(0) { $0 + $1.size } < state(b).items.filter { !$0.safe }.reduce(0) { $0 + $1.size } }
+    }
+    /// 只勾选「放心删」的
+    func selectSafeOnly() {
+        for k in CategoryKind.allCases {
+            guard let items = states[k]?.items else { continue }
+            states[k]?.items = items.map { var x = $0; x.selected = x.safe && !Self.yourKinds.contains(k); return x }
+        }
+    }
     var scanningTitle: String? { CategoryKind.allCases.first { state($0).scanning }?.longTitle }
 
     // MARK: 扫描
