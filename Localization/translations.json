@@ -1968,16 +1968,16 @@
   "pt": "Lista só pacotes e arquivos compilados que podem ser gerados de novo; o código-fonte não é alterado. Projetos sem alterações há mais de 30 dias ficam marcados por padrão.",
   "ru": "Показываются только пакеты и результаты сборки, которые можно создать заново. Исходный код не затрагивается. Проекты без изменений более 30 дней отмечены по умолчанию."
  },
- "只剩 %@。打开 Toolula Trim，用「腾出空间」挑一组可以安全删除的东西。": {
-  "en": "Only %@ left. Open Toolula Trim and use Free Up Space to pick what can be removed safely.",
-  "zh-Hant": "只剩 %@。打開 Toolula Trim，用「騰出空間」挑一組可以安全刪除的東西。",
-  "ja": "残り %@ です。Toolula Trim を開き、「空き容量を作る」で安全に削除できるものを選んでください。",
-  "ko": "%@만 남았습니다. Toolula Trim을 열고 ‘공간 확보’로 안전하게 지울 항목을 고르세요.",
-  "de": "Nur noch %@ frei. Öffne Toolula Trim und wähle mit „Speicher freigeben“, was sich sicher entfernen lässt.",
-  "fr": "Plus que %@. Ouvrez Toolula Trim et utilisez « Libérer de l’espace » pour choisir ce qui peut être supprimé sans risque.",
-  "es": "Solo quedan %@. Abre Toolula Trim y usa «Liberar espacio» para elegir lo que se puede eliminar sin riesgo.",
-  "pt": "Restam só %@. Abra o Toolula Trim e use “Liberar espaço” para escolher o que pode ser removido com segurança.",
-  "ru": "Осталось только %@. Откройте Toolula Trim и с помощью «Освободить место» выберите, что можно безопасно удалить."
+ "只剩 %@。打开 Spacious，用「腾出空间」挑一组可以安全删除的东西。": {
+  "en": "Only %@ left. Open Spacious and use Free Up Space to pick what can be removed safely.",
+  "zh-Hant": "只剩 %@。打開 Spacious，用「騰出空間」挑一組可以安全刪除的東西。",
+  "ja": "残り %@ です。Spacious を開き、「空き容量を作る」で安全に削除できるものを選んでください。",
+  "ko": "%@만 남았습니다. Spacious을 열고 ‘공간 확보’로 안전하게 지울 항목을 고르세요.",
+  "de": "Nur noch %@ frei. Öffne Spacious und wähle mit „Speicher freigeben“, was sich sicher entfernen lässt.",
+  "fr": "Plus que %@. Ouvrez Spacious et utilisez « Libérer de l’espace » pour choisir ce qui peut être supprimé sans risque.",
+  "es": "Solo quedan %@. Abre Spacious y usa «Liberar espacio» para elegir lo que se puede eliminar sin riesgo.",
+  "pt": "Restam só %@. Abra o Spacious e use “Liberar espaço” para escolher o que pode ser removido com segurança.",
+  "ru": "Осталось только %@. Откройте Spacious и с помощью «Освободить место» выберите, что можно безопасно удалить."
  },
  "只勾选了会自己重新生成的": {
   "en": "Selected only items that regenerate on their own",
@@ -3079,16 +3079,16 @@
   "pt": "Abrir",
   "ru": "Открыть"
  },
- "打开 Toolula Trim": {
-  "en": "Open Toolula Trim",
-  "zh-Hant": "打開 Toolula Trim",
-  "ja": "Toolula Trim を開く",
-  "ko": "Toolula Trim 열기",
-  "de": "Toolula Trim öffnen",
-  "fr": "Ouvrir Toolula Trim",
-  "es": "Abrir Toolula Trim",
-  "pt": "Abrir o Toolula Trim",
-  "ru": "Открыть Toolula Trim"
+ "打开 Spacious": {
+  "en": "Open Spacious",
+  "zh-Hant": "打開 Spacious",
+  "ja": "Spacious を開く",
+  "ko": "Spacious 열기",
+  "de": "Spacious öffnen",
+  "fr": "Ouvrir Spacious",
+  "es": "Abrir Spacious",
+  "pt": "Abrir o Spacious",
+  "ru": "Открыть Spacious"
  },
  "打开「完全磁盘访问权限」设置…": {
   "en": "Open Full Disk Access Settings…",
@@ -3959,16 +3959,16 @@
   "pt": "Nenhum arquivo duplicado encontrado",
   "ru": "Дубликаты не найдены"
  },
- "没有权限读取下载文件夹。请在「系统设置 › 隐私与安全性 › 文件与文件夹」里允许 Toolula Trim。": {
-  "en": "No permission to read the Downloads folder. Allow Toolula Trim in System Settings › Privacy & Security › Files & Folders.",
-  "zh-Hant": "沒有權限讀取「下載項目」資料夾。請在「系統設定 › 隱私權與安全性 › 檔案與資料夾」中允許 Toolula Trim。",
-  "ja": "ダウンロードフォルダを読み取る権限がありません。「システム設定 › プライバシーとセキュリティ › ファイルとフォルダ」で Toolula Trim を許可してください。",
-  "ko": "다운로드 폴더를 읽을 권한이 없습니다. '시스템 설정 › 개인정보 보호 및 보안 › 파일 및 폴더'에서 Toolula Trim를 허용하세요.",
-  "de": "Keine Berechtigung zum Lesen des Ordners „Downloads“. Erlaube Toolula Trim unter „Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner“.",
-  "fr": "Aucune autorisation pour lire le dossier Téléchargements. Autorisez Toolula Trim dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers.",
-  "es": "Sin permiso para leer la carpeta Descargas. Permite Toolula Trim en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas.",
-  "pt": "Sem permissão para ler a pasta Downloads. Permita o Toolula Trim em Ajustes do Sistema › Privacidade e Segurança › Arquivos e Pastas.",
-  "ru": "Нет доступа к папке «Загрузки». Разрешите доступ Toolula Trim в меню «Системные настройки» › «Конфиденциальность и безопасность» › «Файлы и папки»."
+ "没有权限读取下载文件夹。请在「系统设置 › 隐私与安全性 › 文件与文件夹」里允许 Spacious。": {
+  "en": "No permission to read the Downloads folder. Allow Spacious in System Settings › Privacy & Security › Files & Folders.",
+  "zh-Hant": "沒有權限讀取「下載項目」資料夾。請在「系統設定 › 隱私權與安全性 › 檔案與資料夾」中允許 Spacious。",
+  "ja": "ダウンロードフォルダを読み取る権限がありません。「システム設定 › プライバシーとセキュリティ › ファイルとフォルダ」で Spacious を許可してください。",
+  "ko": "다운로드 폴더를 읽을 권한이 없습니다. '시스템 설정 › 개인정보 보호 및 보안 › 파일 및 폴더'에서 Spacious를 허용하세요.",
+  "de": "Keine Berechtigung zum Lesen des Ordners „Downloads“. Erlaube Spacious unter „Systemeinstellungen › Datenschutz & Sicherheit › Dateien & Ordner“.",
+  "fr": "Aucune autorisation pour lire le dossier Téléchargements. Autorisez Spacious dans Réglages Système › Confidentialité et sécurité › Fichiers et dossiers.",
+  "es": "Sin permiso para leer la carpeta Descargas. Permite Spacious en Ajustes del Sistema › Privacidad y seguridad › Archivos y carpetas.",
+  "pt": "Sem permissão para ler a pasta Downloads. Permita o Spacious em Ajustes do Sistema › Privacidade e Segurança › Arquivos e Pastas.",
+  "ru": "Нет доступа к папке «Загрузки». Разрешите доступ Spacious в меню «Системные настройки» › «Конфиденциальность и безопасность» › «Файлы и папки»."
  },
  "没有权限（可能需要「完全磁盘访问权限」，或者是系统保护的文件）": {
   "en": "No permission (Full Disk Access may be needed, or the file is protected by macOS)",
@@ -4927,16 +4927,16 @@
   "pt": "Você ainda não limpou nada",
   "ru": "Очистка еще не выполнялась"
  },
- "还要再多扫描几天，才能看出变化。每天打开 Trim 扫描一次就会自动记录。": {
-  "en": "A few more days of scans are needed to show changes. Opening Trim once a day records them automatically.",
-  "zh-Hant": "還要再多掃描幾天，才能看出變化。每天打開 Trim 掃描一次就會自動記錄。",
-  "ja": "変化が分かるには、あと数日分のスキャンが必要です。毎日 Trim を開くと自動で記録されます。",
-  "ko": "변화를 보려면 며칠 더 검사가 필요합니다. 매일 Trim을 열면 자동으로 기록됩니다.",
-  "de": "Für Änderungen braucht es noch ein paar Tage Scans. Trim einmal täglich öffnen zeichnet sie automatisch auf.",
-  "fr": "Il faut encore quelques jours d’analyses pour voir des changements. Ouvrir Trim une fois par jour suffit.",
-  "es": "Hacen falta unos días más de análisis para ver cambios. Abrir Trim una vez al día los registra solo.",
-  "pt": "São necessários mais alguns dias de verificações para ver mudanças. Abrir o Trim uma vez por dia registra tudo.",
-  "ru": "Чтобы увидеть изменения, нужно ещё несколько дней сканирований. Открывайте Trim раз в день — всё запишется само."
+ "还要再多扫描几天，才能看出变化。每天打开 Spacious 扫描一次就会自动记录。": {
+  "en": "A few more days of scans are needed to show changes. Opening Spacious once a day records them automatically.",
+  "zh-Hant": "還要再多掃描幾天，才能看出變化。每天打開 Spacious 掃描一次就會自動記錄。",
+  "ja": "変化が分かるには、あと数日分のスキャンが必要です。毎日 Spacious を開くと自動で記録されます。",
+  "ko": "변화를 보려면 며칠 더 검사가 필요합니다. 매일 Spacious를 열면 자동으로 기록됩니다.",
+  "de": "Für Änderungen braucht es noch ein paar Tage Scans. Spacious einmal täglich öffnen zeichnet sie automatisch auf.",
+  "fr": "Il faut encore quelques jours d’analyses pour voir des changements. Ouvrir Spacious une fois par jour suffit.",
+  "es": "Hacen falta unos días más de análisis para ver cambios. Abrir Spacious una vez al día los registra solo.",
+  "pt": "São necessários mais alguns dias de verificações para ver mudanças. Abrir o Spacious uma vez por dia registra tudo.",
+  "ru": "Чтобы увидеть изменения, нужно ещё несколько дней сканирований. Открывайте Spacious раз в день — всё запишется само."
  },
  "这一份正在运行，先退出它": {
   "en": "This copy is running. Quit it first.",

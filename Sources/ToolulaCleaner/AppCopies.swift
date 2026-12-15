@@ -102,7 +102,7 @@ enum AppCopies {
         return true
     }
 
-    /// 删除前的保险: 只能是上面那种位置的 .app, 不能是正在运行的, 也不能是 Toolula Trim 自己
+    /// 删除前的保险: 只能是上面那种位置的 .app, 不能是正在运行的, 也不能是 Spacious 自己
     static func allowed(_ u: URL) -> Bool {
         let p = norm(u)
         guard candidate(u), p != norm(Bundle.main.bundleURL) else { return false }

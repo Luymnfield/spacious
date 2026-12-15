@@ -43,7 +43,7 @@ site_refresh() {
         echo "✓ 官网下载数据已经是最新"
       else
         git add src/content/desktop-apps-releases.json &&
-          git commit -qm "apps: Toolula Trim $VERSION release data" &&
+          git commit -qm "apps: Spacious $VERSION release data" &&
           git push -q origin HEAD:main &&
           echo "✓ 官网下载数据已提交到 $SITE_REPO main (下次上传 Hostinger 后生效)"
       fi
@@ -57,8 +57,8 @@ echo "$VERSION" > VERSION
 
 # 安装说明里的版本号, 然后用 Chrome 重新打印成 PDF
 GUIDE_HTML=docs/guide/install-guide.html
-GUIDE_PDF=docs/Toolula-Trim-Install-Guide.pdf
-perl -pi -e "s/(Version |Toolula Trim |ToolulaTrim-)[0-9]+\.[0-9]+\.[0-9]+/\${1}$VERSION/g" "$GUIDE_HTML"
+GUIDE_PDF=docs/Spacious-Install-Guide.pdf
+perl -pi -e "s/(Version |Spacious |Spacious-)[0-9]+\.[0-9]+\.[0-9]+/\${1}$VERSION/g" "$GUIDE_HTML"
 if [[ -x "$CHROME" ]]; then
   "$CHROME" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$PWD/$GUIDE_PDF" "file://$PWD/$GUIDE_HTML" 2>/dev/null
   echo "✓ 安装说明: $GUIDE_PDF"
@@ -69,7 +69,7 @@ fi
 ./scripts/test.sh
 ./build_app.sh
 ./scripts/make_dmg.sh
-DMG="build/ToolulaTrim-$VERSION.dmg"
+DMG="build/Spacious-$VERSION.dmg"
 [[ -f "$DMG" ]] || { echo "没有生成 $DMG"; exit 1; }
 
 git add VERSION "$GUIDE_HTML" "$GUIDE_PDF"
@@ -78,10 +78,10 @@ git push -q origin HEAD
 git tag -f "v$VERSION" >/dev/null
 git push -q origin "v$VERSION"
 
-[[ -n "$NOTES" ]] || NOTES="Toolula Trim $VERSION for Mac (macOS 14+, Apple silicon and Intel).
+[[ -n "$NOTES" ]] || NOTES="Spacious $VERSION for Mac (macOS 14+, Apple silicon and Intel).
 
-Download ToolulaTrim-$VERSION.dmg, open it and drag Toolula Trim into Applications. The app is not yet signed with an Apple Developer ID: the first time, go to System Settings › Privacy & Security and click “Open Anyway”. Installation guide: Toolula-Trim-Install-Guide.pdf."
-gh release create "v$VERSION" "$DMG" "$GUIDE_PDF" -R "$REPO" --title "Toolula Trim $VERSION" --notes "$NOTES"
+Download Spacious-$VERSION.dmg, open it and drag Spacious into Applications. The app is not yet signed with an Apple Developer ID: the first time, go to System Settings › Privacy & Security and click “Open Anyway”. Installation guide: Spacious-Install-Guide.pdf."
+gh release create "v$VERSION" "$DMG" "$GUIDE_PDF" -R "$REPO" --title "Spacious $VERSION" --notes "$NOTES"
 echo "✓ 已发布: https://github.com/$REPO/releases/tag/v$VERSION"
 
 if [[ $SITE == 1 ]]; then

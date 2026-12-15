@@ -50,7 +50,7 @@ struct ToolulaCleanerApp: App {
                              }])
             }
             let disk = (try? URL(fileURLWithPath: "/").resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey]))
-            let out: [String: Any] = ["app": "Toolula Trim", "date": ISO8601DateFormatter().string(from: Date()),
+            let out: [String: Any] = ["app": "Spacious", "date": ISO8601DateFormatter().string(from: Date()),
                                       "disk": ["total": disk?.volumeTotalCapacity ?? 0, "free": disk?.volumeAvailableCapacityForImportantUsage ?? 0],
                                       "categories": cats]
             if let d = try? JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys]) {

@@ -1,5 +1,5 @@
 #!/bin/zsh
-# 编译并打包成 build/Toolula Trim.app
+# 编译并打包成 build/Spacious.app
 set -e
 cd "$(dirname "$0")"
 # 默认编译通用版 (Apple 芯片 + Intel 都能用); FAST=1 ./build_app.sh 只编译本机芯片, 快一点
@@ -7,7 +7,7 @@ if [[ -n "$FAST" ]]; then ARCHS=(); else ARCHS=(--arch arm64 --arch x86_64); fi
 swift build -c release "${ARCHS[@]}"
 BIN="$(swift build -c release "${ARCHS[@]}" --show-bin-path)/ToolulaCleaner"
 VERSION="$(cat VERSION)"
-APP="build/Toolula Trim.app"
+APP="build/Spacious.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/ToolulaCleaner"
@@ -20,8 +20,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>Toolula Trim</string>
-  <key>CFBundleDisplayName</key><string>Toolula Trim</string>
+  <key>CFBundleName</key><string>Spacious</string>
+  <key>CFBundleDisplayName</key><string>Spacious</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleLocalizations</key><array><string>zh-Hans</string><string>zh-Hant</string><string>en</string><string>ja</string><string>ko</string><string>de</string><string>fr</string><string>es</string><string>pt</string><string>ru</string></array>
   <key>CFBundleAllowMixedLocalizations</key><true/>

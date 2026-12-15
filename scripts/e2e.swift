@@ -6,7 +6,7 @@ import ApplicationServices
 
 let fm = FileManager.default
 let appPath = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-    .appendingPathComponent("build/Toolula Trim.app")
+    .appendingPathComponent("build/Spacious.app")
 var failed = 0
 func check(_ ok: Bool, _ what: String) {
     print(ok ? "  ✅ \(what)" : "  ❌ \(what)")

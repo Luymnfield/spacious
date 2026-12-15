@@ -36,7 +36,7 @@ enum LowSpace {
         guard r.fire else { return }
         let c = UNMutableNotificationContent()
         c.title = L("硬盘空间快不够了")
-        c.body = L("只剩 %@。打开 Toolula Trim，用「腾出空间」挑一组可以安全删除的东西。", "\(SystemInfo.size(d.free))")
+        c.body = L("只剩 %@。打开 Spacious，用「腾出空间」挑一组可以安全删除的东西。", "\(SystemInfo.size(d.free))")
         c.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "lowSpace", content: c, trigger: nil))
     }

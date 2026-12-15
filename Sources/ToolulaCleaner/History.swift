@@ -3,7 +3,7 @@ import SwiftUI
 
 // 记住变化: 每天记一次各类别和较大项目的大小, 以及清理过什么.
 // 这样就能说出「这周涨了多少」「哪个涨得最多」「清理后又长回来了」.
-// 只存在这台电脑上 (~/Library/Application Support/Toolula Trim/history.json), 设置里可以关掉并删除.
+// 只存在这台电脑上 (~/Library/Application Support/Spacious/history.json), 设置里可以关掉并删除.
 
 struct ScanSnapshot: Codable, Sendable {
     var date: Date
@@ -39,7 +39,7 @@ final class ScanHistory {
     private var _file = HistoryFile()
     private var loadedFor: String?
     /// 跟着个人文件夹走: 测试和端到端测试用假个人文件夹时, 不会碰到真实的记录
-    var url: URL { Scanner.u("Library/Application Support/Toolula Trim/history.json") }
+    var url: URL { Scanner.u("Library/Application Support/Spacious/history.json") }
 
     var file: HistoryFile {
         get { ensure(); return _file }
@@ -172,7 +172,7 @@ struct ChangesView: View {
             if !h.enabled {
                 Text(L("「记住变化」已关闭，打开后从下次扫描开始记录。")).foregroundStyle(.secondary)
             } else if h.baseline() == nil {
-                Text(L("还要再多扫描几天，才能看出变化。每天打开 Trim 扫描一次就会自动记录。")).foregroundStyle(.secondary)
+                Text(L("还要再多扫描几天，才能看出变化。每天打开 Spacious 扫描一次就会自动记录。")).foregroundStyle(.secondary)
             } else {
                 section(L("这周涨得最多的"), grew, empty: L("这周没有明显变大的东西")) { "+" + Scanner.bytes($0.delta) }
                 section(L("清理后又长回来的"), back, empty: L("没有清理后又长回来的东西")) { Scanner.bytes($0.size) }

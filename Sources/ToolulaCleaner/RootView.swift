@@ -55,7 +55,7 @@ struct RootView: View {
         .sheet(isPresented: $store.showFailures) { FailureSheet() }
         .toolbar {
         }
-        .navigationTitle("Toolula Trim")
+        .navigationTitle("Spacious")
         .navigationSubtitle(subtitle)
         .confirmationDialog(L("确认清理？"), isPresented: Binding(get: { store.pendingClean != nil },
                                                           set: { if !$0 { store.pendingClean = nil } }),
@@ -97,8 +97,8 @@ struct RootView: View {
                 HStack(spacing: 10) {
                     Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 34, height: 34)
                     VStack(alignment: .leading, spacing: 0) {
-                        Text(verbatim: "Toolula Trim").font(.system(size: 14, weight: .semibold))
-                        Text(verbatim: "toolula.com").font(.system(size: 10.5)).foregroundStyle(Palette.muted)
+                        Text(verbatim: "Spacious").font(.system(size: 14, weight: .semibold))
+                        Text(verbatim: "by Toolula").font(.system(size: 10.5)).foregroundStyle(Palette.muted)
                     }
                     Spacer(minLength: 0)
                 }

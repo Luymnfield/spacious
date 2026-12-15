@@ -229,7 +229,7 @@ enum Scanner {
     static func downloads(_ ctx: ScanContext) -> ScanOutput {
         let keys: Set<URLResourceKey> = [.contentModificationDateKey, .addedToDirectoryDateKey]
         guard let list = try? FileManager.default.contentsOfDirectory(at: u("Downloads"), includingPropertiesForKeys: Array(keys)) else {
-            return ScanOutput(error: L("没有权限读取下载文件夹。请在「系统设置 › 隐私与安全性 › 文件与文件夹」里允许 Toolula Trim。"))
+            return ScanOutput(error: L("没有权限读取下载文件夹。请在「系统设置 › 隐私与安全性 › 文件与文件夹」里允许 Spacious。"))
         }
         let cutoff = Date().addingTimeInterval(-Double(ctx.downloadsDays) * 86400)
         let cands = list.filter { !$0.lastPathComponent.hasPrefix(".") }.compactMap { f -> Candidate? in

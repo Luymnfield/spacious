@@ -25,7 +25,7 @@ struct MenuBarContent: View {
             Text(L("可清理 %@", Scanner.bytes(store.junkTotal)))
         }
         Divider()
-        Button(L("打开 Toolula Trim")) { MainWindow.show() }
+        Button(L("打开 Spacious")) { MainWindow.show() }
         Button(L("全面扫描")) { store.scan(CategoryKind.full); MainWindow.show() }
         Menu(L("腾出空间…")) {
             ForEach([5, 10, 20, 50, 100], id: \.self) { gb in

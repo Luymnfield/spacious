@@ -1,4 +1,4 @@
-// 生成 Toolula Trim 的图标 (森林 Sage): 暖白圆角方块上, 一个被「修剪」掉一段的深绿圆环,
+// 生成 Spacious 的图标 (森林 Sage): 暖白圆角方块上, 一个被「修剪」掉一段的深绿圆环,
 // 缺口处一颗薄荷绿小圆点 —— 硬盘空出了一块.
 // 用法: swift scripts/make_icon.swift Resources
 //   生成 Resources/toolula_trim_icon.png 和 Resources/AppIcon.icns
