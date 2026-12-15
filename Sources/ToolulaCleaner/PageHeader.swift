@@ -10,19 +10,20 @@ struct PageHeader<Trailing: View, Bar: View>: View {
     @ViewBuilder let bar: () -> Bar
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 15) {
             HStack(alignment: .center, spacing: 16) {
                 IconBadge(icon: icon)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.system(size: 24, weight: .semibold)).tracking(-0.3)
-                    Text(desc).font(.system(size: 12.5)).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title).font(.system(size: 25, weight: .semibold)).tracking(-0.35)
+                    Text(desc).font(.system(size: 13)).foregroundStyle(Palette.muted)
+                        .lineSpacing(1.5).fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer()
+                Spacer(minLength: 16)
                 trailing()
             }
             HStack(spacing: 10) { bar() }
         }
-        .padding(.horizontal, 30).padding(.top, 26).padding(.bottom, 16)
+        .padding(.horizontal, 30).padding(.top, 24).padding(.bottom, 16)
     }
 }
 
@@ -32,10 +33,11 @@ struct BigNumber: View {
     let sub: String
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
-            Text(value).font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
+            Text(value).font(.system(size: 32, weight: .semibold, design: .rounded)).monospacedDigit()
+                .tracking(-0.5)
                 .foregroundStyle(Palette.display)
                 .contentTransition(.numericText())
-            Text(sub).font(.system(size: 12)).foregroundStyle(Palette.muted)
+            Text(sub).font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundStyle(Palette.muted)
         }
     }
 }
@@ -47,10 +49,27 @@ struct CenterNote: View {
     let text: String
     var color: Color = .toolula
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 40, weight: .light)).symbolRenderingMode(.hierarchical).foregroundStyle(color)
-            Text(title).font(.system(size: 19, weight: .semibold))
-            Text(text).font(.system(size: 13)).foregroundStyle(Palette.muted).multilineTextAlignment(.center).frame(maxWidth: 460)
+        VStack(spacing: 14) {
+            ZStack {
+                Circle()
+                    .fill(color.opacity(0.10))
+                    .frame(width: 72, height: 72)
+                Circle()
+                    .strokeBorder(color.opacity(0.20), lineWidth: 0.75)
+                    .frame(width: 72, height: 72)
+                Image(systemName: icon)
+                    .font(.system(size: 32, weight: .regular))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(color)
+            }
+            VStack(spacing: 6) {
+                Text(title).font(.system(size: 19, weight: .semibold)).tracking(-0.2)
+                Text(text).font(.system(size: 13)).foregroundStyle(Palette.muted)
+                    .lineSpacing(2)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 460)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 }
@@ -60,9 +79,10 @@ struct Badge: View {
     let text: String
     var color: Color = .orange
     var body: some View {
-        Text(text).font(.caption.weight(.medium)).foregroundStyle(color)
+        Text(text).font(.system(size: 11, weight: .medium)).foregroundStyle(color)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .background(Capsule().fill(color.opacity(0.12)))
+            .overlay(Capsule().strokeBorder(color.opacity(0.24), lineWidth: 0.5))
             .lineLimit(1).fixedSize()
     }
 }

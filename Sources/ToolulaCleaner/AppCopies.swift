@@ -231,34 +231,29 @@ struct CopiesPane: View {
         VStack(spacing: 0) {
             HStack(spacing: 16) {
                 IconBadge(icon: "square.on.square")
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(L("重复的应用")).font(.system(size: 24, weight: .semibold)).tracking(-0.3)
-                    Text(L("同一个应用有好几份，启动台里就会出现好几个一样的图标")).font(.system(size: 12.5)).foregroundStyle(Palette.muted)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(L("重复的应用")).font(.system(size: 25, weight: .semibold)).tracking(-0.35)
+                    Text(L("同一个应用有好几份，启动台里就会出现好几个一样的图标")).font(.system(size: 13)).foregroundStyle(Palette.muted)
                 }
                 Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text(un.copiesScanned ? "\(un.copiesExtraCount)" : "—").font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(Palette.display)
-                    Text(un.copiesScanned ? L("份多余的") : " ").font(.system(size: 12)).foregroundStyle(Palette.muted)
-                }
+                BigNumber(value: un.copiesScanned ? "\(un.copiesExtraCount)" : "—", sub: un.copiesScanned ? L("份多余的") : " ")
                 Button { un.scanCopies() } label: { Label(L("重新扫描"), systemImage: "arrow.clockwise") }
+                    .buttonStyle(SecondaryActionButtonStyle(compact: true))
                     .disabled(un.copiesScanning)
             }
-            .padding(.horizontal, 30).padding(.top, 26).padding(.bottom, 16)
+            .padding(.horizontal, 30).padding(.top, 24).padding(.bottom, 16)
             Hairline()
             Group {
                 if un.copiesScanning && un.copies.isEmpty {
                     VStack(spacing: 12) { ProgressView().controlSize(.large); Text(L("正在查找…")).foregroundStyle(Palette.muted) }
                 } else if un.copiesScanned && un.copies.isEmpty {
-                    VStack(spacing: 12) {
-                        Image(systemName: "checkmark.seal").font(.system(size: 40, weight: .light)).foregroundStyle(Palette.gold)
-                        Text(L("没有重复的应用")).font(.system(size: 19, weight: .semibold))
-                    }
+                    CenterNote(icon: "checkmark.seal", title: L("没有重复的应用"), text: "", color: Palette.gold)
                 } else {
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 14) {
                             ForEach(un.copies) { g in CopyGroupView(group: g) }
                         }
-                        .padding(.horizontal, 24).padding(.vertical, 14)
+                        .padding(.horizontal, 24).padding(.vertical, 16)
                         .overlayScrollers()
                     }
                 }
@@ -267,13 +262,15 @@ struct CopiesPane: View {
             if !un.copies.isEmpty {
                 HStack(spacing: 12) {
                     Text(L("已选 %@ 份 · %@", "\(un.copiesSelected.count)", "\(Scanner.bytes(un.copiesSelectedSize))"))
-                        .foregroundStyle(Palette.muted).monospacedDigit()
+                        .font(.system(size: 13, weight: .medium)).foregroundStyle(Palette.muted).monospacedDigit()
                     Spacer()
-                    Text(L("移到废纸篓")).font(.caption).foregroundStyle(.tertiary)
+                    Text(L("移到废纸篓")).font(.system(size: 11.5)).foregroundStyle(Palette.muted.opacity(0.8))
                     Button { un.pendingCopyClean = true } label: {
-                        Label(un.busy ? L("正在清理…") : L("删掉多余的"), systemImage: "wand.and.stars").frame(minWidth: 110)
+                        Label(un.busy ? L("正在清理…") : L("删掉多余的"), systemImage: "wand.and.stars")
+                            .fixedSize(horizontal: true, vertical: false)
+                            .frame(minWidth: 112)
                     }
-                    .buttonStyle(.borderedProminent).tint(Color.toolula).controlSize(.large)
+                    .buttonStyle(PrimaryActionButtonStyle(tint: Palette.ink))
                     .disabled(un.copiesSelected.isEmpty || un.busy)
                     .accessibilityIdentifier("copies-clean")
                 }
@@ -297,20 +294,24 @@ struct CopyGroupView: View {
     @EnvironmentObject var un: UninstallStore
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
                 Image(nsImage: IconCache.icon(group.copies[0].url.path)).resizable().frame(width: 28, height: 28)
-                Text(group.name).font(.headline)
-                Text(L("%@ 份", "\(group.copies.count)")).foregroundStyle(Palette.muted)
+                Text(group.name).font(.system(size: 14.5, weight: .semibold))
+                Text(L("%@ 份", "\(group.copies.count)")).font(.system(size: 12.5)).monospacedDigit().foregroundStyle(Palette.muted)
                 Spacer()
             }
-            .padding(.horizontal, 6)
-            ForEach(group.copies) { c in
-                CopyRowView(copy: c) { un.toggleCopy(group.id, c.id) }
+            .padding(.horizontal, 14).padding(.vertical, 10)
+            Hairline(subtle: true)
+            VStack(spacing: 0) {
+                ForEach(Array(group.copies.enumerated()), id: \.element.id) { idx, c in
+                    if idx > 0 { InsetDivider(leading: 44, trailing: 14) }
+                    CopyRowView(copy: c) { un.toggleCopy(group.id, c.id) }
+                }
             }
+            .padding(4)
         }
-        .padding(10)
-        .card(radius: 12)
+        .card(radius: 14)
     }
 }
 
@@ -325,24 +326,24 @@ struct CopyRowView: View {
                 Image(systemName: copy.selected ? "checkmark.square.fill" : "square")
                     .font(.system(size: 15)).foregroundStyle(copy.selected ? Color.toolula : Color.secondary)
                     .opacity(copy.running ? 0.35 : 1)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(Scanner.short(copy.url)).lineLimit(1).truncationMode(.middle)
+                VStack(alignment: .leading, spacing: 2.5) {
+                    Text(Scanner.short(copy.url)).font(.system(size: 13)).lineLimit(1).truncationMode(.middle)
                     HStack(spacing: 6) {
                         if !copy.version.isEmpty { Text(verbatim: "v" + copy.version) }
                         Text(usedText(copy))
-                        if copy.inBuildFolder { tag(L("项目编译出来的"), Palette.amber) }
-                        if copy.running { tag(L("正在运行"), .green) }
-                        if !copy.selected { tag(L("留下"), Color.toolula) }
+                        if copy.inBuildFolder { Badge(text: L("项目编译出来的"), color: Palette.amber) }
+                        if copy.running { Badge(text: L("正在运行"), color: .green) }
+                        if !copy.selected { Badge(text: L("留下"), color: Palette.ink) }
                     }
                     .font(.caption).foregroundStyle(Palette.muted)
                 }
                 Spacer(minLength: 6)
                 Button { NSWorkspace.shared.activateFileViewerSelecting([copy.url]) } label: { Image(systemName: "magnifyingglass") }
                     .buttonStyle(.borderless).help(L("在访达中显示")).opacity(hover ? 1 : 0)
-                Text(Scanner.bytes(copy.size)).font(.callout).monospacedDigit().foregroundStyle(Palette.muted)
-                    .frame(minWidth: 70, alignment: .trailing)
+                Text(Scanner.bytes(copy.size)).font(.system(size: 13, weight: .medium, design: .rounded)).monospacedDigit().foregroundStyle(Palette.muted)
+                    .frame(minWidth: 74, alignment: .trailing)
             }
-            .padding(.horizontal, 8).padding(.vertical, 6)
+            .padding(.horizontal, 10).padding(.vertical, 7.5)
             .background(RowBackground(hover: hover))
             .contentShape(Rectangle())
         }

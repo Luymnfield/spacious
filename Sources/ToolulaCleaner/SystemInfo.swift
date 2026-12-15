@@ -172,7 +172,7 @@ final class SystemInfo: ObservableObject {
 
     func updateDisks() {
         if Demo.on {
-            disks = [DiskInfo(id: "/", name: "Macintosh HD", total: Demo.diskTotal, free: Demo.diskFree, isSystem: true, isInternal: true)]
+            disks = [DiskInfo(id: "/", name: "Macintosh HD", total: Demo.diskTotal, free: Demo.diskFree, isSystem: true, isInternal: true, purgeable: Demo.diskPurgeable)]
             return
         }
         let keys: [URLResourceKey] = [.volumeNameKey, .volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey,
