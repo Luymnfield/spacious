@@ -11,14 +11,20 @@ struct DuplicatesView: View {
                 BigNumber(value: dup.scanned ? Scanner.bytes(dup.wasted) : "—",
                           sub: dup.scanned ? L("%@ 组重复", "\(dup.groups.count)") : " ")
             } bar: {
-                Label(L("只找个人文件夹里你自己的文件（不含资源库、隐藏文件夹和照片图库）。每组默认留下最早的那份，开发项目里的文件默认不勾选。"), systemImage: "info.circle")
-                    .font(.callout).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
+                HStack(alignment: .firstTextBaseline, spacing: 7) {
+                    Image(systemName: "info.circle").font(.system(size: 12.5))
+                    Text(L("只找个人文件夹里你自己的文件（不含资源库、隐藏文件夹和照片图库）。每组默认留下最早的那份，开发项目里的文件默认不勾选。"))
+                        .font(.system(size: 12.5)).lineSpacing(1.5)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .foregroundStyle(Palette.muted)
                 Spacer(minLength: 12)
                 Picker(L("大于"), selection: $dup.minSizeMB) {
                     Text("1 MB").tag(1); Text("10 MB").tag(10); Text("100 MB").tag(100)
                 }
                 .fixedSize()
                 Button { dup.scan() } label: { Label(dup.scanned ? L("重新查找") : L("开始查找"), systemImage: "arrow.clockwise") }
+                    .buttonStyle(SecondaryActionButtonStyle(compact: true))
                     .disabled(dup.scanning)
             }
             Hairline()
@@ -40,20 +46,20 @@ struct DuplicatesView: View {
                 Text(L("正在比较文件内容，文件多时需要一两分钟…")).foregroundStyle(Palette.muted)
             }
         } else if !dup.scanned {
-            VStack(spacing: 18) {
+            VStack(spacing: 20) {
                 CenterNote(icon: "doc.on.doc", title: L("查找重复文件"), text: L("先按大小筛选，再逐字节比较内容，只有完全一样的才算重复。"))
                 Button { dup.scan() } label: { Label(L("开始查找"), systemImage: "magnifyingglass").frame(minWidth: 140) }
-                    .buttonStyle(.borderedProminent).tint(Color.toolula).controlSize(.large)
+                    .buttonStyle(PrimaryActionButtonStyle(tint: Palette.ink))
                     .accessibilityIdentifier("dup-scan")
             }
         } else if dup.groups.isEmpty {
             CenterNote(icon: "checkmark.seal", title: L("很干净"), text: L("没有找到重复的文件"), color: Palette.gold)
         } else {
             ScrollView {
-                LazyVStack(spacing: 12) {
+                LazyVStack(spacing: 14) {
                     ForEach(dup.groups) { g in GroupCard(group: g) }
                 }
-                .padding(.horizontal, 24).padding(.vertical, 14)
+                .padding(.horizontal, 24).padding(.vertical, 16)
                 .overlayScrollers()
             }
             .opacity(dup.cleaning ? 0.5 : 1)
@@ -61,17 +67,22 @@ struct DuplicatesView: View {
     }
 
     var footer: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             Button(L("每组只留一份")) { dup.selectAllButOne() }
+                .buttonStyle(SecondaryActionButtonStyle(compact: true))
             Button(L("全不选")) { dup.selectNone() }
+                .buttonStyle(SecondaryActionButtonStyle(compact: true))
             Text(L("已选 %@ 个 · %@", "\(dup.selectedFiles.count)", "\(Scanner.bytes(dup.selectedSize))"))
-                .foregroundStyle(Palette.muted).monospacedDigit()
+                .font(.system(size: 13, weight: .medium)).foregroundStyle(Palette.muted).monospacedDigit()
+                .padding(.leading, 4)
             Spacer()
-            Text(L("移到废纸篓")).font(.caption).foregroundStyle(.tertiary)
+            Text(L("移到废纸篓")).font(.system(size: 11.5)).foregroundStyle(Palette.muted.opacity(0.8))
             Button { dup.pendingClean = true } label: {
-                Label(dup.cleaning ? L("正在清理…") : L("清理所选"), systemImage: "wand.and.stars").frame(minWidth: 110)
+                Label(dup.cleaning ? L("正在清理…") : L("清理所选"), systemImage: "wand.and.stars")
+                    .fixedSize(horizontal: true, vertical: false)
+                    .frame(minWidth: 112)
             }
-            .buttonStyle(.borderedProminent).tint(Color.toolula).controlSize(.large)
+            .buttonStyle(PrimaryActionButtonStyle(tint: Palette.ink))
             .disabled(dup.selectedFiles.isEmpty || dup.cleaning)
             .accessibilityIdentifier("dup-clean")
         }
@@ -86,21 +97,30 @@ struct GroupCard: View {
     @EnvironmentObject var dup: DuplicateStore
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 12) {
                 Image(nsImage: IconCache.icon(group.files[0].url.path)).resizable().frame(width: 30, height: 30)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(group.files[0].url.lastPathComponent).font(.headline).lineLimit(1)
-                    Text(L("%@ 份，每份 %@", "\(group.files.count)", "\(Scanner.bytes(group.size))")).font(.caption).foregroundStyle(Palette.muted)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(group.files[0].url.lastPathComponent).font(.system(size: 14, weight: .semibold)).lineLimit(1)
+                    Text(L("%@ 份，每份 %@", "\(group.files.count)", "\(Scanner.bytes(group.size))"))
+                        .font(.system(size: 11.5)).monospacedDigit().foregroundStyle(Palette.muted)
                 }
                 Spacer()
-                Text(L("可腾出 %@", "\(Scanner.bytes(group.wasted))")).font(.callout.weight(.medium)).monospacedDigit()
+                Text(L("可腾出 %@", "\(Scanner.bytes(group.wasted))"))
+                    .font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(Palette.display)
             }
-            .padding(.horizontal, 12).padding(.top, 10).padding(.bottom, 4)
-            ForEach(group.files) { f in FileRow(groupID: group.id, file: f) }
+            .padding(.horizontal, 16).padding(.vertical, 11)
+            Hairline(subtle: true)
+            VStack(spacing: 0) {
+                ForEach(Array(group.files.enumerated()), id: \.element.id) { idx, f in
+                    if idx > 0 { InsetDivider(leading: 42, trailing: 14) }
+                    FileRow(groupID: group.id, file: f)
+                }
+            }
+            .padding(4)
         }
-        .padding(.bottom, 6)
-        .card(radius: 12)
+        .card(radius: 14)
     }
 }
 
@@ -114,18 +134,19 @@ struct FileRow: View {
         HStack(spacing: 10) {
             Toggle("", isOn: Binding(get: { file.selected }, set: { _ in dup.toggle(groupID, file.id) }))
                 .toggleStyle(.checkbox).labelsHidden()
-            Text(Scanner.short(file.url.deletingLastPathComponent())).lineLimit(1).truncationMode(.middle)
+            Text(Scanner.short(file.url.deletingLastPathComponent()))
+                .font(.system(size: 12.5))
+                .lineLimit(1).truncationMode(.middle)
                 .foregroundStyle(file.selected ? Palette.text : Palette.muted)
             Spacer(minLength: 8)
-            Text(file.created, style: .date).font(.caption).foregroundStyle(.tertiary)
-            if file.inProject { Badge(text: L("在开发项目里")) }
-            if !file.selected { Badge(text: L("保留"), color: .toolula) }
+            Text(file.created, style: .date).font(.system(size: 11.5)).monospacedDigit().foregroundStyle(Palette.muted.opacity(0.8))
+            if file.inProject { Badge(text: L("在开发项目里"), color: Palette.amber) }
+            if !file.selected { Badge(text: L("保留"), color: Palette.ink) }
             Button { NSWorkspace.shared.activateFileViewerSelecting([file.url]) } label: { Image(systemName: "magnifyingglass") }
                 .buttonStyle(.borderless).help(L("在访达中显示")).opacity(hover ? 1 : 0)
         }
-        .padding(.horizontal, 12).padding(.vertical, 5)
+        .padding(.horizontal, 12).padding(.vertical, 7)
         .background(RowBackground(hover: hover))
-        .padding(.horizontal, 4)
         .contentShape(Rectangle())
         .onTapGesture { dup.toggle(groupID, file.id) }
         .onHover { hover = $0 }

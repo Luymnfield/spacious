@@ -20,38 +20,46 @@ struct CategoryView: View {
     }
 
     var header: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 15) {
             HStack(alignment: .center, spacing: 16) {
                 IconBadge(icon: kind.icon)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(kind.longTitle).font(.system(size: 24, weight: .semibold)).tracking(-0.3)
-                    Text(kind.desc).font(.system(size: 12.5)).foregroundStyle(Palette.muted)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(kind.longTitle).font(.system(size: 25, weight: .semibold)).tracking(-0.35)
+                    Text(kind.desc).font(.system(size: 13)).foregroundStyle(Palette.muted)
+                        .lineSpacing(1.5).fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer()
+                Spacer(minLength: 16)
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(st.scanned ? Scanner.bytes(st.total) : "—")
-                        .font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
+                        .font(.system(size: 32, weight: .semibold, design: .rounded)).tracking(-0.5).monospacedDigit()
                         .foregroundStyle(Palette.display)
                         .contentTransition(.numericText())
-                    Text(st.scanned ? L("共 %@ 项", "\(st.items.count)") : " ").font(.system(size: 12)).foregroundStyle(Palette.muted)
+                    Text(st.scanned ? L("共 %@ 项", "\(st.items.count)") : " ")
+                        .font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundStyle(Palette.muted)
                     if st.scanned, let g = ScanHistory.shared.categoryGrowth(kind), abs(g) >= 100_000_000 {
                         Text(g > 0 ? L("比上周多 %@", Scanner.bytes(g)) : L("比上周少 %@", Scanner.bytes(-g)))
-                            .font(.caption).foregroundStyle(g > 0 ? Palette.amber : Palette.muted)
+                            .font(.caption.weight(.medium)).foregroundStyle(g > 0 ? Palette.amber : Palette.muted)
                     }
                 }
             }
-            HStack(spacing: 10) {
-                Label(kind.notice, systemImage: kind == .trash || kind.isUserData ? "exclamationmark.triangle" : "info.circle")
-                    .font(.callout)
-                    .foregroundStyle(kind == .trash || kind.isUserData ? Palette.amber : Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
+            HStack(alignment: .center, spacing: 10) {
+                HStack(alignment: .firstTextBaseline, spacing: 7) {
+                    Image(systemName: kind == .trash || kind.isUserData ? "exclamationmark.triangle" : "info.circle")
+                        .font(.system(size: 12.5))
+                    Text(kind.notice)
+                        .font(.system(size: 12.5))
+                        .lineSpacing(1.5)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .foregroundStyle(kind == .trash || kind.isUserData ? Palette.amber : Palette.muted)
                 Spacer(minLength: 12)
                 options
                 Button { store.scan([kind]) } label: { Label(L("重新扫描"), systemImage: "arrow.clockwise") }
+                    .buttonStyle(SecondaryActionButtonStyle(compact: true))
                     .disabled(st.scanning)
             }
         }
-        .padding(.horizontal, 30).padding(.top, 26).padding(.bottom, 16)
+        .padding(.horizontal, 30).padding(.top, 24).padding(.bottom, 16)
     }
 
     @ViewBuilder var options: some View {
@@ -65,12 +73,18 @@ struct CategoryView: View {
                 Text(L("30 天")).tag(30); Text(L("90 天")).tag(90); Text(L("半年")).tag(180); Text(L("1 年")).tag(365)
             }
             .fixedSize()
-        } else if kind == .projects || kind == .systemData {
+        } else if kind == .projects || kind == .systemData || kind == .installers {
             Menu {
                 ForEach([30, 60, 90, 180, 365], id: \.self) { d in
                     Button(L("超过 %@ 天没动过的", "\(d)")) { store.selectIdle(kind, days: d) }
                 }
-            } label: { Text(L("选中很久没动的")) }
+            } label: {
+                HStack(spacing: 5) {
+                    Text(L("选中很久没动的"))
+                    Image(systemName: "chevron.down").font(.system(size: 9, weight: .semibold)).foregroundStyle(Palette.muted)
+                }
+            }
+            .secondaryMenuChrome(compact: true)
             .fixedSize()
             .accessibilityIdentifier("select-idle")
         }
@@ -86,9 +100,11 @@ struct CategoryView: View {
             VStack(spacing: 14) {
                 Image(systemName: "lock.shield").font(.system(size: 40, weight: .light)).foregroundStyle(Palette.amber)
                 Text(err).multilineTextAlignment(.center).foregroundStyle(Palette.muted).frame(maxWidth: 420)
-                HStack {
-                    Button(L("去开启")) { store.openFullDiskAccessSettings() }.buttonStyle(.borderedProminent).tint(Palette.amber)
+                HStack(spacing: 10) {
+                    Button(L("去开启")) { store.openFullDiskAccessSettings() }
+                        .buttonStyle(PrimaryActionButtonStyle(tint: Palette.amber, compact: true))
                     Button(L("重新检查")) { store.scan([kind]) }
+                        .buttonStyle(SecondaryActionButtonStyle(compact: true))
                 }
             }
         } else if st.scanned && st.items.isEmpty {
@@ -96,7 +112,8 @@ struct CategoryView: View {
         } else {
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    ForEach(st.items) { item in
+                    ForEach(Array(st.items.enumerated()), id: \.element.id) { idx, item in
+                        if idx > 0 { InsetDivider(leading: 56, trailing: 14) }
                         ItemRow(item: item, toggle: { store.toggle(kind, item.id) },
                                 hide: kind == .trash ? nil : { store.hide(kind, item.id) },
                                 shrink: Shrink.eligible(item, kind: kind) ? { store.shrink(kind, item) } : nil).equatable()
@@ -104,7 +121,7 @@ struct CategoryView: View {
                 }
                 .padding(6)
                 .card(radius: 14)
-                .padding(.horizontal, 22).padding(.vertical, 16)
+                .padding(.horizontal, 24).padding(.vertical, 16)
                 .overlayScrollers()
             }
             .opacity(st.scanning ? 0.5 : 1)
@@ -115,26 +132,26 @@ struct CategoryView: View {
         let allOn = st.selectedCount == st.items.count
         return HStack(spacing: 12) {
             Button(allOn ? L("全不选") : L("全选")) { store.selectAll(kind, !allOn) }
+                .buttonStyle(SecondaryActionButtonStyle(compact: true))
             Text(L("已选 %@ 项 · %@", "\(st.selectedCount)", "\(Scanner.bytes(st.selectedSize))"))
-                .foregroundStyle(Palette.muted).monospacedDigit()
+                .font(.system(size: 13, weight: .medium)).foregroundStyle(Palette.muted).monospacedDigit()
             if let n = store.hiddenCounts[kind], n > 0 {
                 Button(L("显示隐藏的 %@ 项", "\(n)")) { store.unhideAll(kind) }
                     .buttonStyle(.link).font(.callout)
             }
             Spacer()
             if !store.permanent(kind) {
-                Text(L("移到废纸篓")).font(.caption).foregroundStyle(.tertiary)
+                Text(L("移到废纸篓")).font(.system(size: 11.5)).foregroundStyle(Palette.muted.opacity(0.8))
             }
             Button {
                 store.requestClean([kind])
             } label: {
                 Label(store.cleaning ? L("正在清理…") : (kind == .trash ? L("清空所选") : L("清理所选")),
                       systemImage: kind == .trash ? "trash" : "wand.and.stars")
-                    .frame(minWidth: 110)
+                    .fixedSize(horizontal: true, vertical: false)
+                    .frame(minWidth: 112)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(kind == .trash ? Palette.rust : Color.toolula)
-            .controlSize(.large)
+            .buttonStyle(PrimaryActionButtonStyle(tint: kind == .trash ? Palette.rust : Palette.ink))
             .disabled(st.selectedCount == 0 || store.cleaning || st.scanning)
             .accessibilityIdentifier("category-clean")
         }
@@ -163,9 +180,9 @@ struct ItemRow: View, Equatable {
                 .toggleStyle(.checkbox).labelsHidden()
             Image(nsImage: IconCache.icon(item.iconPath ?? item.url.path))
                 .resizable().frame(width: 30, height: 30)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(item.name).lineLimit(1)
-                Text(item.detail).font(.system(size: 11)).foregroundStyle(Palette.muted).lineLimit(1).truncationMode(.middle)
+            VStack(alignment: .leading, spacing: 2.5) {
+                Text(item.name).font(.system(size: 13.5, weight: .medium)).lineLimit(1)
+                Text(item.detail).font(.system(size: 11.5)).foregroundStyle(Palette.muted).lineLimit(1).truncationMode(.middle)
             }
             Spacer(minLength: 12)
             if item.cameBack {
@@ -201,10 +218,11 @@ struct ItemRow: View, Equatable {
             .opacity(hover && item.command == nil ? 1 : 0)
             .disabled(item.command != nil)
             Text(item.command != nil && item.size == 0 ? "—" : Scanner.bytes(item.size))
-                .font(.system(size: 13, weight: .medium, design: .rounded)).monospacedDigit()
-                .frame(minWidth: 80, alignment: .trailing)
+                .font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit()
+                .foregroundStyle(item.selected ? Palette.text : Palette.muted)
+                .frame(minWidth: 82, alignment: .trailing)
         }
-        .padding(.horizontal, 12).padding(.vertical, 9)
+        .padding(.horizontal, 12).padding(.vertical, 9.5)
         .background(RowBackground(hover: hover))
         .contentShape(Rectangle())
         .onTapGesture { toggle() }
@@ -230,9 +248,7 @@ struct ItemRow: View, Equatable {
 
 extension ItemRow {
     func tag(_ s: String, _ c: Color) -> some View {
-        Text(s).font(.caption.weight(.medium)).foregroundStyle(c)
-            .padding(.horizontal, 8).padding(.vertical, 3)
-            .background(Capsule().fill(c.opacity(0.12)))
+        Badge(text: s, color: c)
     }
 }
 

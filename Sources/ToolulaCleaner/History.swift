@@ -165,41 +165,51 @@ struct ChangesView: View {
         let back = h.cameBack(store.states)
         VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Text(L("变化")).font(.title2.weight(.bold))
+                Text(L("变化")).font(.system(size: 20, weight: .semibold)).tracking(-0.25)
                 Spacer()
-                Button(L("完成")) { dismiss() }.keyboardShortcut(.defaultAction)
+                Button(L("完成")) { dismiss() }
+                    .buttonStyle(PrimaryActionButtonStyle(tint: Palette.ink, compact: true))
+                    .keyboardShortcut(.defaultAction)
             }
             if !h.enabled {
-                Text(L("「记住变化」已关闭，打开后从下次扫描开始记录。")).foregroundStyle(.secondary)
+                Text(L("「记住变化」已关闭，打开后从下次扫描开始记录。")).font(.system(size: 13)).foregroundStyle(Palette.muted)
             } else if h.baseline() == nil {
-                Text(L("还要再多扫描几天，才能看出变化。每天打开 Spacious 扫描一次就会自动记录。")).foregroundStyle(.secondary)
+                Text(L("还要再多扫描几天，才能看出变化。每天打开 Spacious 扫描一次就会自动记录。")).font(.system(size: 13)).foregroundStyle(Palette.muted)
             } else {
                 section(L("这周涨得最多的"), grew, empty: L("这周没有明显变大的东西")) { "+" + Scanner.bytes($0.delta) }
                 section(L("清理后又长回来的"), back, empty: L("没有清理后又长回来的东西")) { Scanner.bytes($0.size) }
                 if !back.isEmpty {
                     Text(L("经常长回来的缓存，删了也只能空几天。可以考虑在右键菜单里选「以后不再显示这一项」。"))
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.caption).foregroundStyle(Palette.muted)
                 }
             }
             Text(L("这些记录只存在这台电脑上，可以在设置里关掉「记住变化」并删除。")).font(.caption).foregroundStyle(.tertiary)
         }
         .padding(22)
         .frame(width: 520)
+        .background(Palette.canvas)
     }
 
     func section(_ title: String, _ list: [ScanHistory.Change], empty: String, value: @escaping (ScanHistory.Change) -> String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.headline)
-            if list.isEmpty { Text(empty).foregroundStyle(.secondary).font(.callout) }
-            ForEach(list) { c in
-                HStack {
-                    Image(systemName: c.kind.icon).foregroundStyle(.secondary).frame(width: 18)
-                    Text(c.name).lineLimit(1).truncationMode(.middle)
-                    Spacer(minLength: 12)
-                    Text(value(c)).monospacedDigit().foregroundStyle(.secondary)
+            Text(title).font(.system(size: 13, weight: .semibold)).foregroundStyle(Palette.muted)
+            VStack(spacing: 0) {
+                if list.isEmpty {
+                    Text(empty).foregroundStyle(Palette.muted).font(.callout).padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                } else {
+                    ForEach(Array(list.enumerated()), id: \.element.id) { idx, c in
+                        if idx > 0 { InsetDivider(leading: 36, trailing: 12) }
+                        HStack {
+                            Image(systemName: c.kind.icon).foregroundStyle(Palette.ink).frame(width: 18)
+                            Text(c.name).font(.system(size: 13)).lineLimit(1).truncationMode(.middle)
+                            Spacer(minLength: 12)
+                            Text(value(c)).font(.system(size: 13, weight: .medium, design: .rounded)).monospacedDigit().foregroundStyle(Palette.muted)
+                        }
+                        .padding(.horizontal, 12).padding(.vertical, 8)
+                    }
                 }
-                .font(.callout)
             }
+            .card(radius: 12)
         }
     }
 }

@@ -86,6 +86,23 @@ enum Commands {
             if a == ["/usr/bin/xcrun", "simctl", "delete", "unavailable"] { return !c.admin }
             return !c.admin && a.count == 5 && Array(a[1...3]) == ["simctl", "runtime", "delete"]
                 && matches(a[4], "[0-9A-Fa-f-]{36}")
+        case "/usr/bin/dscacheutil":
+            return !c.admin && a == ["/usr/bin/dscacheutil", "-flushcache"]
+        case "/usr/bin/killall":
+            if c.admin { return a == ["/usr/bin/killall", "-HUP", "mDNSResponder"] }
+            return a == ["/usr/bin/killall", "Finder"] || a == ["/usr/bin/killall", "Dock"]
+        case "/usr/bin/qlmanage":
+            return !c.admin && (a == ["/usr/bin/qlmanage", "-r"] || a == ["/usr/bin/qlmanage", "-r", "cache"])
+        case "/usr/bin/atsutil":
+            return !c.admin && a == ["/usr/bin/atsutil", "databases", "-removeUser"]
+        case "/usr/bin/defaults":
+            // 演示模式: 只允许切换访达的「桌面显示图标」
+            return !c.admin && (a == ["/usr/bin/defaults", "write", "com.apple.finder", "CreateDesktop", "-bool", "false"]
+                || a == ["/usr/bin/defaults", "write", "com.apple.finder", "CreateDesktop", "-bool", "true"])
+        case "/usr/bin/pmset":
+            return !c.admin && a == ["/usr/bin/pmset", "displaysleepnow"]
+        case "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister":
+            return !c.admin && (a == [exe, "-gc"] || a == [exe, "-r", "-apps", "local,user"])
         default:
             if let docker = tool("docker"), exe == docker, !c.admin {
                 return [["builder", "prune", "-af"], ["image", "prune", "-af"], ["container", "prune", "-f"],

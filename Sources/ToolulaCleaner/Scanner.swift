@@ -3,7 +3,7 @@ import Foundation
 
 /// 清理的类别 (左侧栏每一项)
 enum CategoryKind: String, CaseIterable, Identifiable, Codable, Sendable {
-    case appCaches, logs, developer, projects, systemData, browser, downloads, trash, largeFiles
+    case appCaches, logs, developer, projects, systemData, browser, downloads, installers, trash, largeFiles
     var id: String { rawValue }
 
     /// 左侧栏用的短名字
@@ -16,6 +16,7 @@ enum CategoryKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .systemData: return L("系统数据")
         case .browser: return L("浏览器")
         case .downloads: return L("下载")
+        case .installers: return L("安装包")
         case .trash: return L("废纸篓")
         case .largeFiles: return L("大文件")
         }
@@ -30,6 +31,7 @@ enum CategoryKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .systemData: return L("系统数据")
         case .browser: return L("浏览器缓存")
         case .downloads: return L("下载里的旧文件")
+        case .installers: return L("安装包")
         case .trash: return L("废纸篓")
         case .largeFiles: return L("大文件")
         }
@@ -44,6 +46,7 @@ enum CategoryKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .systemData: return "internaldrive"
         case .browser: return "safari"
         case .downloads: return "arrow.down.circle"
+        case .installers: return "opticaldiscdrive"
         case .trash: return "trash"
         case .largeFiles: return "square.stack.3d.up"
         }
@@ -58,6 +61,7 @@ enum CategoryKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .systemData: return L("AI 模型、iPhone 备份、虚拟机、旧版本的开发工具等，系统设置里算在「系统数据」里")
         case .browser: return L("Safari、Chrome、Edge 等浏览器的网页缓存，不动书签和密码")
         case .downloads: return L("下载文件夹里很久没碰过的文件，需要你自己挑")
+        case .installers: return L("下载、桌面、文稿等常见位置留下的安装包（.dmg、.pkg、.iso 等），装完通常就不需要了")
         case .trash: return L("清空废纸篓，才会真正腾出空间")
         case .largeFiles: return L("找出个人文件夹里占地方的大文件")
         }
@@ -73,17 +77,18 @@ enum CategoryKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .systemData: return L("只有会自动重新下载的缓存默认勾选。模型、备份、虚拟机删了有代价，请看清再选。删除的东西会移到废纸篓。")
         case .browser: return L("只清理网页缓存，不会动书签、密码、历史记录和登录状态。正在运行的浏览器需要先退出。")
         case .downloads: return L("这些是你自己下载的文件，默认都不勾选，请看清楚再选。删除的文件会移到废纸篓。")
+        case .installers: return L("这些是你下载或保存的安装包，默认都不勾选，请确认应用已经装好后再清理。删除的文件会移到废纸篓。")
         case .trash: return L("清空后无法恢复，请确认里面没有还要用的东西。")
         case .largeFiles: return L("只找个人文件夹里的文件（不含资源库、隐藏文件夹和 Toolula 数据）。默认不勾选，删除的文件会移到废纸篓。")
         }
     }
 
     /// 是你自己的文件 (默认不勾选, 永远只移到废纸篓)
-    var isUserData: Bool { self == .downloads || self == .largeFiles || self == .systemData }
+    var isUserData: Bool { self == .downloads || self == .installers || self == .largeFiles || self == .systemData }
     /// 打开 App 时自动扫描的类别 (不会弹出文件夹访问授权)
     static let quick: [CategoryKind] = [.appCaches, .logs, .developer, .browser, .trash]
     /// 「全面扫描」的类别 (大文件扫描较慢, 进入它的页面才扫)
-    static let full: [CategoryKind] = [.appCaches, .logs, .developer, .projects, .systemData, .browser, .downloads, .trash]
+    static let full: [CategoryKind] = [.appCaches, .logs, .developer, .projects, .systemData, .browser, .downloads, .installers, .trash]
 }
 
 /// 可以清理的一项 (一个文件或文件夹)
@@ -171,6 +176,7 @@ enum Scanner {
         case .systemData: r = SystemData.scan()
         case .browser: r = browser(ctx)
         case .downloads: r = downloads(ctx)
+        case .installers: r = installers()
         case .trash: r = trash()
         case .largeFiles: r = largeFiles(ctx)
         }
@@ -237,6 +243,59 @@ enum Scanner {
             let last = [v?.contentModificationDate, v?.addedToDirectoryDate].compactMap { $0 }.max() ?? .distantPast
             guard last < cutoff else { return nil }
             return Candidate(url: f, selected: false, detail: L("%@ 天前 · %@", "\(Int(Date().timeIntervalSince(last) / 86400))", "\(short(f))"))
+        }
+        return ScanOutput(items: items(cands))
+    }
+
+    static let installerExts: Set<String> = ["dmg", "pkg", "mpkg", "iso", "xip"]
+    static let installerDropDirs: [String] = ["Downloads", "Desktop", "Documents", "Public"]
+
+    /// 扫描常见存放位置里的安装包 (.dmg / .pkg / .mpkg / .iso / .xip), 显示存放天数和大小, 默认不勾选
+    static func installers(now: Date = Date()) -> ScanOutput {
+        let keys: Set<URLResourceKey> = [.contentModificationDateKey, .addedToDirectoryDateKey, .isSymbolicLinkKey, .isDirectoryKey]
+        var readableDirs = 0
+        var found: [(url: URL, ageDays: Int)] = []
+        var seen = Set<String>()
+
+        func walk(_ dir: URL, depth: Int) {
+            guard let list = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: Array(keys)) else { return }
+            if depth == 0 { readableDirs += 1 }
+            for f in list {
+                let name = f.lastPathComponent
+                if name.hasPrefix(".") { continue }
+                let rv = try? f.resourceValues(forKeys: keys)
+                if rv?.isSymbolicLink == true { continue }
+                let ext = f.pathExtension.lowercased()
+                if installerExts.contains(ext) {
+                    let normPath = Safety.normalized(f.path)
+                    guard seen.insert(normPath).inserted else { continue }
+                    let last = [rv?.contentModificationDate, rv?.addedToDirectoryDate].compactMap { $0 }.max() ?? now
+                    let days = max(0, Int(now.timeIntervalSince(last) / 86400))
+                    found.append((f, days))
+                } else if depth < 2, rv?.isDirectory == true, !isPackage(name) {
+                    walk(f, depth: depth + 1)
+                }
+            }
+        }
+
+        for rel in installerDropDirs {
+            let dir = u(rel)
+            var isDir: ObjCBool = false
+            if FileManager.default.fileExists(atPath: dir.path, isDirectory: &isDir), isDir.boolValue {
+                walk(dir, depth: 0)
+            }
+        }
+
+        if readableDirs == 0 && installerDropDirs.contains(where: { FileManager.default.fileExists(atPath: u($0).path) }) {
+            return ScanOutput(error: L("没有权限读取下载或桌面文件夹。请在「系统设置 › 隐私与安全性 › 文件与文件夹」里允许 Spacious。"))
+        }
+
+        let cands = found.map { f, days in
+            let ageText = days == 0 ? L("今天") : L("%@ 天前", "\(days)")
+            return Candidate(url: f, selected: false,
+                             detail: "\(ageText) · \(short(f.deletingLastPathComponent()))",
+                             note: f.pathExtension.uppercased(),
+                             idleDays: days)
         }
         return ScanOutput(items: items(cands))
     }
@@ -372,6 +431,13 @@ enum Safety {
         }
         if kind == .projects { return ProjectJunk.allowed(p, home: home) }
         if kind == .systemData { return SystemData.allowed(p) }
+        if kind == .installers {
+            let ext = url.pathExtension.lowercased()
+            guard Scanner.installerExts.contains(ext) else { return false }
+            return Scanner.installerDropDirs.contains { rel in
+                p.hasPrefix(normalized(Scanner.u(rel).path) + "/")
+            }
+        }
         // 开发者里的整个缓存文件夹 (例如 ~/.npm/_cacache) 本身也可以删
         if kind == .developer, Scanner.devItems.contains(where: { normalized(Scanner.u($0.0).path) == p }) { return true }
         return roots.contains { p.hasPrefix(normalized($0) + "/") }

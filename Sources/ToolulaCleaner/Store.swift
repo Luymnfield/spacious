@@ -8,7 +8,9 @@ enum Section: Hashable {
     case startup
     case duplicates
     case diskMap
+    case maintenance
     case memory
+    case utilities
 }
 
 struct CategoryState {
@@ -147,7 +149,7 @@ final class CleanerStore: ObservableObject {
     var anyScanned: Bool { states.values.contains { $0.scanned } }
     var totalCleaned: Int64 { history.reduce(0) { $0 + $1.bytes } }
     // 主页的三档: 放心删 / 看一眼再删 / 你自己的文件
-    static let yourKinds: Set<CategoryKind> = [.downloads, .largeFiles, .trash]
+    static let yourKinds: Set<CategoryKind> = [.downloads, .installers, .largeFiles, .trash]
     func tierTotal(safe: Bool) -> Int64 {
         CategoryKind.allCases.filter { !Self.yourKinds.contains($0) }
             .reduce(0) { $0 + state($1).items.filter { $0.safe == safe }.reduce(0) { $0 + $1.size } }
@@ -257,7 +259,7 @@ final class CleanerStore: ObservableObject {
             show(L("先把所有类别扫描一遍，扫描完再选一次"))
             return
         }
-        let auto: [CategoryKind] = CategoryKind.allCases.filter { $0 != .downloads && $0 != .largeFiles && $0 != .trash }
+        let auto: [CategoryKind] = CategoryKind.allCases.filter { $0 != .downloads && $0 != .installers && $0 != .largeFiles && $0 != .trash }
         var tiers: [[(CategoryKind, CleanItem)]] = [[], [], []]
         for k in auto {
             for i in state(k).items where i.note != L("正在运行") && !(i.note ?? "").contains(L("正在运行")) {

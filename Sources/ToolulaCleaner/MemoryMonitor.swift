@@ -1,5 +1,6 @@
 import AppKit
 import Darwin
+import IOKit
 import SwiftUI
 
 /// 内存压力: 和「活动监视器」一样分三档
@@ -46,6 +47,8 @@ struct MemoryGroup: Identifiable, Hashable {
     var detail: String? = nil
     /// 后台程序是哪个应用启动的 (例如 "Bionic")
     var parentApp: String? = nil
+    /// CPU 占用 (1.0 = 一个核心跑满), 只有「高负载进程」列表会填
+    var cpu: Double = 0
 }
 
 struct MemorySnapshot {
@@ -61,20 +64,63 @@ struct MemorySnapshot {
     var free: Int64 { max(0, total - used - cached) }
 }
 
+struct SystemHealthSnapshot: Sendable {
+    var cpuUser: Double = 0
+    var cpuSystem: Double = 0
+    var cpuTotal: Double { min(1, max(0, cpuUser + cpuSystem)) }
+    var load1: Double = 0
+    var load5: Double = 0
+    var load15: Double = 0
+    var diskReadPerSec: Double = 0
+    var diskWritePerSec: Double = 0
+    var netInPerSec: Double = 0
+    var netOutPerSec: Double = 0
+    var diskTotalPerSec: Double { diskReadPerSec + diskWritePerSec }
+    var netTotalPerSec: Double { netInPerSec + netOutPerSec }
+}
+
+private struct RawHealthCounters {
+    var timestamp: TimeInterval = 0
+    var cpuUser: UInt64 = 0
+    var cpuSystem: UInt64 = 0
+    var cpuIdle: UInt64 = 0
+    var cpuNice: UInt64 = 0
+    var diskRead: UInt64 = 0
+    var diskWrite: UInt64 = 0
+    var netIn: UInt64 = 0
+    var netOut: UInt64 = 0
+}
+
 @MainActor
 final class MemoryMonitor: ObservableObject {
     static let shared = MemoryMonitor()
 
     @Published var snap = MemorySnapshot()
+    @Published var health = SystemHealthSnapshot()
     /// 最近 3 分钟「已使用」的比例 (每 2 秒一个点)
     @Published var history: [Double] = []
+    @Published var cpuHistory: [Double] = []
+    @Published var diskHistory: [Double] = []
+    @Published var netHistory: [Double] = []
     @Published var groups: [MemoryGroup] = []
+    /// CPU 占用最高的应用 (按应用汇总)
+    @Published var cpuGroups: [MemoryGroup] = []
     @Published var pendingQuit: MemoryGroup?
+    /// 电池、温控、GPU
+    @Published var hardware = HardwareSnapshot()
+    /// 麦克风 / 摄像头是否正被某个程序使用
+    @Published var privacy = PrivacyStatus()
+    private var hardwareInFlight = false
 
     private var timer: Timer?
+    private nonisolated(unsafe) static var prevCounters: RawHealthCounters?
     /// 内存页面打开时才列进程 (省电)
     var watchingProcesses = false {
         didSet { if watchingProcesses { refreshProcesses() } }
+    }
+    /// 菜单栏弹窗打开时也列进程
+    var menuWatchingProcesses = false {
+        didSet { if menuWatchingProcesses { refreshProcesses() } }
     }
 
     func start() {
@@ -87,28 +133,65 @@ final class MemoryMonitor: ObservableObject {
                 let s = Demo.memorySnapshot(at: t)
                 return Double(s.used) / Double(s.total)
             }
+            let hPoints = (0..<90).map { Demo.healthSnapshot(at: now - Double(90 - $0) * 2) }
+            cpuHistory = hPoints.map(\.cpuTotal)
+            diskHistory = hPoints.map(\.diskTotalPerSec)
+            netHistory = hPoints.map(\.netTotalPerSec)
         }
         refresh()
+        refreshHardware()
         timer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { _ in
             MainActor.assumeIsolated {
                 let m = MemoryMonitor.shared
                 m.refresh()
-                if m.watchingProcesses { m.refreshProcesses() }
+                m.refreshHardware()
+                if m.watchingProcesses || m.menuWatchingProcesses { m.refreshProcesses() }
             }
         }
     }
 
     func refresh() {
         let s = Self.read()
+        let h = Self.readHealth()
         snap = s
+        health = h
         history.append(Double(s.used) / Double(max(s.total, 1)))
+        cpuHistory.append(h.cpuTotal)
+        diskHistory.append(h.diskTotalPerSec)
+        netHistory.append(h.netTotalPerSec)
         if history.count > 90 { history.removeFirst(history.count - 90) }
+        if cpuHistory.count > 90 { cpuHistory.removeFirst(cpuHistory.count - 90) }
+        if diskHistory.count > 90 { diskHistory.removeFirst(diskHistory.count - 90) }
+        if netHistory.count > 90 { netHistory.removeFirst(netHistory.count - 90) }
     }
 
     func refreshProcesses() {
         Task.detached(priority: .utility) {
             let g = Demo.on ? Demo.memoryGroups() : Self.topGroups()
-            await MainActor.run { self.groups = g }
+            var c = Demo.on ? Demo.cpuGroups() : CPUSampler.topCPUGroups()
+            // 第一次只有基准, 等半秒再采一次, 列表不会一打开全是 0
+            if !Demo.on && c.isEmpty {
+                try? await Task.sleep(for: .milliseconds(600))
+                c = CPUSampler.topCPUGroups()
+            }
+            let cpu = c
+            await MainActor.run { self.groups = g; self.cpuGroups = cpu }
+        }
+    }
+
+    /// 电池 / 温控 / GPU / 麦克风摄像头: 在后台读 (CoreMediaIO 第一次调用可能要几十毫秒)
+    func refreshHardware() {
+        guard !hardwareInFlight else { return }
+        hardwareInFlight = true
+        Task.detached(priority: .utility) {
+            let hw = HardwareReader.read()
+            let pv = PrivacyMonitor.read()
+            await MainActor.run {
+                let m = MemoryMonitor.shared
+                if m.hardware != hw { m.hardware = hw }
+                if m.privacy != pv { m.privacy = pv }
+                m.hardwareInFlight = false
+            }
         }
     }
 
@@ -143,6 +226,131 @@ final class MemoryMonitor: ObservableObject {
         return s
     }
 
+    /// 读取实时 CPU、平均负载、磁盘 I/O 与网络流量 (不需要 root)
+    nonisolated static func readHealth() -> SystemHealthSnapshot {
+        if Demo.on { return Demo.healthSnapshot() }
+        var out = SystemHealthSnapshot()
+        var loads = [Double](repeating: 0, count: 3)
+        if getloadavg(&loads, 3) == 3 {
+            out.load1 = loads[0]; out.load5 = loads[1]; out.load15 = loads[2]
+        }
+
+        let now = Date().timeIntervalSince1970
+        let cpu = readCPUTicks()
+        let disk = readDiskIOBytes()
+        let net = readNetBytes()
+        let cur = RawHealthCounters(
+            timestamp: now,
+            cpuUser: cpu.user, cpuSystem: cpu.system, cpuIdle: cpu.idle, cpuNice: cpu.nice,
+            diskRead: disk.read, diskWrite: disk.write,
+            netIn: net.rx, netOut: net.tx
+        )
+
+        if let prev = prevCounters {
+            let dt = max(0.25, now - prev.timestamp)
+            let du = cur.cpuUser >= prev.cpuUser ? cur.cpuUser - prev.cpuUser : 0
+            let ds = cur.cpuSystem >= prev.cpuSystem ? cur.cpuSystem - prev.cpuSystem : 0
+            let di = cur.cpuIdle >= prev.cpuIdle ? cur.cpuIdle - prev.cpuIdle : 0
+            let dn = cur.cpuNice >= prev.cpuNice ? cur.cpuNice - prev.cpuNice : 0
+            let totalTicks = Double(du + ds + di + dn)
+            if totalTicks > 0 {
+                out.cpuUser = Double(du + dn) / totalTicks
+                out.cpuSystem = Double(ds) / totalTicks
+            }
+            let dr = cur.diskRead >= prev.diskRead ? cur.diskRead - prev.diskRead : 0
+            let dw = cur.diskWrite >= prev.diskWrite ? cur.diskWrite - prev.diskWrite : 0
+            out.diskReadPerSec = Double(dr) / dt
+            out.diskWritePerSec = Double(dw) / dt
+
+            let ni = cur.netIn >= prev.netIn ? cur.netIn - prev.netIn : 0
+            let no = cur.netOut >= prev.netOut ? cur.netOut - prev.netOut : 0
+            out.netInPerSec = Double(ni) / dt
+            out.netOutPerSec = Double(no) / dt
+        }
+        prevCounters = cur
+        return out
+    }
+
+    nonisolated private static func readCPUTicks() -> (user: UInt64, system: UInt64, idle: UInt64, nice: UInt64) {
+        var count: mach_msg_type_number_t = 0
+        var info: processor_info_array_t?
+        var numCPU: natural_t = 0
+        guard host_processor_info(mach_host_self(), PROCESSOR_CPU_LOAD_INFO, &numCPU, &info, &count) == KERN_SUCCESS,
+              let info else { return (0, 0, 0, 0) }
+        defer {
+            vm_deallocate(mach_task_self_, vm_address_t(bitPattern: info), vm_size_t(Int(count) * MemoryLayout<integer_t>.stride))
+        }
+        var u: UInt64 = 0, s: UInt64 = 0, idle: UInt64 = 0, n: UInt64 = 0
+        let stride = Int(CPU_STATE_MAX)
+        for i in 0..<Int(numCPU) {
+            let base = i * stride
+            guard base + Int(CPU_STATE_NICE) < Int(count) else { break }
+            u += UInt64(UInt32(bitPattern: info[base + Int(CPU_STATE_USER)]))
+            s += UInt64(UInt32(bitPattern: info[base + Int(CPU_STATE_SYSTEM)]))
+            idle += UInt64(UInt32(bitPattern: info[base + Int(CPU_STATE_IDLE)]))
+            n += UInt64(UInt32(bitPattern: info[base + Int(CPU_STATE_NICE)]))
+        }
+        return (u, s, idle, n)
+    }
+
+    nonisolated private static func readDiskIOBytes() -> (read: UInt64, write: UInt64) {
+        var iter: io_iterator_t = 0
+        guard IOServiceGetMatchingServices(kIOMainPortDefault, IOServiceMatching("IOBlockStorageDriver"), &iter) == KERN_SUCCESS else {
+            return (0, 0)
+        }
+        defer { IOObjectRelease(iter) }
+        var rBytes: UInt64 = 0, wBytes: UInt64 = 0
+        var svc = IOIteratorNext(iter)
+        while svc != 0 {
+            var props: Unmanaged<CFMutableDictionary>?
+            if IORegistryEntryCreateCFProperties(svc, &props, kCFAllocatorDefault, 0) == KERN_SUCCESS,
+               let dict = props?.takeRetainedValue() as? [String: Any],
+               let stats = dict["Statistics"] as? [String: Any] {
+                rBytes += (stats["Bytes (Read)"] as? NSNumber)?.uint64Value ?? 0
+                wBytes += (stats["Bytes (Write)"] as? NSNumber)?.uint64Value ?? 0
+            }
+            IOObjectRelease(svc)
+            svc = IOIteratorNext(iter)
+        }
+        return (rBytes, wBytes)
+    }
+
+    nonisolated private static func readNetBytes() -> (rx: UInt64, tx: UInt64) {
+        var mib: [Int32] = [CTL_NET, PF_ROUTE, 0, 0, NET_RT_IFLIST2, 0]
+        var len = 0
+        guard sysctl(&mib, 6, nil, &len, nil, 0) == 0, len > 0 else { return (0, 0) }
+        var buf = [UInt8](repeating: 0, count: len)
+        guard sysctl(&mib, 6, &buf, &len, nil, 0) == 0 else { return (0, 0) }
+        var rx: UInt64 = 0, tx: UInt64 = 0
+        var i = 0
+        buf.withUnsafeBytes { raw in
+            guard let ptr = raw.baseAddress else { return }
+            while i + MemoryLayout<if_msghdr>.size <= len {
+                let msg = (ptr + i).assumingMemoryBound(to: if_msghdr.self).pointee
+                let step = Int(msg.ifm_msglen)
+                guard step > 0 else { break }
+                if Int32(msg.ifm_type) == RTM_IFINFO2, i + MemoryLayout<if_msghdr2>.size <= len {
+                    let msg2 = (ptr + i).assumingMemoryBound(to: if_msghdr2.self).pointee
+                    if (msg2.ifm_flags & IFF_LOOPBACK) == 0 && (msg2.ifm_flags & IFF_UP) != 0 {
+                        rx += msg2.ifm_data.ifi_ibytes
+                        tx += msg2.ifm_data.ifi_obytes
+                    }
+                }
+                i += step
+            }
+        }
+        return (rx, tx)
+    }
+
+    nonisolated static func formatRate(_ bytesPerSec: Double) -> String {
+        let b = max(0, bytesPerSec)
+        if b < 1000 { return String(format: "%.0f B/s", b) }
+        if b < 1_000_000 { return String(format: "%.0f KB/s", b / 1000) }
+        if b < 100_000_000 { return String(format: "%.1f MB/s", b / 1_000_000) }
+        if b < 1_000_000_000 { return String(format: "%.0f MB/s", b / 1_000_000) }
+        return String(format: "%.2f GB/s", b / 1_000_000_000)
+    }
+
     /// 按应用汇总所有能看到的进程的内存 (和活动监视器「内存」一栏相同: phys_footprint)
     nonisolated static func topGroups(limit: Int = 15) -> [MemoryGroup] {
         let n = proc_listallpids(nil, 0)
@@ -160,17 +368,8 @@ final class MemoryMonitor: ObservableObject {
             }
             guard ok == 0, info.ri_phys_footprint > 0 else { continue }
             guard proc_pidpath(pid, &pathBuf, UInt32(pathBuf.count)) > 0 else { continue }
-            let path = String(cString: pathBuf)
             // 在某个 .app 里面 → 算到最外层的应用上 (Chrome Helper 算 Chrome)
-            let key: String, name: String, isApp: Bool
-            if let r = path.range(of: ".app/") {
-                key = String(path[..<r.lowerBound]) + ".app"
-                var n = FileManager.default.displayName(atPath: key)
-                if n.hasSuffix(".app") { n.removeLast(4) }
-                name = n; isApp = true
-            } else {
-                key = path; name = (path as NSString).lastPathComponent; isApp = false
-            }
+            let (key, name, isApp) = CPUSampler.appKey(for: String(cString: pathBuf))
             var e = sums[key] ?? (name, isApp ? key : nil, 0, [], isApp)
             e.bytes += Int64(info.ri_phys_footprint)
             e.pids.append(pid)

@@ -8,7 +8,7 @@ struct CleanView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            list.frame(width: 240)
+            list.frame(width: 248)
             Hairline()
             CategoryView(kind: kind).id(kind)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -32,19 +32,30 @@ struct CleanView: View {
                 .padding(8)
                 .overlayScrollers()
             }
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Text(L("可清理")).foregroundStyle(.secondary)
-                    Button { showChanges = true } label: { Image(systemName: "chart.line.uptrend.xyaxis") }
-                        .buttonStyle(.borderless)
-                        .help(L("变化：这周涨得最多的、清理后又长回来的"))
-                        .accessibilityIdentifier("changes")
-                    Spacer()
-                    Text(Scanner.bytes(store.junkTotal)).font(.headline).monospacedDigit()
+            VStack(alignment: .leading, spacing: 9) {
+                HStack(spacing: 6) {
+                    Text(L("可清理")).font(.system(size: 12, weight: .medium)).foregroundStyle(Palette.muted)
+                    Button { showChanges = true } label: {
+                        Image(systemName: "chart.line.uptrend.xyaxis")
+                            .font(.system(size: 11.5, weight: .medium))
+                            .foregroundStyle(Palette.ink)
+                            .frame(width: 22, height: 22)
+                            .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Palette.tint.opacity(0.75)))
+                    }
+                    .buttonStyle(.plain)
+                    .help(L("变化：这周涨得最多的、清理后又长回来的"))
+                    .accessibilityIdentifier("changes")
+                    Spacer(minLength: 4)
+                    Text(Scanner.bytes(store.junkTotal))
+                        .font(.system(size: 15, weight: .semibold, design: .rounded)).monospacedDigit()
+                        .foregroundStyle(Palette.display)
                 }
                 Button { store.scan(CategoryKind.full) } label: {
-                    Label(L("全面扫描"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
+                    Label(L("全面扫描"), systemImage: "arrow.clockwise")
+                        .lineLimit(1).minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(SecondaryActionButtonStyle(compact: true))
                 .disabled(store.isScanning)
                 // 「我要腾出 20 GB」: 自动勾选代价最小的一组
                 Menu {
@@ -52,20 +63,28 @@ struct CleanView: View {
                         Button(L("腾出 %@ GB", "\(gb)")) { store.selectToFree(Int64(gb) * 1_000_000_000) }
                     }
                 } label: {
-                    Label(L("腾出空间…"), systemImage: "gauge.with.dots.needle.33percent").frame(maxWidth: .infinity)
+                    HStack(spacing: 6) {
+                        Image(systemName: "gauge.with.dots.needle.33percent")
+                        Text(L("腾出空间…")).lineLimit(1).minimumScaleFactor(0.8)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.down").font(.system(size: 9, weight: .semibold)).foregroundStyle(Palette.muted)
+                    }
                 }
+                .secondaryMenuChrome(compact: true, fullWidth: true)
                 .disabled(store.isScanning)
                 .help(L("选一个大小，自动勾选删了代价最小的一组：先选会自动重新生成的，不够再加别的。只勾选，不会马上删除"))
                 .accessibilityIdentifier("free-up")
                 if store.selectedCount > 0 {
                     Button { store.requestClean(CategoryKind.allCases) } label: {
-                        Text(L("清理所选 %@", "\(Scanner.bytes(store.selectedTotal))")).frame(maxWidth: .infinity)
+                        Text(L("清理所选 %@", "\(Scanner.bytes(store.selectedTotal))"))
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                            .monospacedDigit()
+                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent).tint(Palette.ink)
+                    .buttonStyle(PrimaryActionButtonStyle(tint: Palette.ink, compact: true))
                     .disabled(store.cleaning)
                 }
             }
-            .font(.callout)
             .padding(14)
             .overlay(alignment: .top) { Hairline() }
         }
@@ -84,18 +103,20 @@ struct CategoryListRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: kind.icon)
-                .font(.system(size: 14, weight: selected ? .semibold : .regular))
+                .font(.system(size: 13.5, weight: selected ? .semibold : .regular))
                 .foregroundStyle(selected ? Palette.ink : Palette.muted)
-                .frame(width: 22)
+                .frame(width: 20)
             Text(kind.longTitle).font(.system(size: 13, weight: selected ? .semibold : .regular))
+                .foregroundStyle(selected ? Palette.text : Palette.text.opacity(0.88))
                 .lineLimit(2).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 4)
             trailing
         }
-        .padding(.horizontal, 10).padding(.vertical, 8)
+        .padding(.horizontal, 10).padding(.vertical, 8.5)
         .background(RowBackground(selected: selected, hover: hover))
         .contentShape(Rectangle())
         .onHover { hover = $0 }
+        .animation(.easeOut(duration: 0.12), value: hover)
     }
 
     @ViewBuilder var trailing: some View {

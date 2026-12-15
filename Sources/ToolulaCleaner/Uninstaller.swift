@@ -299,7 +299,7 @@ enum Uninstaller {
 
 @MainActor
 final class UninstallStore: ObservableObject {
-    enum Tab: Hashable { case apps, copies, orphans }
+    enum Tab: Hashable { case apps, copies, orphans, slim }
     enum SortKey: String, CaseIterable, Identifiable {
         case size = "按大小", name = "按名字", lastUsed = "按最近使用"
         var id: String { rawValue }
@@ -330,6 +330,11 @@ final class UninstallStore: ObservableObject {
     @Published var copiesScanning = false
     @Published var copiesScanned = false
     @Published var pendingCopyClean = false
+    @Published var slimApps: [SlimmableApp] = []
+    @Published var slimScanning = false
+    @Published var slimScanned = false
+    @Published var slimBackupToTrash = false
+    @Published var pendingSlim = false
     weak var cleaner: CleanerStore?
     private var observers: [NSObjectProtocol] = []
 
@@ -524,6 +529,70 @@ final class UninstallStore: ObservableObject {
                 if !result.3.isEmpty { msg += L("；%@ 项没能处理", "\(result.3.count)") }
                 self.cleaner?.report(msg, undoID: result.2.isEmpty ? nil : id, failures: result.3)
                 self.cleaner?.scan([.trash])
+            }
+        }
+    }
+
+    // MARK: 架构瘦身
+
+    var slimSelectedApps: [SlimmableApp] { slimApps.filter(\.selected) }
+    var slimTotalReclaimable: Int64 { slimApps.reduce(0) { $0 + $1.reclaimableBytes } }
+    var slimSelectedSize: Int64 { slimSelectedApps.reduce(0) { $0 + $1.reclaimableBytes } }
+
+    func scanSlim() {
+        guard !slimScanning else { return }
+        slimScanning = true
+        Task.detached(priority: .userInitiated) {
+            let list = Demo.on ? Demo.slimmableApps() : AppSlimmer.scan()
+            await MainActor.run {
+                withAnimation {
+                    self.slimApps = list
+                    self.slimScanning = false
+                    self.slimScanned = true
+                }
+            }
+        }
+    }
+
+    func toggleSlim(_ id: String) {
+        guard let i = slimApps.firstIndex(where: { $0.id == id }), slimApps[i].canSlim else { return }
+        slimApps[i].selected.toggle()
+    }
+
+    func selectAllSlim(_ on: Bool) {
+        slimApps = slimApps.map { var x = $0; x.selected = on && x.canSlim; return x }
+    }
+
+    func slimSelected() {
+        let targets = slimSelectedApps.filter(\.canSlim)
+        guard !targets.isEmpty else { return }
+        let backup = slimBackupToTrash
+        busy = true
+        Task.detached(priority: .userInitiated) {
+            var done = Set<String>()
+            var freed: Int64 = 0
+            var failures: [Failure] = []
+            for app in targets {
+                do {
+                    let out = try AppSlimmer.slim(app, backupToTrash: backup)
+                    done.insert(app.id)
+                    freed += out.reclaimedBytes
+                } catch {
+                    failures.append(Failure(path: app.url.path, error: error))
+                }
+            }
+            let result = (done, freed, failures)
+            await MainActor.run {
+                self.busy = false
+                withAnimation { self.slimApps.removeAll { result.0.contains($0.id) } }
+                if !result.0.isEmpty {
+                    _ = self.cleaner?.record(bytes: result.1, count: result.0.count, kinds: [L("应用瘦身")], moves: [])
+                    self.load()
+                }
+                var msg = L("已为 %@ 个应用瘦身，腾出 %@", "\(result.0.count)", "\(Scanner.bytes(result.1))")
+                if !result.2.isEmpty { msg += L("；%@ 项没能处理", "\(result.2.count)") }
+                self.cleaner?.report(msg, failures: result.2)
+                if backup { self.cleaner?.scan([.trash]) }
             }
         }
     }

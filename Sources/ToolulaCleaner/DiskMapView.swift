@@ -15,13 +15,15 @@ struct DiskMapView: View {
             } bar: {
                 breadcrumb
                 Spacer(minLength: 12)
-                Button { map.refresh() } label: { Label(L("重新计算"), systemImage: "arrow.clockwise") }.disabled(map.loading)
+                Button { map.refresh() } label: { Label(L("重新计算"), systemImage: "arrow.clockwise") }
+                    .buttonStyle(SecondaryActionButtonStyle(compact: true))
+                    .disabled(map.loading)
             }
             Hairline()
             HStack(spacing: 0) {
-                treemap.padding(14)
+                treemap.padding(16)
                 Hairline()
-                list.frame(width: 290)
+                list.frame(width: 312)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay {
@@ -32,6 +34,7 @@ struct DiskMapView: View {
                     }
                     .padding(24)
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Palette.hairline, lineWidth: 0.75))
                 }
             }
         }
@@ -48,17 +51,24 @@ struct DiskMapView: View {
 
     /// 个人文件夹 › 文稿 › …
     var breadcrumb: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 6) {
             ForEach(Array(map.trail.enumerated()), id: \.offset) { i, url in
-                if i > 0 { Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary) }
-                Button(i == 0 ? L("个人文件夹") : FileManager.default.displayName(atPath: url.path)) { map.back(to: i) }
-                    .buttonStyle(.borderless)
-                    .font(.callout.weight(i == map.trail.count - 1 ? .semibold : .regular))
-                    .foregroundStyle(i == map.trail.count - 1 ? Color.primary : Color.secondary)
-                    .lineLimit(1)
-                    .disabled(i == map.trail.count - 1)
+                if i > 0 { Image(systemName: "chevron.right").font(.system(size: 9.5, weight: .semibold)).foregroundStyle(.tertiary) }
+                Button { map.back(to: i) } label: {
+                    HStack(spacing: 4) {
+                        if i == 0 { Image(systemName: "house.fill").font(.system(size: 11)) }
+                        Text(i == 0 ? L("个人文件夹") : FileManager.default.displayName(atPath: url.path))
+                    }
+                }
+                .buttonStyle(.borderless)
+                .font(.system(size: 12.5, weight: i == map.trail.count - 1 ? .semibold : .regular))
+                .foregroundStyle(i == map.trail.count - 1 ? Palette.text : Palette.muted)
+                .lineLimit(1)
+                .disabled(i == map.trail.count - 1)
             }
         }
+        .padding(.horizontal, 10).padding(.vertical, 5)
+        .well(radius: 8)
     }
 
     var treemap: some View {
@@ -68,7 +78,7 @@ struct DiskMapView: View {
             ZStack(alignment: .topLeading) {
                 ForEach(Array(shown.enumerated()), id: \.element.id) { i, n in
                     Tile(node: n, color: tileColor(n, i), hovered: hovered == n.id, total: map.total)
-                        .frame(width: max(0, rects[i].width - 3), height: max(0, rects[i].height - 3))
+                        .frame(width: max(0, rects[i].width - 4), height: max(0, rects[i].height - 4))
                         .offset(x: rects[i].minX, y: rects[i].minY)
                         .onHover { hovered = $0 ? n.id : (hovered == n.id ? nil : hovered) }
                         .onTapGesture { map.open(n) }
@@ -80,29 +90,30 @@ struct DiskMapView: View {
 
     var list: some View {
         ScrollView {
-            LazyVStack(spacing: 1) {
-                ForEach(map.nodes.prefix(200)) { n in
+            LazyVStack(spacing: 0) {
+                ForEach(Array(map.nodes.prefix(200).enumerated()), id: \.element.id) { idx, n in
+                    if idx > 0 { InsetDivider(leading: 38, trailing: 10) }
                     Button { map.open(n) } label: {
-                        HStack(spacing: 8) {
+                        HStack(spacing: 9) {
                             Image(nsImage: IconCache.icon(n.url.path)).resizable().frame(width: 20, height: 20)
-                            VStack(alignment: .leading, spacing: 3) {
+                            VStack(alignment: .leading, spacing: 4) {
                                 HStack {
-                                    Text(n.name).lineLimit(1).truncationMode(.middle)
+                                    Text(n.name).font(.system(size: 13, weight: .medium)).lineLimit(1).truncationMode(.middle)
                                     Spacer(minLength: 4)
-                                    Text(Scanner.bytes(n.size)).font(.callout).monospacedDigit().foregroundStyle(Palette.muted)
+                                    Text(Scanner.bytes(n.size)).font(.system(size: 12, weight: .medium, design: .rounded)).monospacedDigit().foregroundStyle(Palette.muted)
                                 }
                                 GeometryReader { g in
                                     ZStack(alignment: .leading) {
                                         Capsule().fill(Palette.hairline)
-                                        Capsule().fill(Color.toolula.opacity(0.75))
+                                        Capsule().fill(Color.toolula.opacity(0.8))
                                             .frame(width: max(3, g.size.width * CGFloat(Double(n.size) / Double(max(map.total, 1)))))
                                     }
                                 }
-                                .frame(height: 3.5)
+                                .frame(height: 4)
                             }
-                            Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary).opacity(n.isDir ? 1 : 0)
+                            Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(.tertiary).opacity(n.isDir ? 1 : 0)
                         }
-                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .padding(.horizontal, 10).padding(.vertical, 7)
                         .background(RowBackground(hover: hovered == n.id))
                         .contentShape(Rectangle())
                     }
@@ -151,24 +162,43 @@ struct Tile: View {
     let total: Int64
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
         GeometryReader { g in
             ZStack(alignment: .topLeading) {
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(color.opacity(hovered ? 0.96 : 0.84))
-                RoundedRectangle(cornerRadius: 6).stroke(Color.white.opacity(hovered ? 0.7 : 0.15), lineWidth: hovered ? 2 : 1)
+                shape.fill(
+                    LinearGradient(
+                        colors: [
+                            color.opacity(hovered ? 0.98 : 0.90),
+                            color.opacity(hovered ? 0.88 : 0.78),
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+                shape.strokeBorder(
+                    LinearGradient(
+                        colors: [
+                            Color.white.opacity(hovered ? 0.72 : 0.24),
+                            Color.white.opacity(hovered ? 0.45 : 0.08),
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    ),
+                    lineWidth: hovered ? 1.5 : 0.75
+                )
                 if g.size.width > 56 && g.size.height > 30 {
-                    VStack(alignment: .leading, spacing: 1) {
+                    VStack(alignment: .leading, spacing: 2) {
                         HStack(spacing: 4) {
                             if node.isDir { Image(systemName: "folder.fill").font(.system(size: 10)) }
                             Text(node.name).font(.system(size: 12, weight: .semibold)).lineLimit(1)
                         }
                         if g.size.height > 46 {
-                            Text(Scanner.bytes(node.size)).font(.system(size: 11)).monospacedDigit().opacity(0.9)
+                            Text(Scanner.bytes(node.size)).font(.system(size: 11, weight: .medium)).monospacedDigit().opacity(0.92)
                         }
                     }
                     .foregroundStyle(.white)
-                    .shadow(color: .black.opacity(0.3), radius: 1)
-                    .padding(7)
+                    .shadow(color: .black.opacity(0.28), radius: 1.5, y: 0.5)
+                    .padding(8)
                 }
             }
         }
