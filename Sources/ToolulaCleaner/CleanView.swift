@@ -9,7 +9,7 @@ struct CleanView: View {
     var body: some View {
         HStack(spacing: 0) {
             list.frame(width: 240)
-            Divider()
+            Hairline()
             CategoryView(kind: kind).id(kind)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
@@ -61,15 +61,15 @@ struct CleanView: View {
                     Button { store.requestClean(CategoryKind.allCases) } label: {
                         Text(L("清理所选 %@", "\(Scanner.bytes(store.selectedTotal))")).frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent).tint(Color.toolula)
+                    .buttonStyle(.borderedProminent).tint(Palette.ink)
                     .disabled(store.cleaning)
                 }
             }
             .font(.callout)
             .padding(14)
-            .overlay(alignment: .top) { Divider() }
+            .overlay(alignment: .top) { Hairline() }
         }
-        .background(Color.primary.opacity(0.02))
+        .background(Palette.column)
         .sheet(isPresented: $showChanges) { ChangesView().environmentObject(store) }
     }
 }
@@ -84,17 +84,16 @@ struct CategoryListRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: kind.icon)
-                .font(.system(size: 15, weight: .medium))
-                .foregroundStyle(selected ? Color.toolula : Color.secondary)
-                .frame(width: 30, height: 30)
-                .background(Circle().fill(Color.toolula.opacity(selected ? 0.16 : 0)))
-            Text(kind.longTitle).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                .font(.system(size: 14, weight: selected ? .semibold : .regular))
+                .foregroundStyle(selected ? Palette.ink : Palette.muted)
+                .frame(width: 22)
+            Text(kind.longTitle).font(.system(size: 13, weight: selected ? .semibold : .regular))
+                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 4)
             trailing
         }
-        .padding(.horizontal, 8).padding(.vertical, 6)
-        .background(RoundedRectangle(cornerRadius: 8)
-            .fill(selected ? Color.toolula.opacity(0.14) : (hover ? Color.primary.opacity(0.05) : .clear)))
+        .padding(.horizontal, 10).padding(.vertical, 8)
+        .background(RowBackground(selected: selected, hover: hover))
         .contentShape(Rectangle())
         .onHover { hover = $0 }
     }
@@ -107,8 +106,8 @@ struct CategoryListRow: View {
         } else if !state.scanned {
             Text(L("未扫描")).font(.caption).foregroundStyle(.tertiary)
         } else {
-            Text(state.total > 0 ? Scanner.bytes(state.total) : L("很干净")).font(.callout).monospacedDigit()
-                .foregroundStyle(state.total > 0 ? Color.secondary : Color.toolula)
+            Text(state.total > 0 ? Scanner.bytes(state.total) : L("很干净")).font(.system(size: 11.5, weight: .medium)).monospacedDigit()
+                .foregroundStyle(state.total > 0 ? Palette.muted : Palette.gold)
         }
     }
 }

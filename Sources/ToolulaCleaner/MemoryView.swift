@@ -8,9 +8,9 @@ struct MemoryView: View {
     var s: MemorySnapshot { mon.snap }
 
     static let appColor = Color.toolula
-    static let wiredColor = Color.orange
-    static let compressedColor = Color.purple
-    static let cachedColor = Color.blue.opacity(0.45)
+    static let wiredColor = Palette.amber
+    static let compressedColor = Palette.adaptive(0x7E6486, 0x9E82A8)
+    static let cachedColor = Palette.adaptive(0x8EA3C0, 0x5B7699)
 
     var body: some View {
         ScrollView {
@@ -46,21 +46,18 @@ struct MemoryView: View {
 
     var header: some View {
         HStack(spacing: 16) {
-            Image(systemName: "memorychip")
-                .font(.system(size: 24, weight: .medium)).foregroundStyle(Color.toolula)
-                .frame(width: 54, height: 54)
-                .background(Circle().fill(Color.toolula.opacity(0.13)))
+            IconBadge(icon: "memorychip")
             VStack(alignment: .leading, spacing: 4) {
-                Text(L("内存")).font(.system(size: 26, weight: .bold))
-                Text(L("macOS 会自动管理内存。这里帮你看清楚：内存够不够用，被谁占着")).foregroundStyle(.secondary)
+                Text(L("内存")).font(.system(size: 24, weight: .semibold)).tracking(-0.3)
+                Text(L("macOS 会自动管理内存。这里帮你看清楚：内存够不够用，被谁占着")).foregroundStyle(Palette.muted)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 4) {
                 HStack(spacing: 8) {
                     Circle().fill(s.pressure.color).frame(width: 12, height: 12)
-                    Text(L("压力%@", "\(s.pressure.title)")).font(.system(size: 26, weight: .bold))
+                    Text(L("压力%@", "\(s.pressure.title)")).font(.system(size: 24, weight: .semibold)).tracking(-0.3)
                 }
-                Text(L("内存压力")).font(.callout).foregroundStyle(.secondary)
+                Text(L("内存压力")).font(.callout).foregroundStyle(Palette.muted)
             }
         }
     }
@@ -84,15 +81,16 @@ struct MemoryView: View {
     var breakdown: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
-                Text(L("已使用")).font(.callout).foregroundStyle(.secondary)
-                Text(gb(s.used)).font(.system(size: 34, weight: .bold, design: .rounded)).monospacedDigit()
+                Text(L("已使用")).font(.callout).foregroundStyle(Palette.muted)
+                Text(gb(s.used)).font(.system(size: 34, weight: .semibold, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(Palette.display)
                     .contentTransition(.numericText()).animation(.easeOut, value: s.used)
-                Text("/ \(gb(s.total))").font(.title3).foregroundStyle(.secondary)
+                Text("/ \(gb(s.total))").font(.title3).foregroundStyle(Palette.muted)
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(L("交换文件 %@", "\(gb(s.swapUsed))")).font(.callout.weight(.medium)).monospacedDigit()
-                        .foregroundStyle(s.swapUsed > s.total / 10 && s.pressure != .normal ? Color.orange : Color.primary)
-                    Text(L("写到硬盘上的内存")).font(.caption).foregroundStyle(.secondary)
+                        .foregroundStyle(s.swapUsed > s.total / 10 && s.pressure != .normal ? Palette.amber : Palette.text)
+                    Text(L("写到硬盘上的内存")).font(.caption).foregroundStyle(Palette.muted)
                 }
             }
             stackedBar
@@ -107,8 +105,7 @@ struct MemoryView: View {
             Text(L("最近 3 分钟的「已使用」")).font(.caption).foregroundStyle(.tertiary)
         }
         .padding(20)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Color.primary.opacity(0.04)))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.primary.opacity(0.06)))
+        .card(radius: 16)
     }
 
     var stackedBar: some View {
@@ -135,7 +132,7 @@ struct MemoryView: View {
                 Text(title).font(.callout.weight(.medium))
             }
             Text(gb(bytes)).font(.title3.weight(.semibold)).monospacedDigit()
-            Text(note).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Text(note).font(.caption).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -162,7 +159,7 @@ struct MemoryView: View {
                 .stroke(Color.toolula, lineWidth: 1.5)
             }
         }
-        .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.03)))
+        .card(radius: 8)
     }
 
     // MARK: 谁占得最多
@@ -175,7 +172,7 @@ struct MemoryView: View {
                 Text(L("同一个应用的多个进程合在一起算 · 系统进程不显示")).font(.caption).foregroundStyle(.tertiary)
             }
             if mon.groups.isEmpty {
-                HStack { ProgressView().controlSize(.small); Text(L("正在统计…")).foregroundStyle(.secondary) }.padding(8)
+                HStack { ProgressView().controlSize(.small); Text(L("正在统计…")).foregroundStyle(Palette.muted) }.padding(8)
             }
             let maxBytes = Double(mon.groups.first?.bytes ?? 1)
             VStack(spacing: 2) {
@@ -194,13 +191,13 @@ struct MemoryView: View {
                 Text(L("· macOS 会自动把暂时不用的内存压缩，或者让出缓存，比手动清理聪明得多。"))
                 Text(L("· 真正该看的是上面的「内存压力」：绿色就不用管；变黄或变红时，退出占内存最多、暂时不用的应用才有效。"))
             }
-            .font(.callout).foregroundStyle(.secondary)
+            .font(.callout).foregroundStyle(Palette.muted)
             .padding(.top, 8)
         } label: {
             Text(L("为什么没有「释放内存」按钮？")).font(.callout.weight(.medium))
         }
         .padding(16)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.04)))
+        .card(radius: 12)
     }
 
     func gb(_ b: Int64) -> String {
@@ -231,7 +228,7 @@ struct MemoryRow: View {
                 .opacity(group.iconPath == nil ? 0.6 : 1)
             VStack(alignment: .leading, spacing: 2) {
                 Text(group.name).lineLimit(1)
-                Text(subtitle).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text(subtitle).font(.caption).foregroundStyle(Palette.muted).lineLimit(1)
             }
             .frame(width: 300, alignment: .leading)
             GeometryReader { g in
@@ -251,7 +248,7 @@ struct MemoryRow: View {
             .frame(width: 56)
         }
         .padding(.horizontal, 12).padding(.vertical, 7)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(hover ? 0.06 : 0.025)))
+        .card(hover: hover, radius: 8)
         .onHover { hover = $0 }
     }
 }

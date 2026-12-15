@@ -39,6 +39,8 @@ enum Palette {
     static let rust = adaptive(0xA4503A, 0xCF8C77)
     /// 正文: 夜间用暖一点的米白, 不用刺眼的纯白
     static let text = adaptive(0x1F2229, 0xE3DFD7)
+    /// 中间栏 (类别列表、应用列表): 比内容区稍暗一点, 比侧栏亮
+    static let column = adaptive(0xF2EEE7, 0x202328)
     /// 次要文字
     static let muted = adaptive(0x7C7568, 0xA29E96)
 }
@@ -64,3 +66,47 @@ extension View {
     func card(hover: Bool = false, radius: CGFloat = 14) -> some View { modifier(CardStyle(hover: hover, radius: radius)) }
 }
 
+
+/// 和配色一致的分隔线 (横竖都行)
+struct Hairline: View {
+    var body: some View { Divider().overlay(Palette.hairline) }
+}
+
+/// 页面标题旁的图标: 圆角方块淡底 + 细线条图标
+struct IconBadge: View {
+    let icon: String
+    var size: CGFloat = 46
+    var body: some View {
+        Image(systemName: icon)
+            .font(.system(size: size * 0.42, weight: .regular))
+            .symbolRenderingMode(.hierarchical)
+            .foregroundStyle(Palette.ink)
+            .frame(width: size, height: size)
+            .background(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).fill(Palette.tint))
+    }
+}
+
+/// 页面底部的操作栏: 半透明 + 一根细线, 内容在下面滚动时能隐约看到
+struct ActionBarStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .background(Palette.canvas.opacity(0.88))
+            .background(.ultraThinMaterial)
+            .overlay(alignment: .top) { Hairline() }
+    }
+}
+
+extension View {
+    func actionBar() -> some View { modifier(ActionBarStyle()) }
+}
+
+/// 列表行的选中 / 悬停底色
+struct RowBackground: View {
+    var selected = false
+    var hover = false
+    var radius: CGFloat = 9
+    var body: some View {
+        RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .fill(selected ? Palette.tint : (hover ? Color.primary.opacity(0.045) : .clear))
+    }
+}

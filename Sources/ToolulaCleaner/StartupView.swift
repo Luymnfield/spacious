@@ -11,12 +11,12 @@ struct StartupView: View {
                 BigNumber(value: st.loaded ? "\(st.enabledCount)" : "—", sub: st.loaded ? L("个开启中") : " ")
             } bar: {
                 Label(L("关掉只是不再自动运行，不删除任何东西，随时可以再打开。"), systemImage: "info.circle")
-                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    .font(.callout).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 12)
                 Button(L("打开「登录项」设置…")) { st.openLoginItemsSettings() }
                 Button { st.load() } label: { Label(L("刷新"), systemImage: "arrow.clockwise") }.disabled(st.loading)
             }
-            Divider()
+            Hairline()
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .onAppear { st.loadIfNeeded() }
@@ -34,7 +34,7 @@ struct StartupView: View {
         if st.loading && st.items.isEmpty {
             ProgressView().controlSize(.large)
         } else if st.items.isEmpty {
-            CenterNote(icon: "checkmark.seal.fill", title: L("很干净"), text: L("没有找到自动启动的后台程序"))
+            CenterNote(icon: "checkmark.seal", title: L("很干净"), text: L("没有找到自动启动的后台程序"), color: Palette.gold)
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
@@ -44,10 +44,12 @@ struct StartupView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack(alignment: .firstTextBaseline) {
                                     Text(scope.title).font(.headline)
-                                    Text("\(list.count)").font(.callout).foregroundStyle(.secondary)
+                                    Text("\(list.count)").font(.callout).foregroundStyle(Palette.muted)
                                 }
-                                Text(scope.note).font(.caption).foregroundStyle(.secondary).padding(.bottom, 4)
-                                ForEach(list) { StartupRow(item: $0) }
+                                Text(scope.note).font(.caption).foregroundStyle(Palette.muted).padding(.bottom, 4)
+                                VStack(spacing: 6) {
+                                    ForEach(list) { StartupRow(item: $0) }
+                                }
                             }
                         }
                     }
@@ -68,14 +70,16 @@ struct StartupRow: View {
         HStack(spacing: 12) {
             Group {
                 if let app = item.app, FileManager.default.fileExists(atPath: app.path) { Image(nsImage: IconCache.icon(app.path)).resizable() }
-                else { Image(systemName: "gearshape.2").font(.system(size: 18)).foregroundStyle(.secondary) }
+                else { Image(systemName: "gearshape.2").font(.system(size: 18)).foregroundStyle(Palette.muted) }
             }
             .frame(width: 30, height: 30)
+            .opacity(item.disabled ? 0.55 : 1)
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name).lineLimit(1)
                 Text(item.program.map { "\(item.label) · \($0)" } ?? item.label)
-                    .font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                    .font(.caption).foregroundStyle(Palette.muted).lineLimit(1).truncationMode(.middle)
             }
+            .opacity(item.disabled ? 0.55 : 1)
             Spacer(minLength: 10)
             if item.programMissing { Badge(text: L("程序已不存在")) }
             if item.running { Badge(text: L("运行中"), color: .green) }
@@ -98,8 +102,7 @@ struct StartupRow: View {
             }
         }
         .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(hover ? 0.06 : 0.03)))
-        .opacity(item.disabled ? 0.6 : 1)
+        .card(hover: hover, radius: 8)
         .onHover { hover = $0 }
     }
 }

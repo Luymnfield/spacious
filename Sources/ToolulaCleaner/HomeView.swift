@@ -123,7 +123,7 @@ struct HomeView: View {
                 } label: {
                     Label(L("腾出空间…"), systemImage: "gauge.with.dots.needle.33percent")
                 }
-                .frame(width: 130)
+                .fixedSize()
                 .controlSize(.large)
                 .disabled(store.isScanning)
                 .accessibilityIdentifier("home-free-up")

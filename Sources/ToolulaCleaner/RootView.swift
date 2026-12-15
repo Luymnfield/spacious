@@ -235,7 +235,7 @@ struct RailButton: View {
                 Spacer(minLength: 4)
                 if let sub {
                     Text(sub).font(.system(size: 11, weight: .medium)).monospacedDigit()
-                        .lineLimit(1)
+                        .lineLimit(1).minimumScaleFactor(0.75)
                         .foregroundStyle(subColor ?? (selected ? Palette.ink : Palette.muted))
                 }
             }

@@ -12,7 +12,7 @@ struct DuplicatesView: View {
                           sub: dup.scanned ? L("%@ 组重复", "\(dup.groups.count)") : " ")
             } bar: {
                 Label(L("只找个人文件夹里你自己的文件（不含资源库、隐藏文件夹和照片图库）。每组默认留下最早的那份，开发项目里的文件默认不勾选。"), systemImage: "info.circle")
-                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                    .font(.callout).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 12)
                 Picker(L("大于"), selection: $dup.minSizeMB) {
                     Text("1 MB").tag(1); Text("10 MB").tag(10); Text("100 MB").tag(100)
@@ -21,7 +21,7 @@ struct DuplicatesView: View {
                 Button { dup.scan() } label: { Label(dup.scanned ? L("重新查找") : L("开始查找"), systemImage: "arrow.clockwise") }
                     .disabled(dup.scanning)
             }
-            Divider()
+            Hairline()
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
             if !dup.groups.isEmpty { footer }
         }
@@ -37,7 +37,7 @@ struct DuplicatesView: View {
         if dup.scanning {
             VStack(spacing: 12) {
                 ProgressView().controlSize(.large)
-                Text(L("正在比较文件内容，文件多时需要一两分钟…")).foregroundStyle(.secondary)
+                Text(L("正在比较文件内容，文件多时需要一两分钟…")).foregroundStyle(Palette.muted)
             }
         } else if !dup.scanned {
             VStack(spacing: 18) {
@@ -47,7 +47,7 @@ struct DuplicatesView: View {
                     .accessibilityIdentifier("dup-scan")
             }
         } else if dup.groups.isEmpty {
-            CenterNote(icon: "checkmark.seal.fill", title: L("很干净"), text: L("没有找到重复的文件"))
+            CenterNote(icon: "checkmark.seal", title: L("很干净"), text: L("没有找到重复的文件"), color: Palette.gold)
         } else {
             ScrollView {
                 LazyVStack(spacing: 12) {
@@ -65,7 +65,7 @@ struct DuplicatesView: View {
             Button(L("每组只留一份")) { dup.selectAllButOne() }
             Button(L("全不选")) { dup.selectNone() }
             Text(L("已选 %@ 个 · %@", "\(dup.selectedFiles.count)", "\(Scanner.bytes(dup.selectedSize))"))
-                .foregroundStyle(.secondary).monospacedDigit()
+                .foregroundStyle(Palette.muted).monospacedDigit()
             Spacer()
             Text(L("移到废纸篓")).font(.caption).foregroundStyle(.tertiary)
             Button { dup.pendingClean = true } label: {
@@ -75,9 +75,8 @@ struct DuplicatesView: View {
             .disabled(dup.selectedFiles.isEmpty || dup.cleaning)
             .accessibilityIdentifier("dup-clean")
         }
-        .padding(.horizontal, 28).padding(.vertical, 12)
-        .background(.bar)
-        .overlay(alignment: .top) { Divider() }
+        .padding(.horizontal, 30).padding(.vertical, 12)
+        .actionBar()
     }
 }
 
@@ -92,7 +91,7 @@ struct GroupCard: View {
                 Image(nsImage: IconCache.icon(group.files[0].url.path)).resizable().frame(width: 30, height: 30)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(group.files[0].url.lastPathComponent).font(.headline).lineLimit(1)
-                    Text(L("%@ 份，每份 %@", "\(group.files.count)", "\(Scanner.bytes(group.size))")).font(.caption).foregroundStyle(.secondary)
+                    Text(L("%@ 份，每份 %@", "\(group.files.count)", "\(Scanner.bytes(group.size))")).font(.caption).foregroundStyle(Palette.muted)
                 }
                 Spacer()
                 Text(L("可腾出 %@", "\(Scanner.bytes(group.wasted))")).font(.callout.weight(.medium)).monospacedDigit()
@@ -101,8 +100,7 @@ struct GroupCard: View {
             ForEach(group.files) { f in FileRow(groupID: group.id, file: f) }
         }
         .padding(.bottom, 6)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.035)))
-        .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color.primary.opacity(0.06)))
+        .card(radius: 12)
     }
 }
 
@@ -117,7 +115,7 @@ struct FileRow: View {
             Toggle("", isOn: Binding(get: { file.selected }, set: { _ in dup.toggle(groupID, file.id) }))
                 .toggleStyle(.checkbox).labelsHidden()
             Text(Scanner.short(file.url.deletingLastPathComponent())).lineLimit(1).truncationMode(.middle)
-                .foregroundStyle(file.selected ? Color.primary : Color.secondary)
+                .foregroundStyle(file.selected ? Palette.text : Palette.muted)
             Spacer(minLength: 8)
             Text(file.created, style: .date).font(.caption).foregroundStyle(.tertiary)
             if file.inProject { Badge(text: L("在开发项目里")) }
@@ -126,7 +124,7 @@ struct FileRow: View {
                 .buttonStyle(.borderless).help(L("在访达中显示")).opacity(hover ? 1 : 0)
         }
         .padding(.horizontal, 12).padding(.vertical, 5)
-        .background(RoundedRectangle(cornerRadius: 7).fill(Color.primary.opacity(hover ? 0.05 : 0)))
+        .background(RowBackground(hover: hover))
         .padding(.horizontal, 4)
         .contentShape(Rectangle())
         .onTapGesture { dup.toggle(groupID, file.id) }

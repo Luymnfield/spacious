@@ -12,21 +12,17 @@ struct PageHeader<Trailing: View, Bar: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .center, spacing: 16) {
-                Image(systemName: icon)
-                    .font(.system(size: 24, weight: .medium))
-                    .foregroundStyle(Color.toolula)
-                    .frame(width: 54, height: 54)
-                    .background(Circle().fill(Color.toolula.opacity(0.13)))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.system(size: 26, weight: .bold))
-                    Text(desc).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                IconBadge(icon: icon)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title).font(.system(size: 24, weight: .semibold)).tracking(-0.3)
+                    Text(desc).font(.system(size: 12.5)).foregroundStyle(Palette.muted).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
                 trailing()
             }
             HStack(spacing: 10) { bar() }
         }
-        .padding(.horizontal, 28).padding(.top, 24).padding(.bottom, 16)
+        .padding(.horizontal, 30).padding(.top, 26).padding(.bottom, 16)
     }
 }
 
@@ -36,9 +32,10 @@ struct BigNumber: View {
     let sub: String
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
-            Text(value).font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
+            Text(value).font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit()
+                .foregroundStyle(Palette.display)
                 .contentTransition(.numericText())
-            Text(sub).font(.callout).foregroundStyle(.secondary)
+            Text(sub).font(.system(size: 12)).foregroundStyle(Palette.muted)
         }
     }
 }
@@ -51,9 +48,9 @@ struct CenterNote: View {
     var color: Color = .toolula
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: icon).font(.system(size: 48)).foregroundStyle(color)
-            Text(title).font(.title2.weight(.semibold))
-            Text(text).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 460)
+            Image(systemName: icon).font(.system(size: 40, weight: .light)).symbolRenderingMode(.hierarchical).foregroundStyle(color)
+            Text(title).font(.system(size: 19, weight: .semibold))
+            Text(text).font(.system(size: 13)).foregroundStyle(Palette.muted).multilineTextAlignment(.center).frame(maxWidth: 460)
         }
     }
 }

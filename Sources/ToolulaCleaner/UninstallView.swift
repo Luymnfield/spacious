@@ -8,7 +8,7 @@ struct UninstallView: View {
     var body: some View {
         HStack(spacing: 0) {
             sidebar.frame(width: 320)
-            Divider()
+            Hairline()
             Group {
                 switch un.tab {
                 case .apps:
@@ -51,7 +51,7 @@ struct UninstallView: View {
                         }
                     }
                     .padding(.horizontal, 9).padding(.vertical, 6)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.06)))
+                    .card(radius: 8)
                     Menu {
                         Picker(L("排序"), selection: $un.sort) {
                             ForEach(UninstallStore.SortKey.allCases) { Text($0.title).tag($0) }
@@ -69,7 +69,7 @@ struct UninstallView: View {
                     Spacer(); ProgressView(); Spacer()
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: 2) {
+                        LazyVStack(spacing: 0) {
                             ForEach(un.visibleApps) { app in
                                 Button { un.select(app) } label: {
                                     AppRow(app: app, selected: app.id == un.selectedID, running: un.running.contains(app.bundleID))
@@ -89,16 +89,16 @@ struct UninstallView: View {
                     Text(L("%@ 个应用 · %@", "\(un.apps.count)", "\(un.sizing ? L("正在计算大小…") : Scanner.bytes(un.appsTotal))"))
                     Spacer()
                 }
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.system(size: 11)).foregroundStyle(Palette.muted)
                 .padding(.horizontal, 14).padding(.vertical, 8)
-                .overlay(alignment: .top) { Divider() }
+                .overlay(alignment: .top) { Hairline() }
             } else if un.tab == .copies {
                 VStack(alignment: .leading, spacing: 10) {
                     Label(L("同一个应用放在了好几个地方，例如桌面或「下载」里还有一份、开发项目编译出来的、旧版本没删。"), systemImage: "info.circle")
                     Label(L("每个应用默认留下一份：正在运行的、「应用程序」里的、版本最新的优先。"), systemImage: "checkmark.shield")
                     Label(L("多余的移到废纸篓，启动台里也不再显示。应用的设置和数据不受影响。"), systemImage: "square.grid.3x3")
                 }
-                .font(.callout).foregroundStyle(.secondary)
+                .font(.system(size: 12.5)).foregroundStyle(Palette.muted)
                 .padding(16)
                 Spacer()
             } else {
@@ -107,19 +107,19 @@ struct UninstallView: View {
                     Label(L("这里列出的文件，名字是某个应用的 ID，但电脑上已经找不到这个应用了。"), systemImage: "magnifyingglass")
                     Label(L("苹果自带的和你还装着的同一厂商的应用都已经排除。默认都不勾选，请看清再选。"), systemImage: "checkmark.shield")
                 }
-                .font(.callout).foregroundStyle(.secondary)
+                .font(.system(size: 12.5)).foregroundStyle(Palette.muted)
                 .padding(16)
                 Spacer()
             }
         }
-        .background(Color.primary.opacity(0.02))
+        .background(Palette.column)
     }
 
     var placeholder: some View {
         VStack(spacing: 12) {
-            Image(systemName: "xmark.app").font(.system(size: 48)).foregroundStyle(Color.toolula)
-            Text(L("选择左边的应用")).font(.title2.weight(.semibold))
-            Text(L("会找出它在资源库里留下的设置、缓存和数据，一起移到废纸篓")).foregroundStyle(.secondary)
+            Image(systemName: "xmark.app").font(.system(size: 40, weight: .light)).foregroundStyle(Palette.mist)
+            Text(L("选择左边的应用")).font(.system(size: 19, weight: .semibold))
+            Text(L("会找出它在资源库里留下的设置、缓存和数据，一起移到废纸篓")).font(.system(size: 13)).foregroundStyle(Palette.muted)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -141,16 +141,15 @@ struct AppRow: View, Equatable {
             Image(nsImage: IconCache.icon(app.url.path)).resizable().frame(width: 32, height: 32)
             VStack(alignment: .leading, spacing: 2) {
                 Text(app.name).lineLimit(1)
-                Text(usedText).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text(usedText).font(.system(size: 11)).foregroundStyle(Palette.muted).lineLimit(1)
             }
             Spacer(minLength: 6)
             if running { Circle().fill(.green).frame(width: 6, height: 6).help(L("正在运行")) }
-            Text(app.size.map(Scanner.bytes) ?? "…").font(.callout).monospacedDigit()
-                .foregroundStyle(selected ? Color.primary : Color.secondary)
+            Text(app.size.map(Scanner.bytes) ?? "…").font(.system(size: 12, weight: .medium, design: .rounded)).monospacedDigit()
+                .foregroundStyle(selected ? Palette.text : Palette.muted)
         }
         .padding(.horizontal, 10).padding(.vertical, 7)
-        .background(RoundedRectangle(cornerRadius: 8)
-            .fill(selected ? Color.toolula.opacity(0.16) : (hover ? Color.primary.opacity(0.05) : .clear)))
+        .background(RowBackground(selected: selected, hover: hover))
         .contentShape(Rectangle())
         .onHover { hover = $0 }
     }
@@ -180,35 +179,37 @@ struct AppDetail: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            if running { runningBanner.padding(.horizontal, 28).padding(.bottom, 12) }
-            Divider()
+            if running { runningBanner.padding(.horizontal, 30).padding(.bottom, 12) }
+            Hairline()
             ScrollView {
-                LazyVStack(spacing: 2) {
+                LazyVStack(spacing: 0) {
                     if un.apps.contains(where: { $0.bundleID == app.bundleID && $0.id != app.id }) {
                         Label(L("这台电脑上还有另一份同样的应用，它们共用下面这些文件，所以默认不勾选。"), systemImage: "square.on.square")
-                            .font(.callout).foregroundStyle(.secondary)
+                            .font(.callout).foregroundStyle(Palette.muted)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 12).padding(.bottom, 6)
                     }
                     if un.leftovers.contains(where: { $0.detail.hasPrefix(L("应用数据")) || $0.detail.hasPrefix(L("沙盒数据")) }) {
                         Label(L("「应用数据」「沙盒数据」里可能有你的文档、书签或登录信息。以后还想用这些数据，就取消勾选。"),
                               systemImage: "info.circle")
-                            .font(.callout).foregroundStyle(.secondary)
+                            .font(.callout).foregroundStyle(Palette.muted)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.horizontal, 12).padding(.bottom, 6)
                     }
                     appBundleRow
                     if un.leftoversLoading {
-                        HStack { ProgressView().controlSize(.small); Text(L("正在查找相关文件…")).foregroundStyle(.secondary) }
+                        HStack { ProgressView().controlSize(.small); Text(L("正在查找相关文件…")).foregroundStyle(Palette.muted) }
                             .padding(16)
                     } else if un.leftovers.isEmpty {
-                        Text(L("没有找到它在资源库里留下的文件")).foregroundStyle(.secondary).padding(16)
+                        Text(L("没有找到它在资源库里留下的文件")).foregroundStyle(Palette.muted).padding(16)
                     }
                     ForEach(un.leftovers) { item in
                         ItemRow(item: item, toggle: { un.toggleLeftover(item.id) }).equatable()
                     }
                 }
-                .padding(.horizontal, 20).padding(.vertical, 10)
+                .padding(6)
+                .card(radius: 14)
+                .padding(.horizontal, 22).padding(.vertical, 16)
                 .overlayScrollers()
             }
             footer
@@ -220,7 +221,7 @@ struct AppDetail: View {
             Image(nsImage: IconCache.icon(app.url.path)).resizable().frame(width: 64, height: 64)
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 8) {
-                    Text(app.name).font(.system(size: 26, weight: .bold)).lineLimit(1)
+                    Text(app.name).font(.system(size: 24, weight: .semibold)).tracking(-0.3).lineLimit(1)
                     if app.isAppStore {
                         Text("App Store").font(.caption.weight(.medium)).foregroundStyle(.blue)
                             .padding(.horizontal, 7).padding(.vertical, 2)
@@ -228,28 +229,28 @@ struct AppDetail: View {
                     }
                 }
                 Text([app.version.isEmpty ? nil : L("版本 %@", "\(app.version)"), app.bundleID].compactMap { $0 }.joined(separator: " · "))
-                    .font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
+                    .font(.system(size: 12)).foregroundStyle(Palette.muted).textSelection(.enabled)
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 2) {
                 Text(Scanner.bytes((app.size ?? 0) + un.leftoverSelectedSize))
-                    .font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
+                    .font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(Palette.display)
                     .contentTransition(.numericText())
-                Text(L("卸载后可腾出")).font(.callout).foregroundStyle(.secondary)
+                Text(L("卸载后可腾出")).font(.system(size: 12)).foregroundStyle(Palette.muted)
             }
         }
-        .padding(.horizontal, 28).padding(.top, 24).padding(.bottom, 16)
+        .padding(.horizontal, 30).padding(.top, 26).padding(.bottom, 16)
     }
 
     var runningBanner: some View {
         HStack(spacing: 12) {
-            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Palette.amber)
             Text(L("「%@」正在运行，卸载前需要先退出。", "\(app.name)"))
             Spacer()
             Button(L("退出应用")) { un.quit(app) }
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Color.orange.opacity(0.1)))
+        .background(RoundedRectangle(cornerRadius: 10).fill(Palette.amber.opacity(0.1)))
     }
 
     var appBundleRow: some View {
@@ -258,20 +259,20 @@ struct AppDetail: View {
             Image(nsImage: IconCache.icon(app.url.path)).resizable().frame(width: 30, height: 30)
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(app.name).app")
-                Text(L("应用本身 · %@", "\(Scanner.short(app.url.deletingLastPathComponent()))")).font(.caption).foregroundStyle(.secondary)
+                Text(L("应用本身 · %@", "\(Scanner.short(app.url.deletingLastPathComponent()))")).font(.system(size: 11)).foregroundStyle(Palette.muted)
             }
             Spacer()
             Button { NSWorkspace.shared.activateFileViewerSelecting([app.url]) } label: { Image(systemName: "magnifyingglass") }
                 .buttonStyle(.borderless).help(L("在访达中显示"))
-            Text(app.size.map(Scanner.bytes) ?? "…").font(.body.weight(.medium)).monospacedDigit()
+            Text(app.size.map(Scanner.bytes) ?? "…").font(.system(size: 13, weight: .medium, design: .rounded)).monospacedDigit()
                 .frame(minWidth: 80, alignment: .trailing)
         }
-        .padding(.horizontal, 12).padding(.vertical, 8)
+        .padding(.horizontal, 12).padding(.vertical, 9)
     }
 
     var footer: some View {
         HStack(spacing: 12) {
-            Text(L("应用 + %@ 个相关文件", "\(un.leftovers.filter(\.selected).count)")).foregroundStyle(.secondary)
+            Text(L("应用 + %@ 个相关文件", "\(un.leftovers.filter(\.selected).count)")).foregroundStyle(Palette.muted)
             Spacer()
             Text(L("移到废纸篓")).font(.caption).foregroundStyle(.tertiary)
             Button {
@@ -279,13 +280,12 @@ struct AppDetail: View {
             } label: {
                 Label(un.busy ? L("正在卸载…") : L("卸载"), systemImage: "trash").frame(minWidth: 90)
             }
-            .buttonStyle(.borderedProminent).tint(.red).controlSize(.large)
+            .buttonStyle(.borderedProminent).tint(Palette.rust).controlSize(.large)
             .disabled(running || un.busy || un.leftoversLoading)
             .accessibilityIdentifier("uninstall-button")
         }
-        .padding(.horizontal, 28).padding(.vertical, 12)
-        .background(.bar)
-        .overlay(alignment: .top) { Divider() }
+        .padding(.horizontal, 30).padding(.vertical, 12)
+        .actionBar()
     }
 }
 
@@ -297,40 +297,39 @@ struct OrphanPane: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 16) {
-                Image(systemName: "puzzlepiece.extension")
-                    .font(.system(size: 24, weight: .medium)).foregroundStyle(Color.toolula)
-                    .frame(width: 54, height: 54)
-                    .background(Circle().fill(Color.toolula.opacity(0.13)))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(L("已删除应用的残留")).font(.system(size: 26, weight: .bold))
-                    Text(L("应用删掉了，它的设置和数据还留在资源库里")).foregroundStyle(.secondary)
+                IconBadge(icon: "puzzlepiece.extension")
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(L("已删除应用的残留")).font(.system(size: 24, weight: .semibold)).tracking(-0.3)
+                    Text(L("应用删掉了，它的设置和数据还留在资源库里")).font(.system(size: 12.5)).foregroundStyle(Palette.muted)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(st.scanned ? Scanner.bytes(st.total) : "—").font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
-                    Text(st.scanned ? L("共 %@ 项", "\(st.items.count)") : " ").font(.callout).foregroundStyle(.secondary)
+                    Text(st.scanned ? Scanner.bytes(st.total) : "—").font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(Palette.display)
+                    Text(st.scanned ? L("共 %@ 项", "\(st.items.count)") : " ").font(.system(size: 12)).foregroundStyle(Palette.muted)
                 }
                 Button { un.scanOrphans() } label: { Label(L("重新扫描"), systemImage: "arrow.clockwise") }
                     .disabled(st.scanning)
             }
-            .padding(.horizontal, 28).padding(.top, 24).padding(.bottom, 16)
-            Divider()
+            .padding(.horizontal, 30).padding(.top, 26).padding(.bottom, 16)
+            Hairline()
             Group {
                 if st.scanning && st.items.isEmpty {
-                    VStack(spacing: 12) { ProgressView().controlSize(.large); Text(L("正在查找…")).foregroundStyle(.secondary) }
+                    VStack(spacing: 12) { ProgressView().controlSize(.large); Text(L("正在查找…")).foregroundStyle(Palette.muted) }
                 } else if st.scanned && st.items.isEmpty {
                     VStack(spacing: 12) {
-                        Image(systemName: "checkmark.seal.fill").font(.system(size: 48)).foregroundStyle(Color.toolula)
-                        Text(L("没有找到残留")).font(.title2.weight(.semibold))
+                        Image(systemName: "checkmark.seal").font(.system(size: 40, weight: .light)).foregroundStyle(Palette.gold)
+                        Text(L("没有找到残留")).font(.system(size: 19, weight: .semibold))
                     }
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: 2) {
+                        LazyVStack(spacing: 0) {
                             ForEach(st.items) { item in
                                 ItemRow(item: item, toggle: { un.toggleOrphan(item.id) }).equatable()
                             }
                         }
-                        .padding(.horizontal, 20).padding(.vertical, 10)
+                        .padding(6)
+                        .card(radius: 14)
+                        .padding(.horizontal, 22).padding(.vertical, 16)
                         .overlayScrollers()
                     }
                 }
@@ -340,7 +339,7 @@ struct OrphanPane: View {
                 HStack(spacing: 12) {
                     let allOn = st.selectedCount == st.items.count
                     Button(allOn ? L("全不选") : L("全选")) { un.selectAllOrphans(!allOn) }
-                    Text(L("已选 %@ 项 · %@", "\(st.selectedCount)", "\(Scanner.bytes(st.selectedSize))")).foregroundStyle(.secondary).monospacedDigit()
+                    Text(L("已选 %@ 项 · %@", "\(st.selectedCount)", "\(Scanner.bytes(st.selectedSize))")).foregroundStyle(Palette.muted).monospacedDigit()
                     Spacer()
                     Text(L("移到废纸篓")).font(.caption).foregroundStyle(.tertiary)
                     Button { un.pendingOrphanClean = true } label: {
@@ -349,9 +348,8 @@ struct OrphanPane: View {
                     .buttonStyle(.borderedProminent).tint(Color.toolula).controlSize(.large)
                     .disabled(st.selectedCount == 0 || un.busy)
                 }
-                .padding(.horizontal, 28).padding(.vertical, 12)
-                .background(.bar)
-                .overlay(alignment: .top) { Divider() }
+                .padding(.horizontal, 30).padding(.vertical, 12)
+                .actionBar()
             }
         }
         .onAppear { if !st.scanned { un.scanOrphans() } }

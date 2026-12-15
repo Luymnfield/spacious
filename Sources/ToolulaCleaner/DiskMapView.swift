@@ -17,10 +17,10 @@ struct DiskMapView: View {
                 Spacer(minLength: 12)
                 Button { map.refresh() } label: { Label(L("重新计算"), systemImage: "arrow.clockwise") }.disabled(map.loading)
             }
-            Divider()
+            Hairline()
             HStack(spacing: 0) {
                 treemap.padding(14)
-                Divider()
+                Hairline()
                 list.frame(width: 290)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -28,7 +28,7 @@ struct DiskMapView: View {
                 if map.loading {
                     VStack(spacing: 10) {
                         ProgressView().controlSize(.large)
-                        Text(L("正在计算大小…")).foregroundStyle(.secondary)
+                        Text(L("正在计算大小…")).foregroundStyle(Palette.muted)
                     }
                     .padding(24)
                     .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
@@ -89,18 +89,21 @@ struct DiskMapView: View {
                                 HStack {
                                     Text(n.name).lineLimit(1).truncationMode(.middle)
                                     Spacer(minLength: 4)
-                                    Text(Scanner.bytes(n.size)).font(.callout).monospacedDigit().foregroundStyle(.secondary)
+                                    Text(Scanner.bytes(n.size)).font(.callout).monospacedDigit().foregroundStyle(Palette.muted)
                                 }
                                 GeometryReader { g in
-                                    Capsule().fill(Color.toolula.opacity(0.7))
-                                        .frame(width: max(2, g.size.width * CGFloat(Double(n.size) / Double(max(map.total, 1)))))
+                                    ZStack(alignment: .leading) {
+                                        Capsule().fill(Palette.hairline)
+                                        Capsule().fill(Color.toolula.opacity(0.75))
+                                            .frame(width: max(3, g.size.width * CGFloat(Double(n.size) / Double(max(map.total, 1)))))
+                                    }
                                 }
-                                .frame(height: 3)
+                                .frame(height: 3.5)
                             }
                             Image(systemName: "chevron.right").font(.caption2).foregroundStyle(.tertiary).opacity(n.isDir ? 1 : 0)
                         }
                         .padding(.horizontal, 10).padding(.vertical, 6)
-                        .background(RoundedRectangle(cornerRadius: 7).fill(Color.primary.opacity(hovered == n.id ? 0.07 : 0)))
+                        .background(RowBackground(hover: hovered == n.id))
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -113,7 +116,7 @@ struct DiskMapView: View {
             .padding(8)
             .overlayScrollers()
         }
-        .background(Color.primary.opacity(0.02))
+        .background(Palette.column)
     }
 
     @ViewBuilder func menu(_ n: MapNode) -> some View {
@@ -127,10 +130,15 @@ struct DiskMapView: View {
         }
     }
 
-    static let palette: [Color] = [.toolula, .blue, .purple, .orange, .pink, .teal, .indigo, .yellow, .mint, .cyan]
+    static let palette: [Color] = [
+        Palette.ink, Palette.gold,
+        Palette.adaptive(0x6F86A8, 0x8197BB), Palette.adaptive(0x9C815E, 0xBCA27F), Palette.adaptive(0x4E6C7A, 0x6A8A99),
+        Palette.adaptive(0x8C6F8E, 0xA488A6), Palette.adaptive(0x748764, 0x93A582), Palette.adaptive(0xA67358, 0xC4927A),
+        Palette.adaptive(0x5C6B8A, 0x7887A6), Palette.adaptive(0xA48B66, 0xC4AD89),
+    ]
     func tileColor(_ n: MapNode, _ i: Int) -> Color {
-        if n.others > 0 { return .gray.opacity(0.5) }
-        if !n.isDir { return .gray }
+        if n.others > 0 { return Palette.adaptive(0x8C877E, 0x565B64) }
+        if !n.isDir { return Palette.adaptive(0x7B7770, 0x646973) }
         return Self.palette[i % Self.palette.count]
     }
 }
@@ -146,7 +154,7 @@ struct Tile: View {
         GeometryReader { g in
             ZStack(alignment: .topLeading) {
                 RoundedRectangle(cornerRadius: 6)
-                    .fill(color.opacity(hovered ? 0.85 : 0.6))
+                    .fill(color.opacity(hovered ? 0.96 : 0.84))
                 RoundedRectangle(cornerRadius: 6).stroke(Color.white.opacity(hovered ? 0.7 : 0.15), lineWidth: hovered ? 2 : 1)
                 if g.size.width > 56 && g.size.height > 30 {
                     VStack(alignment: .leading, spacing: 1) {

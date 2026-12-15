@@ -230,38 +230,35 @@ struct CopiesPane: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 16) {
-                Image(systemName: "square.on.square")
-                    .font(.system(size: 24, weight: .medium)).foregroundStyle(Color.toolula)
-                    .frame(width: 54, height: 54)
-                    .background(Circle().fill(Color.toolula.opacity(0.13)))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(L("重复的应用")).font(.system(size: 26, weight: .bold))
-                    Text(L("同一个应用有好几份，启动台里就会出现好几个一样的图标")).foregroundStyle(.secondary)
+                IconBadge(icon: "square.on.square")
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(L("重复的应用")).font(.system(size: 24, weight: .semibold)).tracking(-0.3)
+                    Text(L("同一个应用有好几份，启动台里就会出现好几个一样的图标")).font(.system(size: 12.5)).foregroundStyle(Palette.muted)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(un.copiesScanned ? "\(un.copiesExtraCount)" : "—").font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
-                    Text(un.copiesScanned ? L("份多余的") : " ").font(.callout).foregroundStyle(.secondary)
+                    Text(un.copiesScanned ? "\(un.copiesExtraCount)" : "—").font(.system(size: 30, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(Palette.display)
+                    Text(un.copiesScanned ? L("份多余的") : " ").font(.system(size: 12)).foregroundStyle(Palette.muted)
                 }
                 Button { un.scanCopies() } label: { Label(L("重新扫描"), systemImage: "arrow.clockwise") }
                     .disabled(un.copiesScanning)
             }
-            .padding(.horizontal, 28).padding(.top, 24).padding(.bottom, 16)
-            Divider()
+            .padding(.horizontal, 30).padding(.top, 26).padding(.bottom, 16)
+            Hairline()
             Group {
                 if un.copiesScanning && un.copies.isEmpty {
-                    VStack(spacing: 12) { ProgressView().controlSize(.large); Text(L("正在查找…")).foregroundStyle(.secondary) }
+                    VStack(spacing: 12) { ProgressView().controlSize(.large); Text(L("正在查找…")).foregroundStyle(Palette.muted) }
                 } else if un.copiesScanned && un.copies.isEmpty {
                     VStack(spacing: 12) {
-                        Image(systemName: "checkmark.seal.fill").font(.system(size: 48)).foregroundStyle(Color.toolula)
-                        Text(L("没有重复的应用")).font(.title2.weight(.semibold))
+                        Image(systemName: "checkmark.seal").font(.system(size: 40, weight: .light)).foregroundStyle(Palette.gold)
+                        Text(L("没有重复的应用")).font(.system(size: 19, weight: .semibold))
                     }
                 } else {
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 14) {
                             ForEach(un.copies) { g in CopyGroupView(group: g) }
                         }
-                        .padding(.horizontal, 20).padding(.vertical, 14)
+                        .padding(.horizontal, 24).padding(.vertical, 14)
                         .overlayScrollers()
                     }
                 }
@@ -270,7 +267,7 @@ struct CopiesPane: View {
             if !un.copies.isEmpty {
                 HStack(spacing: 12) {
                     Text(L("已选 %@ 份 · %@", "\(un.copiesSelected.count)", "\(Scanner.bytes(un.copiesSelectedSize))"))
-                        .foregroundStyle(.secondary).monospacedDigit()
+                        .foregroundStyle(Palette.muted).monospacedDigit()
                     Spacer()
                     Text(L("移到废纸篓")).font(.caption).foregroundStyle(.tertiary)
                     Button { un.pendingCopyClean = true } label: {
@@ -280,8 +277,8 @@ struct CopiesPane: View {
                     .disabled(un.copiesSelected.isEmpty || un.busy)
                     .accessibilityIdentifier("copies-clean")
                 }
-                .padding(.horizontal, 28).padding(.vertical, 12)
-                .background(.bar)
+                .padding(.horizontal, 30).padding(.vertical, 12)
+                .actionBar()
             }
         }
         .onAppear { if !un.copiesScanned { un.scanCopies() } }
@@ -304,44 +301,54 @@ struct CopyGroupView: View {
             HStack(spacing: 10) {
                 Image(nsImage: IconCache.icon(group.copies[0].url.path)).resizable().frame(width: 28, height: 28)
                 Text(group.name).font(.headline)
-                Text(L("%@ 份", "\(group.copies.count)")).foregroundStyle(.secondary)
+                Text(L("%@ 份", "\(group.copies.count)")).foregroundStyle(Palette.muted)
                 Spacer()
             }
             .padding(.horizontal, 6)
             ForEach(group.copies) { c in
-                Button { un.toggleCopy(group.id, c.id) } label: { row(c) }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("copy-" + c.url.path)
+                CopyRowView(copy: c) { un.toggleCopy(group.id, c.id) }
             }
         }
         .padding(10)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.035)))
+        .card(radius: 12)
     }
+}
 
-    func row(_ c: AppCopy) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: c.selected ? "checkmark.square.fill" : "square")
-                .font(.system(size: 15)).foregroundStyle(c.selected ? Color.toolula : Color.secondary)
-                .opacity(c.running ? 0.35 : 1)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(Scanner.short(c.url)).lineLimit(1).truncationMode(.middle)
-                HStack(spacing: 6) {
-                    if !c.version.isEmpty { Text(verbatim: "v" + c.version) }
-                    Text(usedText(c))
-                    if c.inBuildFolder { tag(L("项目编译出来的"), .orange) }
-                    if c.running { tag(L("正在运行"), .green) }
-                    if !c.selected { tag(L("留下"), Color.toolula) }
+struct CopyRowView: View {
+    let copy: AppCopy
+    let toggle: () -> Void
+    @State private var hover = false
+
+    var body: some View {
+        Button(action: toggle) {
+            HStack(spacing: 10) {
+                Image(systemName: copy.selected ? "checkmark.square.fill" : "square")
+                    .font(.system(size: 15)).foregroundStyle(copy.selected ? Color.toolula : Color.secondary)
+                    .opacity(copy.running ? 0.35 : 1)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(Scanner.short(copy.url)).lineLimit(1).truncationMode(.middle)
+                    HStack(spacing: 6) {
+                        if !copy.version.isEmpty { Text(verbatim: "v" + copy.version) }
+                        Text(usedText(copy))
+                        if copy.inBuildFolder { tag(L("项目编译出来的"), Palette.amber) }
+                        if copy.running { tag(L("正在运行"), .green) }
+                        if !copy.selected { tag(L("留下"), Color.toolula) }
+                    }
+                    .font(.caption).foregroundStyle(Palette.muted)
                 }
-                .font(.caption).foregroundStyle(.secondary)
+                Spacer(minLength: 6)
+                Button { NSWorkspace.shared.activateFileViewerSelecting([copy.url]) } label: { Image(systemName: "magnifyingglass") }
+                    .buttonStyle(.borderless).help(L("在访达中显示")).opacity(hover ? 1 : 0)
+                Text(Scanner.bytes(copy.size)).font(.callout).monospacedDigit().foregroundStyle(Palette.muted)
+                    .frame(minWidth: 70, alignment: .trailing)
             }
-            Spacer(minLength: 6)
-            Button { NSWorkspace.shared.activateFileViewerSelecting([c.url]) } label: { Image(systemName: "magnifyingglass") }
-                .buttonStyle(.borderless).help(L("在访达中显示"))
-            Text(Scanner.bytes(c.size)).font(.callout).monospacedDigit().foregroundStyle(.secondary)
-                .frame(minWidth: 70, alignment: .trailing)
+            .padding(.horizontal, 8).padding(.vertical, 6)
+            .background(RowBackground(hover: hover))
+            .contentShape(Rectangle())
         }
-        .padding(.horizontal, 8).padding(.vertical, 6)
-        .contentShape(Rectangle())
+        .buttonStyle(.plain)
+        .onHover { hover = $0 }
+        .accessibilityIdentifier("copy-" + copy.url.path)
     }
 
     func tag(_ s: String, _ color: Color) -> some View {
