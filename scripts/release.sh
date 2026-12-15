@@ -13,7 +13,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
-REPO="Luymnfield/toolula-trim"
+REPO="Luymnfield/spacious"
 SITE_REPO="${TOOLULA_SITE_REPO:-Luymnfield/toolula-import-hub-0675dfeb}"
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
