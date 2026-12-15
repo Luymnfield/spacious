@@ -88,7 +88,7 @@ enum CategoryKind: String, CaseIterable, Identifiable, Codable, Sendable {
 
 /// 可以清理的一项 (一个文件或文件夹)
 struct CleanItem: Identifiable, Hashable, Sendable {
-    var id: String { url.path }
+    var id: String { command.map { "cmd:" + $0.args.joined(separator: " ") } ?? url.path }
     let url: URL
     let name: String
     var detail: String
@@ -99,6 +99,14 @@ struct CleanItem: Identifiable, Hashable, Sendable {
     var iconPath: String? = nil
     /// 扫描时是不是默认勾选的 (= 删了会自动重新生成, 没什么代价). 「腾出空间」先选这些
     var safe = false
+    /// 不是删文件, 而是运行这个命令清理 (快照、模拟器、Docker…). 不能撤销
+    var command: Command? = nil
+    /// 多少天没动过 (项目、系统数据): 「选中很久没动的」用
+    var idleDays: Int? = nil
+    /// 和大约 7 天前比涨了多少 / 新出现的 / 清理过又长回来了 (「记住变化」打开时才有)
+    var growth: Int64? = nil
+    var isNew = false
+    var cameBack = false
 }
 
 struct ScanContext: Sendable {
@@ -295,6 +303,7 @@ enum Scanner {
         var detail: String? = nil
         var note: String? = nil
         var iconPath: String? = nil
+        var idleDays: Int? = nil
     }
 
     /// 一次性并行算出所有候选项的大小, 去掉空的
@@ -303,7 +312,7 @@ enum Scanner {
         return zip(cands, sizes).compactMap { c, size in
             guard size > 0 else { return nil }
             return CleanItem(url: c.url, name: c.name ?? c.url.lastPathComponent, detail: c.detail ?? short(c.url),
-                             size: size, selected: c.selected, note: c.note, iconPath: c.iconPath, safe: c.selected)
+                             size: size, selected: c.selected, note: c.note, iconPath: c.iconPath, safe: c.selected, idleDays: c.idleDays)
         }
     }
 

@@ -58,7 +58,7 @@ enum ProjectJunk {
             return Scanner.isPackage(name)
         }
         // 只要找文件夹, 不需要算大小; 算大小在下面一次性做
-        _ = FastWalker.sizes(Scanner.personalRoots().map(\.path), options: opts)
+        _ = FastWalker.sizes((Scanner.personalRoots() + externalRoots()).map(\.path), options: opts)
 
         let now = Date()
         var cands: [Scanner.Candidate] = []
@@ -73,7 +73,7 @@ enum ProjectJunk {
                 name: "\((project as NSString).lastPathComponent) · \(rule.label)",
                 selected: stale,
                 detail: L("%@ 天没改过 · %@", "\(days)", "\(Scanner.short(url))"),
-                note: stale ? nil : L("最近在用")))
+                note: stale ? nil : L("最近在用"), idleDays: days))
         }
         return ScanOutput(items: Scanner.items(cands))
     }
@@ -96,7 +96,37 @@ enum ProjectJunk {
     }
 
     /// 删除前的检查: 在个人文件夹里 (不在资源库 / Toolula 里), 名字和项目文件都对得上
+    // MARK: 外接硬盘上的项目 (设置里打开才找)
+
+    static let externalKey = "scanExternalProjects"
+    static let externalFolders = ["Developer", "Projects", "Code", "dev", "code", "projects", "src", "workspace"]
+
+    /// 插着的外接硬盘最上层的 Developer、Projects、Code、dev… 文件夹.
+    /// 不看: 本机硬盘、Time Machine 备份盘、网络盘、只读的盘
+    static func externalRoots() -> [URL] {
+        guard CleanerStore.defaults.bool(forKey: externalKey) else { return [] }
+        let keys: [URLResourceKey] = [.volumeIsInternalKey, .volumeIsLocalKey, .volumeIsReadOnlyKey, .volumeIsRootFileSystemKey]
+        let vols = FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys: keys, options: [.skipHiddenVolumes]) ?? []
+        var out: [URL] = []
+        for v in vols {
+            guard let r = try? v.resourceValues(forKeys: Set(keys)), r.volumeIsInternal == false, r.volumeIsLocal == true,
+                  r.volumeIsReadOnly != true, r.volumeIsRootFileSystem != true,
+                  !FileManager.default.fileExists(atPath: v.appendingPathComponent("Backups.backupdb").path),
+                  !FileManager.default.fileExists(atPath: v.appendingPathComponent(".com.apple.TimeMachine.SnapshotHistory").path)
+            else { continue }
+            for f in Set(externalFolders) where Uninstaller.isDir(v.appendingPathComponent(f)) {
+                out.append(v.appendingPathComponent(f))
+            }
+        }
+        return out
+    }
+
     static func allowed(_ p: String, home: String) -> Bool {
+        // 外接硬盘上的项目: 只能在上面那些文件夹里面
+        if p.hasPrefix("/Volumes/"), externalRoots().contains(where: { p.hasPrefix(Safety.normalized($0.path) + "/") }) {
+            let url = URL(fileURLWithPath: p)
+            return match(name: url.lastPathComponent, parent: url.deletingLastPathComponent().path) != nil
+        }
         guard p.hasPrefix(home + "/"), !p.hasPrefix(home + "/Library/"), !p.hasPrefix(home + "/Toolula/"),
               p.split(separator: "/").count > home.split(separator: "/").count + 1 else { return false }
         let rel = p.dropFirst(home.count + 1)

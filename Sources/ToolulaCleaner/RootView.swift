@@ -230,6 +230,12 @@ struct SettingsMenu: View {
     @AppStorage("appearance") private var appearance = AppAppearance.system.rawValue
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system
     @State private var lowSpace = LowSpace.enabled
+    @State private var remember = ScanHistory.shared.enabled
+    @State private var summary = Weekly.summary
+    @State private var autoClean = Weekly.autoClean
+    @State private var simShutdown = SimulatorShutdown.enabled
+    @State private var external = CleanerStore.defaults.bool(forKey: ProjectJunk.externalKey)
+    @AppStorage("menuBarExtra") private var menuBar = false
 
     /// 「语言」后面总带上英文 Language, 看不懂当前语言的人也能找到
     var languageTitle: String {
@@ -240,6 +246,17 @@ struct SettingsMenu: View {
         Menu {
             Toggle(L("清理时直接删除（不经过废纸篓）"), isOn: $store.deleteDirectly)
             Toggle(L("硬盘空间不足时提醒"), isOn: Binding(get: { lowSpace }, set: { lowSpace = $0; LowSpace.enabled = $0 }))
+            Toggle(L("记住变化（只存在这台电脑上）"), isOn: Binding(get: { remember }, set: { remember = $0; ScanHistory.shared.enabled = $0 }))
+            Toggle(L("每周总结（多占了 2 GB 以上时通知）"), isOn: Binding(get: { summary }, set: { summary = $0; Weekly.summary = $0 }))
+            Toggle(L("每周自动清理会重新生成的缓存"), isOn: Binding(get: { autoClean }, set: { autoClean = $0; Weekly.autoClean = $0 }))
+            Divider()
+            Toggle(L("在菜单栏显示剩余空间"), isOn: $menuBar)
+            Toggle(L("关机时先关掉模拟器（关机更快）"), isOn: Binding(get: { simShutdown }, set: { simShutdown = $0; SimulatorShutdown.enabled = $0 }))
+            Toggle(L("也在外接硬盘上找开发项目"), isOn: Binding(get: { external }, set: {
+                external = $0
+                CleanerStore.defaults.set($0, forKey: ProjectJunk.externalKey)
+                if store.state(.projects).scanned { store.scan([.projects]) }
+            }))
             Text(L("下载和大文件永远只移到废纸篓"))
             Divider()
             Picker(L("外观"), selection: Binding(get: { appearance }, set: {

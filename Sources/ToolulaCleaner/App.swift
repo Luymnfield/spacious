@@ -11,6 +11,8 @@ struct ToolulaCleanerApp: App {
     @StateObject private var diskMap = DiskMapStore()
     /// 界面语言 (改了之后整个界面重画, 菜单栏也跟着变)
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system
+    /// 在菜单栏显示 (剩余空间 + 快捷操作)
+    @AppStorage("menuBarExtra") private var menuBar = false
 
     init() {
         // 端到端测试: --fake-home <临时文件夹>  把这个文件夹当成个人文件夹 (scripts/e2e.swift 用).
@@ -29,6 +31,33 @@ struct ToolulaCleanerApp: App {
             // 启动项: 只看假个人文件夹里的, 开关也只记在内存里, 不改真实的系统设置
             Startup.systemDirs = []
             Startup.launchctl = FakeLaunchctl.run
+        }
+        // 给脚本用: ToolulaCleaner --json  扫描所有类别, 用 JSON 打印结果, 不删除任何东西
+        if CommandLine.arguments.contains("--json") {
+            let ctx = ScanContext(running: Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier)),
+                                  largeThreshold: 500_000_000, downloadsDays: 90)
+            var cats: [[String: Any]] = []
+            for k in CategoryKind.allCases where k != .largeFiles {
+                let r = Scanner.scan(k, ctx)
+                cats.append(["category": k.rawValue, "title": k.longTitle, "total": r.items.reduce(0) { $0 + $1.size },
+                             "error": r.error as Any,
+                             "items": r.items.map { i -> [String: Any] in
+                                 var d: [String: Any] = ["name": i.name, "size": i.size, "safe": i.safe, "detail": i.detail]
+                                 if let c = i.command { d["command"] = c.args; d["admin"] = c.admin } else { d["path"] = i.url.path }
+                                 if let n = i.note { d["note"] = n }
+                                 if let days = i.idleDays { d["idleDays"] = days }
+                                 return d
+                             }])
+            }
+            let disk = (try? URL(fileURLWithPath: "/").resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey]))
+            let out: [String: Any] = ["app": "Toolula Trim", "date": ISO8601DateFormatter().string(from: Date()),
+                                      "disk": ["total": disk?.volumeTotalCapacity ?? 0, "free": disk?.volumeAvailableCapacityForImportantUsage ?? 0],
+                                      "categories": cats]
+            if let d = try? JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys]) {
+                FileHandle.standardOutput.write(d)
+                print()
+            }
+            exit(0)
         }
         // 命令行自测: ToolulaCleaner --report  只扫描并打印结果, 不删除任何东西
         if CommandLine.arguments.contains("--report") {
@@ -107,6 +136,7 @@ struct ToolulaCleanerApp: App {
                     SystemInfo.shared.start()
                     MemoryMonitor.shared.start()
                     store.scan(CategoryKind.quick)
+                    Weekly.start(store)
                     // 调试: --section largeFiles 直接打开某一页
                     if let i = CommandLine.arguments.firstIndex(of: "--section"), i + 1 < CommandLine.arguments.count,
                        let arg = Optional(CommandLine.arguments[i + 1]) {
@@ -146,9 +176,25 @@ struct ToolulaCleanerApp: App {
     }
 }
 
+enum SimulatorShutdown {
+    static let key = "shutdownSimulators"
+    static var enabled: Bool {
+        get { CleanerStore.defaults.object(forKey: key) as? Bool ?? true }
+        set { CleanerStore.defaults.set(newValue, forKey: key) }
+    }
+}
+
 // MARK: - 关掉窗口后点 Dock 图标重新打开
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        // 关机 / 重启时先把模拟器关掉: 开着的 iOS 模拟器会让 macOS 多等半分钟
+        NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willPowerOffNotification, object: nil, queue: nil) { _ in
+            guard SimulatorShutdown.enabled, Commands.hasSimulators else { return }
+            _ = Commands.run(["/usr/bin/xcrun", "simctl", "shutdown", "all"], timeout: 15)
+        }
+    }
+
     /// 点 Dock 图标 (或在访达里再打开一次) 时, 没有可见窗口就把主窗口找回来
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         if flag { return true }

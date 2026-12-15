@@ -169,10 +169,47 @@ final class CleanerStore: ObservableObject {
     }
 
     private func finish(_ k: CategoryKind, _ out: ScanOutput) {
+        let hidden = hiddenIDs(k)
+        let items = ScanHistory.shared.annotate(k, out.items.filter { !hidden.contains($0.id) })
+        if out.error == nil { ScanHistory.shared.record(k, items: items) }
         withAnimation(.easeOut(duration: 0.25)) {
-            states[k] = CategoryState(items: out.items, scanned: true, scanning: false, error: out.error)
+            states[k] = CategoryState(items: items, scanned: true, scanning: false, error: out.error)
+            hiddenCounts[k] = out.items.count - items.count
         }
         if !isScanning { lastScan = Date() }
+    }
+
+    // MARK: 隐藏 (以后扫描不再显示, 例如想留着的模型)
+
+    @Published var hiddenCounts: [CategoryKind: Int] = [:]
+    static let hiddenKey = "hiddenItems"
+
+    func hiddenIDs(_ k: CategoryKind) -> Set<String> {
+        let all = CleanerStore.defaults.stringArray(forKey: Self.hiddenKey) ?? []
+        return Set(all.filter { $0.hasPrefix(k.rawValue + "|") }.map { String($0.dropFirst(k.rawValue.count + 1)) })
+    }
+
+    func hide(_ k: CategoryKind, _ id: String) {
+        var all = CleanerStore.defaults.stringArray(forKey: Self.hiddenKey) ?? []
+        all.append(k.rawValue + "|" + id)
+        CleanerStore.defaults.set(Array(Set(all)).sorted(), forKey: Self.hiddenKey)
+        withAnimation { states[k]?.items.removeAll { $0.id == id } }
+        hiddenCounts[k, default: 0] += 1
+    }
+
+    func unhideAll(_ k: CategoryKind) {
+        let all = CleanerStore.defaults.stringArray(forKey: Self.hiddenKey) ?? []
+        CleanerStore.defaults.set(all.filter { !$0.hasPrefix(k.rawValue + "|") }, forKey: Self.hiddenKey)
+        hiddenCounts[k] = 0
+        scan([k])
+    }
+
+    /// 选中很久没动过的 (项目、系统数据)
+    func selectIdle(_ k: CategoryKind, days: Int) {
+        guard let items = states[k]?.items else { return }
+        states[k]?.items = items.map { var x = $0; x.selected = (x.idleDays ?? -1) >= days; return x }
+        let n = state(k).selectedCount
+        show(n > 0 ? L("选中了 %@ 项超过 %@ 天没动过的", "\(n)", "\(days)") : L("没有超过 %@ 天没动过的", "\(days)"))
     }
 
     // MARK: 勾选
@@ -246,6 +283,11 @@ final class CleanerStore: ObservableObject {
         var parts: [String] = []
         if !soft.isEmpty { parts.append(L("移到废纸篓：%@", soft.map(\.longTitle).joined(separator: L("、")))) }
         if !perm.isEmpty { parts.append(L("永久删除（无法恢复）：%@", perm.map(\.longTitle).joined(separator: L("、")))) }
+        // 用命令清理的: 把要运行的命令原样写出来
+        let cmds = items.compactMap(\.command)
+        if !cmds.isEmpty {
+            parts.append(L("会运行这些命令（不能撤销）：") + "\n" + cmds.map { "  " + $0.text }.joined(separator: "\n"))
+        }
         return L("共 %@ 项，%@\n", "\(items.count)", "\(size)") + parts.joined(separator: "\n")
     }
 
@@ -260,7 +302,9 @@ final class CleanerStore: ObservableObject {
             var failures: [Failure] = []
             for (k, item, perm) in jobs {
                 do {
-                    if let to = try Safety.remove(item.url, kind: k, permanent: perm) {
+                    if let c = item.command {
+                        try Commands.execute(c)
+                    } else if let to = try Safety.remove(item.url, kind: k, permanent: perm) {
                         moves.append(Move(from: item.url.path, to: to.path))
                     }
                     freed += item.size
@@ -278,6 +322,9 @@ final class CleanerStore: ObservableObject {
 
     private func cleaned(kinds: [CategoryKind], removed: Set<String>, freed: Int64, moves: [Move], failures: [Failure]) {
         cleaning = false
+        for k in kinds {
+            ScanHistory.shared.markCleaned(k, ids: state(k).items.map(\.id).filter { removed.contains($0) })
+        }
         withAnimation {
             for k in kinds { states[k]?.items.removeAll { removed.contains($0.id) } }
         }

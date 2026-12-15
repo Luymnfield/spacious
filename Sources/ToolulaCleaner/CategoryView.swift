@@ -37,6 +37,10 @@ struct CategoryView: View {
                         .font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
                         .contentTransition(.numericText())
                     Text(st.scanned ? L("共 %@ 项", "\(st.items.count)") : " ").font(.callout).foregroundStyle(.secondary)
+                    if st.scanned, let g = ScanHistory.shared.categoryGrowth(kind), abs(g) >= 100_000_000 {
+                        Text(g > 0 ? L("比上周多 %@", Scanner.bytes(g)) : L("比上周少 %@", Scanner.bytes(-g)))
+                            .font(.caption).foregroundStyle(g > 0 ? Color.orange : Color.secondary)
+                    }
                 }
             }
             HStack(spacing: 10) {
@@ -64,6 +68,14 @@ struct CategoryView: View {
                 Text(L("30 天")).tag(30); Text(L("90 天")).tag(90); Text(L("半年")).tag(180); Text(L("1 年")).tag(365)
             }
             .fixedSize()
+        } else if kind == .projects || kind == .systemData {
+            Menu {
+                ForEach([30, 60, 90, 180, 365], id: \.self) { d in
+                    Button(L("超过 %@ 天没动过的", "\(d)")) { store.selectIdle(kind, days: d) }
+                }
+            } label: { Text(L("选中很久没动的")) }
+            .fixedSize()
+            .accessibilityIdentifier("select-idle")
         }
     }
 
@@ -92,7 +104,9 @@ struct CategoryView: View {
             ScrollView {
                 LazyVStack(spacing: 2) {
                     ForEach(st.items) { item in
-                        ItemRow(item: item, toggle: { store.toggle(kind, item.id) }).equatable()
+                        ItemRow(item: item, toggle: { store.toggle(kind, item.id) },
+                                hide: kind == .trash ? nil : { store.hide(kind, item.id) },
+                                shrink: Shrink.eligible(item, kind: kind) ? { store.shrink(kind, item) } : nil).equatable()
                     }
                 }
                 .padding(.horizontal, 20).padding(.vertical, 10)
@@ -108,6 +122,10 @@ struct CategoryView: View {
             Button(allOn ? L("全不选") : L("全选")) { store.selectAll(kind, !allOn) }
             Text(L("已选 %@ 项 · %@", "\(st.selectedCount)", "\(Scanner.bytes(st.selectedSize))"))
                 .foregroundStyle(.secondary).monospacedDigit()
+            if let n = store.hiddenCounts[kind], n > 0 {
+                Button(L("显示隐藏的 %@ 项", "\(n)")) { store.unhideAll(kind) }
+                    .buttonStyle(.link).font(.callout)
+            }
             Spacer()
             if !store.permanent(kind) {
                 Text(L("移到废纸篓")).font(.caption).foregroundStyle(.tertiary)
@@ -135,7 +153,12 @@ struct CategoryView: View {
 struct ItemRow: View, Equatable {
     let item: CleanItem
     let toggle: () -> Void
+    /// 「以后不再显示」(没有就不提供)
+    var hide: (() -> Void)? = nil
+    /// 「压缩而不删除」(只有能压缩的项才有)
+    var shrink: (() -> Void)? = nil
     @State private var hover = false
+    @State private var showInside = false
 
     /// 只有这一行的数据变了才重绘 (勾选一项时其他几百行不动)
     static func == (a: ItemRow, b: ItemRow) -> Bool { a.item == b.item }
@@ -151,10 +174,30 @@ struct ItemRow: View, Equatable {
                 Text(item.detail).font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
             }
             Spacer(minLength: 12)
+            if item.cameBack {
+                tag(L("清理后又长回来了"), .purple)
+            } else if let g = item.growth, g >= 100_000_000 {
+                tag(L("本周 +%@", Scanner.bytes(g)), .red)
+            } else if item.isNew {
+                tag(L("新出现"), .blue)
+            }
             if let note = item.note {
                 Text(note).font(.caption.weight(.medium)).foregroundStyle(.orange)
                     .padding(.horizontal, 8).padding(.vertical, 3)
                     .background(Capsule().fill(Color.orange.opacity(0.12)))
+            }
+            if let shrink {
+                Button { shrink() } label: { Image(systemName: "arrow.down.right.and.arrow.up.left") }
+                    .buttonStyle(.borderless)
+                    .help(L("压缩而不删除：文件一个不少，只是占的空间变小"))
+                    .opacity(hover ? 1 : 0)
+            }
+            if item.command == nil && Uninstaller.isDir(item.url) {
+                Button { showInside = true } label: { Image(systemName: "list.bullet.indent") }
+                    .buttonStyle(.borderless)
+                    .help(L("看看里面最大的几样"))
+                    .opacity(hover || showInside ? 1 : 0)
+                    .popover(isPresented: $showInside, arrowEdge: .bottom) { InsideView(url: item.url) }
             }
             Button {
                 NSWorkspace.shared.activateFileViewerSelecting([item.url])
@@ -163,8 +206,9 @@ struct ItemRow: View, Equatable {
             }
             .buttonStyle(.borderless)
             .help(L("在访达中显示"))
-            .opacity(hover ? 1 : 0)
-            Text(Scanner.bytes(item.size))
+            .opacity(hover && item.command == nil ? 1 : 0)
+            .disabled(item.command != nil)
+            Text(item.command != nil && item.size == 0 ? "—" : Scanner.bytes(item.size))
                 .font(.body.weight(.medium)).monospacedDigit()
                 .frame(minWidth: 80, alignment: .trailing)
         }
@@ -173,6 +217,67 @@ struct ItemRow: View, Equatable {
         .contentShape(Rectangle())
         .onTapGesture { toggle() }
         .onHover { hover = $0 }
+        .contextMenu {
+            if item.command == nil {
+                Button(L("在访达中显示")) { NSWorkspace.shared.activateFileViewerSelecting([item.url]) }
+                if Uninstaller.isDir(item.url) { Button(L("看看里面最大的几样")) { showInside = true } }
+                if let shrink { Button(L("压缩而不删除")) { shrink() } }
+            } else if let c = item.command {
+                Button(L("拷贝命令")) {
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(c.args.map(Commands.shellQuote).joined(separator: " "), forType: .string)
+                }
+            }
+            if let hide {
+                Divider()
+                Button(L("以后不再显示这一项")) { hide() }
+            }
+        }
+    }
+}
+
+extension ItemRow {
+    func tag(_ s: String, _ c: Color) -> some View {
+        Text(s).font(.caption.weight(.medium)).foregroundStyle(c)
+            .padding(.horizontal, 8).padding(.vertical, 3)
+            .background(Capsule().fill(c.opacity(0.12)))
+    }
+}
+
+/// 一项里面最大的 5 样东西 (删之前看一眼)
+struct InsideView: View {
+    let url: URL
+    @State private var rows: [(String, Int64)]? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(L("里面最大的几样")).font(.headline)
+            if let rows {
+                if rows.isEmpty { Text(L("是空的")).foregroundStyle(.secondary) }
+                ForEach(rows, id: \.0) { name, size in
+                    HStack {
+                        Text(name).lineLimit(1).truncationMode(.middle)
+                        Spacer(minLength: 16)
+                        Text(Scanner.bytes(size)).monospacedDigit().foregroundStyle(.secondary)
+                    }
+                }
+            } else {
+                HStack { ProgressView().controlSize(.small); Text(L("正在计算…")).foregroundStyle(.secondary) }
+            }
+        }
+        .padding(14)
+        .frame(width: 360)
+        .task {
+            let u = url
+            let r = await Task.detached(priority: .userInitiated) { InsideView.largest(u) }.value
+            rows = r
+        }
+    }
+
+    nonisolated static func largest(_ url: URL, count: Int = 5) -> [(String, Int64)] {
+        let kids = Scanner.children(url)
+        let sizes = FastWalker.sizes(kids.map(\.path))
+        return zip(kids.map(\.lastPathComponent), sizes).filter { $0.1 > 0 }.sorted { $0.1 > $1.1 }.prefix(count).map { ($0.0, $0.1) }
     }
 }
 

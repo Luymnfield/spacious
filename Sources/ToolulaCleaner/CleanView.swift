@@ -4,6 +4,7 @@ import SwiftUI
 struct CleanView: View {
     let kind: CategoryKind
     @EnvironmentObject var store: CleanerStore
+    @State private var showChanges = false
 
     var body: some View {
         HStack(spacing: 0) {
@@ -34,6 +35,10 @@ struct CleanView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Text(L("可清理")).foregroundStyle(.secondary)
+                    Button { showChanges = true } label: { Image(systemName: "chart.line.uptrend.xyaxis") }
+                        .buttonStyle(.borderless)
+                        .help(L("变化：这周涨得最多的、清理后又长回来的"))
+                        .accessibilityIdentifier("changes")
                     Spacer()
                     Text(Scanner.bytes(store.junkTotal)).font(.headline).monospacedDigit()
                 }
@@ -65,6 +70,7 @@ struct CleanView: View {
             .overlay(alignment: .top) { Divider() }
         }
         .background(Color.primary.opacity(0.02))
+        .sheet(isPresented: $showChanges) { ChangesView().environmentObject(store) }
     }
 }
 

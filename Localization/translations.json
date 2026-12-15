@@ -153,6 +153,17 @@
   "pt": "Sem alterações há %@ dias · %@",
   "ru": "Без изменений дней: %@ · %@"
  },
+ "%@ 天没用过": {
+  "en": "Unused for %@ days",
+  "zh-Hant": "%@ 天沒用過",
+  "ja": "%@ 日間未使用",
+  "ko": "%@일 동안 안 씀",
+  "de": "Seit %@ Tagen unbenutzt",
+  "fr": "Inutilisé depuis %@ jours",
+  "es": "Sin usar desde hace %@ días",
+  "pt": "Sem uso há %@ dias",
+  "ru": "Не использовалось %@ дн."
+ },
  "%@ 年多没用过": {
   "en": "Not used for %@+ years",
   "zh-Hant": "%@ 年多沒用過",
@@ -395,6 +406,50 @@
   "pt": "Cache de ferramentas do Dart",
   "ru": "Кэш инструментов Dart"
  },
+ "Docker 停了的容器": {
+  "en": "Stopped Docker containers",
+  "zh-Hant": "Docker 停了的容器",
+  "ja": "停止中の Docker コンテナ",
+  "ko": "중지된 Docker 컨테이너",
+  "de": "Gestoppte Docker-Container",
+  "fr": "Conteneurs Docker arrêtés",
+  "es": "Contenedores de Docker detenidos",
+  "pt": "Contêineres do Docker parados",
+  "ru": "Остановленные контейнеры Docker"
+ },
+ "Docker 构建缓存": {
+  "en": "Docker build cache",
+  "zh-Hant": "Docker 建置快取",
+  "ja": "Docker ビルドキャッシュ",
+  "ko": "Docker 빌드 캐시",
+  "de": "Docker-Build-Cache",
+  "fr": "Cache de build Docker",
+  "es": "Caché de compilación de Docker",
+  "pt": "Cache de build do Docker",
+  "ru": "Кэш сборки Docker"
+ },
+ "Docker 没在用的数据卷": {
+  "en": "Unused Docker volumes",
+  "zh-Hant": "Docker 沒在用的資料卷",
+  "ja": "使われていない Docker ボリューム",
+  "ko": "사용하지 않는 Docker 볼륨",
+  "de": "Unbenutzte Docker-Volumes",
+  "fr": "Volumes Docker inutilisés",
+  "es": "Volúmenes de Docker sin usar",
+  "pt": "Volumes do Docker sem uso",
+  "ru": "Неиспользуемые тома Docker"
+ },
+ "Docker 没在用的镜像": {
+  "en": "Unused Docker images",
+  "zh-Hant": "Docker 沒在用的映像",
+  "ja": "使われていない Docker イメージ",
+  "ko": "사용하지 않는 Docker 이미지",
+  "de": "Unbenutzte Docker-Images",
+  "fr": "Images Docker inutilisées",
+  "es": "Imágenes de Docker sin usar",
+  "pt": "Imagens do Docker sem uso",
+  "ru": "Неиспользуемые образы Docker"
+ },
  "Go 模块缓存": {
   "en": "Go module cache",
   "zh-Hant": "Go 模組快取",
@@ -614,6 +669,17 @@
   "es": "Simuladores de las vistas previas de SwiftUI; se recrean en la siguiente vista previa",
   "pt": "Simuladores das pré-visualizações do SwiftUI; recriados na próxima pré-visualização",
   "ru": "Симуляторы для превью SwiftUI; создадутся заново при следующем превью"
+ },
+ "Time Machine 本地快照 · %@": {
+  "en": "Time Machine local snapshot · %@",
+  "zh-Hant": "Time Machine 本機快照 · %@",
+  "ja": "Time Machine ローカルスナップショット · %@",
+  "ko": "Time Machine 로컬 스냅샷 · %@",
+  "de": "Lokaler Time Machine-Snapshot · %@",
+  "fr": "Instantané local Time Machine · %@",
+  "es": "Instantánea local de Time Machine · %@",
+  "pt": "Instantâneo local do Time Machine · %@",
+  "ru": "Локальный снимок Time Machine · %@"
  },
  "Toolula 官网": {
   "en": "Toolula Website",
@@ -846,6 +912,17 @@
   "pt": ", ",
   "ru": ", "
  },
+ "「%@」从 %@ 压缩到 %@，文件一个没少": {
+  "en": "“%@” shrank from %@ to %@, with every file kept",
+  "zh-Hant": "「%@」從 %@ 壓縮到 %@，檔案一個沒少",
+  "ja": "「%@」を %@ から %@ に圧縮しました（ファイルはすべてそのまま）",
+  "ko": "‘%@’을(를) %@에서 %@(으)로 압축했습니다. 파일은 그대로입니다",
+  "de": "„%@“ von %@ auf %@ verkleinert, alle Dateien erhalten",
+  "fr": "« %@ » réduit de %@ à %@, tous les fichiers conservés",
+  "es": "«%@» pasó de %@ a %@, sin perder archivos",
+  "pt": "“%@” foi de %@ para %@, sem perder arquivos",
+  "ru": "«%@» сжато с %@ до %@, все файлы на месте"
+ },
  "「%@」正在运行，卸载前需要先退出。": {
   "en": "“%@” is running. Quit it before uninstalling.",
   "zh-Hant": "「%@」正在執行，解除安裝前需要先結束。",
@@ -868,6 +945,17 @@
   "pt": "“Dados do app” e “Dados do sandbox” podem ter seus documentos, favoritos ou logins. Se ainda quiser esses dados, desmarque-os.",
   "ru": "«Данные программы» и «Данные песочницы» могут содержать Ваши документы, закладки или данные входа. Если они еще нужны, снимите флажок."
  },
+ "「记住变化」已关闭，打开后从下次扫描开始记录。": {
+  "en": "“Remember changes” is off. Turn it on and recording starts with the next scan.",
+  "zh-Hant": "「記住變化」已關閉，打開後從下次掃描開始記錄。",
+  "ja": "「変化を記録」がオフです。オンにすると次回のスキャンから記録します。",
+  "ko": "‘변화 기억’이 꺼져 있습니다. 켜면 다음 검사부터 기록합니다.",
+  "de": "„Änderungen merken“ ist aus. Einschalten, dann wird ab dem nächsten Scan aufgezeichnet.",
+  "fr": "« Mémoriser les changements » est désactivé. Activez-le pour enregistrer dès la prochaine analyse.",
+  "es": "«Recordar cambios» está desactivado. Actívalo y se registrará desde el próximo análisis.",
+  "pt": "“Lembrar mudanças” está desativado. Ative e o registro começa na próxima verificação.",
+  "ru": "«Запоминать изменения» выключено. Включите — запись начнётся со следующего сканирования."
+ },
  "上次扫描 ": {
   "en": "Last scan at ",
   "zh-Hant": "上次掃描 ",
@@ -878,6 +966,17 @@
   "es": "Último análisis: ",
   "pt": "Última análise: ",
   "ru": "Последняя проверка: "
+ },
+ "下次构建会重新生成，只是会慢一些": {
+  "en": "Rebuilt on the next build, which will just be a bit slower",
+  "zh-Hant": "下次建置會重新產生，只是會慢一些",
+  "ja": "次のビルドで再生成されます（少し遅くなるだけ）",
+  "ko": "다음 빌드 때 다시 만들어집니다. 조금 느려질 뿐입니다",
+  "de": "Wird beim nächsten Build neu erzeugt, der nur etwas langsamer ist",
+  "fr": "Recréé au prochain build, juste un peu plus lent",
+  "es": "Se regenera en la próxima compilación, que solo será algo más lenta",
+  "pt": "É recriado no próximo build, que só fica um pouco mais lento",
+  "ru": "Создастся заново при следующей сборке, она лишь будет чуть медленнее"
  },
  "下载": {
   "en": "Downloads",
@@ -967,6 +1066,28 @@
   "pt": "Local não permitido para limpeza: %@",
   "ru": "Очистка в этом месте запрещена: %@"
  },
+ "不能用的模拟器（%@ 台）": {
+  "en": "Unavailable simulators (%@)",
+  "zh-Hant": "不能用的模擬器（%@ 台）",
+  "ja": "使えないシミュレータ（%@ 台）",
+  "ko": "사용할 수 없는 시뮬레이터(%@개)",
+  "de": "Nicht verfügbare Simulatoren (%@)",
+  "fr": "Simulateurs indisponibles (%@)",
+  "es": "Simuladores no disponibles (%@)",
+  "pt": "Simuladores indisponíveis (%@)",
+  "ru": "Недоступные симуляторы (%@)"
+ },
+ "不认得的命令，没有运行：%@": {
+  "en": "Unknown command, not run: %@",
+  "zh-Hant": "不認得的命令，沒有執行：%@",
+  "ja": "不明なコマンドのため実行しませんでした：%@",
+  "ko": "알 수 없는 명령이라 실행하지 않음: %@",
+  "de": "Unbekannter Befehl, nicht ausgeführt: %@",
+  "fr": "Commande inconnue, non exécutée : %@",
+  "es": "Comando desconocido, no se ejecutó: %@",
+  "pt": "Comando desconhecido, não executado: %@",
+  "ru": "Неизвестная команда, не выполнена: %@"
+ },
  "个人文件夹": {
   "en": "Home folder",
   "zh-Hant": "個人專屬資料夾",
@@ -1000,6 +1121,17 @@
   "pt": "Por que não há um botão “Liberar memória”?",
   "ru": "Почему нет кнопки «Очистить память»?"
  },
+ "也在外接硬盘上找开发项目": {
+  "en": "Also Find Projects on External Drives",
+  "zh-Hant": "也在外接硬碟上找開發專案",
+  "ja": "外部ドライブのプロジェクトも探す",
+  "ko": "외장 드라이브의 프로젝트도 찾기",
+  "de": "Auch Projekte auf externen Laufwerken suchen",
+  "fr": "Chercher aussi les projets sur les disques externes",
+  "es": "Buscar también proyectos en discos externos",
+  "pt": "Procurar projetos também em discos externos",
+  "ru": "Искать проекты и на внешних дисках"
+ },
  "交换文件 %@": {
   "en": "Swap: %@",
   "zh-Hant": "交換檔案 %@",
@@ -1021,6 +1153,39 @@
   "es": "Usada hoy",
   "pt": "Usado hoje",
   "ru": "Открывалась сегодня"
+ },
+ "从来没用过": {
+  "en": "Never used",
+  "zh-Hant": "從來沒用過",
+  "ja": "一度も使っていない",
+  "ko": "한 번도 안 씀",
+  "de": "Nie benutzt",
+  "fr": "Jamais utilisé",
+  "es": "Nunca usado",
+  "pt": "Nunca usado",
+  "ru": "Ни разу не использовалось"
+ },
+ "以后不再显示这一项": {
+  "en": "Don’t Show This Again",
+  "zh-Hant": "以後不再顯示這一項",
+  "ja": "今後この項目を表示しない",
+  "ko": "이 항목 다시 표시 안 함",
+  "de": "Nicht mehr anzeigen",
+  "fr": "Ne plus afficher",
+  "es": "No volver a mostrar",
+  "pt": "Não mostrar de novo",
+  "ru": "Больше не показывать"
+ },
+ "以管理员身份：": {
+  "en": "As administrator: ",
+  "zh-Hant": "以管理員身分：",
+  "ja": "管理者として：",
+  "ko": "관리자로: ",
+  "de": "Als Administrator: ",
+  "fr": "En tant qu’administrateur : ",
+  "es": "Como administrador: ",
+  "pt": "Como administrador: ",
+  "ru": "От имени администратора: "
  },
  "份多余的": {
   "en": "extra copies",
@@ -1054,6 +1219,17 @@
   "es": "Se vuelve a descargar sola",
   "pt": "É baixado de novo automaticamente",
   "ru": "Скачается заново автоматически"
+ },
+ "会运行这些命令（不能撤销）：": {
+  "en": "These commands will run (cannot be undone):",
+  "zh-Hant": "會執行這些命令（不能復原）：",
+  "ja": "次のコマンドを実行します（取り消せません）：",
+  "ko": "다음 명령을 실행합니다(실행 취소 불가):",
+  "de": "Diese Befehle werden ausgeführt (nicht rückgängig zu machen):",
+  "fr": "Ces commandes seront exécutées (irréversible) :",
+  "es": "Se ejecutarán estos comandos (no se puede deshacer):",
+  "pt": "Estes comandos serão executados (não dá para desfazer):",
+  "ru": "Будут выполнены команды (отменить нельзя):"
  },
  "你的启动项": {
   "en": "Your Startup Items",
@@ -1242,6 +1418,17 @@
   "pt": "Desativar só impede a abertura automática. Nada é apagado, e você pode reativar a qualquer momento.",
   "ru": "Отключение лишь останавливает автозапуск. Ничего не удаляется, включить снова можно в любой момент."
  },
+ "关机时先关掉模拟器（关机更快）": {
+  "en": "Shut Down Simulators at Power Off (faster)",
+  "zh-Hant": "關機時先關掉模擬器（關機更快）",
+  "ja": "電源オフ時にシミュレータを先に終了（速くなる）",
+  "ko": "전원 끌 때 시뮬레이터 먼저 종료(더 빠름)",
+  "de": "Simulatoren beim Ausschalten beenden (schneller)",
+  "fr": "Arrêter les simulateurs à l’extinction (plus rapide)",
+  "es": "Apagar simuladores al apagar (más rápido)",
+  "pt": "Desligar simuladores ao desligar (mais rápido)",
+  "ru": "Выключать симуляторы при выключении (быстрее)"
+ },
  "其中 %@ 是可清除空间：系统需要时会自己腾出来，不一定马上能用": {
   "en": "%@ of it is purgeable: macOS frees it when needed, so it may not be usable right away",
   "zh-Hant": "其中 %@ 是可清除空間：系統需要時會自己騰出來，不一定馬上能用",
@@ -1396,6 +1583,17 @@
   "pt": "Pronto",
   "ru": "Готово"
  },
+ "删掉后用到时，Xcode 会提示重新下载": {
+  "en": "Xcode offers to download it again when needed",
+  "zh-Hant": "刪掉後用到時，Xcode 會提示重新下載",
+  "ja": "必要になると Xcode が再ダウンロードを促します",
+  "ko": "필요하면 Xcode가 다시 내려받도록 안내합니다",
+  "de": "Xcode bietet bei Bedarf den erneuten Download an",
+  "fr": "Xcode propose de le retélécharger au besoin",
+  "es": "Xcode ofrecerá volver a descargarlo si hace falta",
+  "pt": "O Xcode oferece baixar de novo quando precisar",
+  "ru": "Xcode предложит скачать снова при необходимости"
+ },
  "删掉后要用时会重新下载": {
   "en": "Downloaded again when needed",
   "zh-Hant": "刪掉後要用時會重新下載",
@@ -1406,6 +1604,17 @@
   "es": "Se vuelve a descargar cuando haga falta",
   "pt": "É baixado de novo quando necessário",
   "ru": "Скачается заново при необходимости"
+ },
+ "删掉后要用时需要重新 ollama pull": {
+  "en": "Run ollama pull again to use it",
+  "zh-Hant": "刪掉後要用時需要重新 ollama pull",
+  "ja": "使うときは ollama pull をやり直します",
+  "ko": "쓰려면 ollama pull을 다시 해야 합니다",
+  "de": "Zum Benutzen erneut ollama pull",
+  "fr": "Relancez ollama pull pour l’utiliser",
+  "es": "Vuelve a ejecutar ollama pull para usarlo",
+  "pt": "Execute ollama pull de novo para usar",
+  "ru": "Чтобы пользоваться, снова выполните ollama pull"
  },
  "删掉多余的": {
   "en": "Remove Extras",
@@ -1483,6 +1692,17 @@
   "es": "%@ libres",
   "pt": "%@ livres",
   "ru": "Своб. %@"
+ },
+ "剩余空间不够先放一份压缩后的副本": {
+  "en": "Not enough free space for the compressed copy",
+  "zh-Hant": "剩餘空間不夠先放一份壓縮後的副本",
+  "ja": "圧縮したコピーを置く空き容量が足りません",
+  "ko": "압축된 사본을 둘 공간이 부족합니다",
+  "de": "Nicht genug Platz für die komprimierte Kopie",
+  "fr": "Pas assez d’espace pour la copie compressée",
+  "es": "No hay espacio para la copia comprimida",
+  "pt": "Sem espaço para a cópia comprimida",
+  "ru": "Недостаточно места для сжатой копии"
  },
  "升级用的安装程序，需要时可以在 App Store 重新下载": {
   "en": "An upgrade installer; download it again from the App Store if needed",
@@ -1583,6 +1803,50 @@
   "pt": "%@",
   "ru": "%@"
  },
+ "压缩时文件夹有改动，为了安全已经放弃": {
+  "en": "The folder changed while compressing, so it was abandoned to be safe",
+  "zh-Hant": "壓縮時資料夾有改動，為了安全已經放棄",
+  "ja": "圧縮中にフォルダが変更されたため、安全のため中止しました",
+  "ko": "압축 중 폴더가 바뀌어 안전을 위해 중단했습니다",
+  "de": "Der Ordner hat sich beim Komprimieren geändert, daher sicherheitshalber abgebrochen",
+  "fr": "Le dossier a changé pendant la compression ; abandon par sécurité",
+  "es": "La carpeta cambió durante la compresión; se canceló por seguridad",
+  "pt": "A pasta mudou durante a compressão; cancelado por segurança",
+  "ru": "Папка изменилась во время сжатия; ради безопасности операция отменена"
+ },
+ "压缩没成功：%@": {
+  "en": "Compression failed: %@",
+  "zh-Hant": "壓縮沒成功：%@",
+  "ja": "圧縮できませんでした：%@",
+  "ko": "압축 실패: %@",
+  "de": "Komprimieren fehlgeschlagen: %@",
+  "fr": "Échec de la compression : %@",
+  "es": "Falló la compresión: %@",
+  "pt": "A compressão falhou: %@",
+  "ru": "Не удалось сжать: %@"
+ },
+ "压缩而不删除": {
+  "en": "Shrink Instead of Removing",
+  "zh-Hant": "壓縮而不刪除",
+  "ja": "削除せずに圧縮",
+  "ko": "지우지 않고 압축",
+  "de": "Komprimieren statt löschen",
+  "fr": "Compresser au lieu de supprimer",
+  "es": "Comprimir en vez de eliminar",
+  "pt": "Comprimir em vez de remover",
+  "ru": "Сжать вместо удаления"
+ },
+ "压缩而不删除：文件一个不少，只是占的空间变小": {
+  "en": "Shrink instead of removing: every file stays, it just takes less space",
+  "zh-Hant": "壓縮而不刪除：檔案一個不少，只是佔的空間變小",
+  "ja": "削除せずに圧縮：ファイルはそのまま、容量だけ小さくなります",
+  "ko": "지우지 않고 압축: 파일은 그대로, 차지하는 공간만 줄어듭니다",
+  "de": "Komprimieren statt löschen: alle Dateien bleiben, nur kleiner",
+  "fr": "Compresser au lieu de supprimer : tous les fichiers restent, ils prennent juste moins de place",
+  "es": "Comprimir en vez de eliminar: todos los archivos se quedan, solo ocupan menos",
+  "pt": "Comprimir em vez de remover: todos os arquivos ficam, só ocupam menos",
+  "ru": "Сжать вместо удаления: все файлы остаются, просто занимают меньше места"
+ },
  "原来的位置已经有同名的东西（可能已经重新生成）": {
   "en": "Something with the same name is already in the original location (it may have been recreated)",
   "zh-Hant": "原本的位置已有同名項目（可能已重新產生）",
@@ -1615,6 +1879,39 @@
   "es": "Cancelar",
   "pt": "Cancelar",
   "ru": "Отменить"
+ },
+ "取消了输入密码": {
+  "en": "Password entry was cancelled",
+  "zh-Hant": "取消了輸入密碼",
+  "ja": "パスワードの入力がキャンセルされました",
+  "ko": "암호 입력이 취소됨",
+  "de": "Passworteingabe abgebrochen",
+  "fr": "Saisie du mot de passe annulée",
+  "es": "Se canceló la contraseña",
+  "pt": "A senha foi cancelada",
+  "ru": "Ввод пароля отменён"
+ },
+ "变化": {
+  "en": "Changes",
+  "zh-Hant": "變化",
+  "ja": "変化",
+  "ko": "변화",
+  "de": "Änderungen",
+  "fr": "Changements",
+  "es": "Cambios",
+  "pt": "Mudanças",
+  "ru": "Изменения"
+ },
+ "变化：这周涨得最多的、清理后又长回来的": {
+  "en": "Changes: what grew most this week and what came back after cleaning",
+  "zh-Hant": "變化：這週漲得最多的、清理後又長回來的",
+  "ja": "変化：今週もっとも増えたもの、削除後にまた増えたもの",
+  "ko": "변화: 이번 주 가장 많이 늘어난 것, 정리 후 다시 생긴 것",
+  "de": "Änderungen: was diese Woche am meisten wuchs und was nach dem Bereinigen zurückkam",
+  "fr": "Changements : ce qui a le plus grossi cette semaine et ce qui est revenu",
+  "es": "Cambios: lo que más creció esta semana y lo que volvió tras limpiar",
+  "pt": "Mudanças: o que mais cresceu nesta semana e o que voltou após limpar",
+  "ru": "Изменения: что выросло сильнее всего за неделю и что вернулось после очистки"
  },
  "只列出能重新生成的依赖包和编译产物，不动源代码。超过 30 天没改过的项目默认勾选。": {
   "en": "Only lists packages and build output that can be regenerated. Source code is never touched. Projects unchanged for over 30 days are checked by default.",
@@ -1693,6 +1990,17 @@
   "pt": "Só o cache web é limpo; favoritos, senhas, histórico e logins não são afetados. Encerre os navegadores abertos antes.",
   "ru": "Удаляется только веб-кэш; закладки, пароли, история и входы в аккаунты не затрагиваются. Сначала закройте открытые браузеры."
  },
+ "可以放心删": {
+  "en": "Safe to remove",
+  "zh-Hant": "可以放心刪",
+  "ja": "安心して削除できます",
+  "ko": "안심하고 삭제 가능",
+  "de": "Sicher zu löschen",
+  "fr": "Suppression sans risque",
+  "es": "Seguro de eliminar",
+  "pt": "Seguro remover",
+  "ru": "Можно удалить"
+ },
  "可清理": {
   "en": "Can be cleaned",
   "zh-Hant": "可清理",
@@ -1736,6 +2044,17 @@
   "es": "%@ disponibles de %@",
   "pt": "%@ disponíveis de %@",
   "ru": "Доступно %@ из %@"
+ },
+ "可能有你的数据": {
+  "en": "May hold your data",
+  "zh-Hant": "可能有你的資料",
+  "ja": "データが入っている可能性",
+  "ko": "데이터가 있을 수 있음",
+  "de": "Kann deine Daten enthalten",
+  "fr": "Peut contenir vos données",
+  "es": "Puede tener tus datos",
+  "pt": "Pode ter seus dados",
+  "ru": "Могут быть ваши данные"
  },
  "可腾出 %@": {
   "en": "Frees up %@",
@@ -1814,6 +2133,17 @@
   "pt": "Item de inicialização %@",
   "ru": "Автозапуск %@"
  },
+ "和上周比多占了 %@。": {
+  "en": "%@ more than last week. ",
+  "zh-Hant": "和上週比多佔了 %@。",
+  "ja": "先週より %@ 増えました。",
+  "ko": "지난주보다 %@ 늘었습니다. ",
+  "de": "%@ mehr als letzte Woche. ",
+  "fr": "%@ de plus que la semaine dernière. ",
+  "es": "%@ más que la semana pasada. ",
+  "pt": "%@ a mais que na semana passada. ",
+  "ru": "На %@ больше, чем неделю назад. "
+ },
  "在开发项目里": {
   "en": "In a dev project",
   "zh-Hant": "在開發專案裡",
@@ -1824,6 +2154,17 @@
   "es": "En un proyecto de desarrollo",
   "pt": "Em projeto de desenvolvimento",
   "ru": "В проекте разработки"
+ },
+ "在菜单栏显示剩余空间": {
+  "en": "Show Free Space in Menu Bar",
+  "zh-Hant": "在選單列顯示剩餘空間",
+  "ja": "メニューバーに空き容量を表示",
+  "ko": "메뉴 막대에 남은 공간 표시",
+  "de": "Freien Speicher in der Menüleiste zeigen",
+  "fr": "Afficher l’espace libre dans la barre des menus",
+  "es": "Mostrar espacio libre en la barra de menús",
+  "pt": "Mostrar espaço livre na barra de menus",
+  "ru": "Показывать свободное место в строке меню"
  },
  "在访达中显示": {
   "en": "Show in Finder",
@@ -2000,6 +2341,28 @@
   "es": "Acceso total al disco…",
   "pt": "Acesso Total ao Disco…",
   "ru": "Доступ ко всему диску…"
+ },
+ "完成": {
+  "en": "Done",
+  "zh-Hant": "完成",
+  "ja": "完了",
+  "ko": "완료",
+  "de": "Fertig",
+  "fr": "Terminé",
+  "es": "Listo",
+  "pt": "OK",
+  "ru": "Готово"
+ },
+ "对应的系统版本已经删掉了，这些模拟器再也打不开": {
+  "en": "Their system versions were removed, so these simulators can no longer open",
+  "zh-Hant": "對應的系統版本已經刪掉了，這些模擬器再也打不開",
+  "ja": "対応するシステムが削除されたため、もう起動できません",
+  "ko": "해당 시스템 버전이 삭제되어 이 시뮬레이터는 다시 열 수 없습니다",
+  "de": "Ihre Systemversionen wurden entfernt, diese Simulatoren starten nicht mehr",
+  "fr": "Leurs versions système ont été supprimées, ces simulateurs ne s’ouvrent plus",
+  "es": "Se eliminaron sus versiones del sistema, ya no se pueden abrir",
+  "pt": "As versões do sistema foram removidas; esses simuladores não abrem mais",
+  "ru": "Их версии системы удалены, эти симуляторы больше не запустятся"
  },
  "已使用": {
   "en": "Used",
@@ -2220,6 +2583,28 @@
   "es": "Ya no está en la Papelera",
   "pt": "Não está mais no Lixo",
   "ru": "Больше нет в Корзине"
+ },
+ "已经停止的容器和它们里面改过的文件": {
+  "en": "Stopped containers and the files changed inside them",
+  "zh-Hant": "已經停止的容器和它們裡面改過的檔案",
+  "ja": "停止したコンテナと、その中で変更されたファイル",
+  "ko": "중지된 컨테이너와 그 안에서 바뀐 파일",
+  "de": "Gestoppte Container und darin geänderte Dateien",
+  "fr": "Conteneurs arrêtés et fichiers modifiés à l’intérieur",
+  "es": "Contenedores detenidos y los archivos cambiados dentro",
+  "pt": "Contêineres parados e os arquivos alterados dentro deles",
+  "ru": "Остановленные контейнеры и изменённые в них файлы"
+ },
+ "已经压缩过了，或者里面的文件压缩不了": {
+  "en": "Already compressed, or its files don’t compress",
+  "zh-Hant": "已經壓縮過了，或者裡面的檔案壓縮不了",
+  "ja": "すでに圧縮済みか、圧縮できないファイルです",
+  "ko": "이미 압축되었거나 압축할 수 없는 파일입니다",
+  "de": "Schon komprimiert oder nicht komprimierbar",
+  "fr": "Déjà compressé ou non compressible",
+  "es": "Ya está comprimido o no se puede comprimir",
+  "pt": "Já comprimido ou não comprimível",
+  "ru": "Уже сжато или не сжимается"
  },
  "已选 %@": {
   "en": "%@ selected",
@@ -2551,6 +2936,17 @@
   "pt": "Tudo limpo",
   "ru": "Всё чисто"
  },
+ "快照占的空间要删掉后才知道；空间不够时 macOS 也会自己删": {
+  "en": "A snapshot’s size is only known after removing it; macOS also removes them when space runs low",
+  "zh-Hant": "快照佔的空間要刪掉後才知道；空間不夠時 macOS 也會自己刪",
+  "ja": "スナップショットのサイズは削除後にしか分かりません。容量が足りなくなると macOS も自動で削除します",
+  "ko": "스냅샷 크기는 지운 뒤에야 알 수 있습니다. 공간이 부족하면 macOS도 자동으로 지웁니다",
+  "de": "Die Größe eines Snapshots zeigt sich erst nach dem Löschen; macOS löscht sie auch selbst, wenn Platz fehlt",
+  "fr": "La taille d’un instantané n’est connue qu’après suppression ; macOS les supprime aussi quand l’espace manque",
+  "es": "El tamaño de una instantánea solo se sabe al eliminarla; macOS también las borra cuando falta espacio",
+  "pt": "O tamanho de um instantâneo só é conhecido depois de removê-lo; o macOS também os apaga quando falta espaço",
+  "ru": "Размер снимка известен только после удаления; macOS и сам удаляет их, когда мало места"
+ },
  "所有用户登录时都会启动。这里关掉只对你自己生效。": {
   "en": "Starts when any user logs in. Turning it off here only affects you.",
   "zh-Hant": "所有使用者登入時都會啟動。這裡關掉只對你自己生效。",
@@ -2583,6 +2979,17 @@
   "es": "Abrir",
   "pt": "Abrir",
   "ru": "Открыть"
+ },
+ "打开 Toolula Trim": {
+  "en": "Open Toolula Trim",
+  "zh-Hant": "打開 Toolula Trim",
+  "ja": "Toolula Trim を開く",
+  "ko": "Toolula Trim 열기",
+  "de": "Toolula Trim öffnen",
+  "fr": "Ouvrir Toolula Trim",
+  "es": "Abrir Toolula Trim",
+  "pt": "Abrir o Toolula Trim",
+  "ru": "Открыть Toolula Trim"
  },
  "打开「完全磁盘访问权限」设置…": {
   "en": "Open Full Disk Access Settings…",
@@ -2694,6 +3101,17 @@
   "pt": "Arquivos temporários de arrastar e soltar",
   "ru": "Временные файлы перетаскивания"
  },
+ "拷贝命令": {
+  "en": "Copy Command",
+  "zh-Hant": "拷貝命令",
+  "ja": "コマンドをコピー",
+  "ko": "명령 복사",
+  "de": "Befehl kopieren",
+  "fr": "Copier la commande",
+  "es": "Copiar comando",
+  "pt": "Copiar comando",
+  "ru": "Скопировать команду"
+ },
  "按名字": {
   "en": "By Name",
   "zh-Hant": "依名稱",
@@ -2760,6 +3178,17 @@
   "pt": "Desfazer",
   "ru": "Отменить"
  },
+ "数据库之类的数据常放在这里，删了就没了": {
+  "en": "Databases often keep their data here; removing it loses that data",
+  "zh-Hant": "資料庫之類的資料常放在這裡，刪了就沒了",
+  "ja": "データベースなどのデータがよくここにあります。削除すると失われます",
+  "ko": "데이터베이스 같은 데이터가 자주 여기 있습니다. 지우면 사라집니다",
+  "de": "Datenbanken speichern hier oft ihre Daten; Löschen heißt Datenverlust",
+  "fr": "Les bases de données y gardent souvent leurs données ; les supprimer les fait disparaître",
+  "es": "Las bases de datos suelen guardar aquí sus datos; al eliminarlos se pierden",
+  "pt": "Bancos de dados costumam guardar dados aqui; ao remover, eles se perdem",
+  "ru": "Здесь часто хранятся данные баз данных; удалив, вы их потеряете"
+ },
  "整台虚拟机和里面的所有文件": {
   "en": "The whole virtual machine and every file in it",
   "zh-Hant": "整台虛擬機和裡面的所有檔案",
@@ -2792,6 +3221,17 @@
   "es": "Caché de archivos",
   "pt": "Cache de arquivos",
   "ru": "Кэш файлов"
+ },
+ "新出现": {
+  "en": "New",
+  "zh-Hant": "新出現",
+  "ja": "新規",
+  "ko": "새로 생김",
+  "de": "Neu",
+  "fr": "Nouveau",
+  "es": "Nuevo",
+  "pt": "Novo",
+  "ru": "Новое"
  },
  "方块越大，占的空间越多。点文件夹进去看，右键可以在访达中显示。": {
   "en": "Bigger blocks take up more space. Click a folder to look inside, or right-click to show it in Finder.",
@@ -2836,6 +3276,28 @@
   "es": "Los registros e informes de fallos solo sirven para diagnosticar problemas; puedes eliminarlos sin preocupación.",
   "pt": "Registros e relatórios de falhas servem só para diagnosticar problemas; pode limpar sem preocupação.",
   "ru": "Журналы и отчеты о сбоях нужны только для диагностики, их можно смело удалить."
+ },
+ "是空的": {
+  "en": "Empty",
+  "zh-Hant": "是空的",
+  "ja": "空です",
+  "ko": "비어 있음",
+  "de": "Leer",
+  "fr": "Vide",
+  "es": "Vacío",
+  "pt": "Vazio",
+  "ru": "Пусто"
+ },
+ "显示隐藏的 %@ 项": {
+  "en": "Show %@ hidden",
+  "zh-Hant": "顯示隱藏的 %@ 項",
+  "ja": "非表示の %@ 項目を表示",
+  "ko": "숨긴 항목 %@개 보기",
+  "de": "%@ ausgeblendete zeigen",
+  "fr": "Afficher %@ masqués",
+  "es": "Mostrar %@ ocultos",
+  "pt": "Mostrar %@ ocultos",
+  "ru": "Показать скрытые (%@)"
  },
  "暂时不用、压缩起来的": {
   "en": "Not in use right now, so compressed",
@@ -2892,6 +3354,17 @@
   "pt": "Pendente",
   "ru": "Не проверено"
  },
+ "本周 +%@": {
+  "en": "+%@ this week",
+  "zh-Hant": "本週 +%@",
+  "ja": "今週 +%@",
+  "ko": "이번 주 +%@",
+  "de": "+%@ diese Woche",
+  "fr": "+%@ cette semaine",
+  "es": "+%@ esta semana",
+  "pt": "+%@ esta semana",
+  "ru": "+%@ за неделю"
+ },
  "查找重复文件": {
   "en": "Find Duplicate Files",
   "zh-Hant": "尋找重複的檔案",
@@ -2947,6 +3420,17 @@
   "pt": "Resumo",
   "ru": "Обзор"
  },
+ "模拟器系统 · %@ %@": {
+  "en": "Simulator runtime · %@ %@",
+  "zh-Hant": "模擬器系統 · %@ %@",
+  "ja": "シミュレータランタイム · %@ %@",
+  "ko": "시뮬레이터 런타임 · %@ %@",
+  "de": "Simulator-Laufzeit · %@ %@",
+  "fr": "Environnement de simulateur · %@ %@",
+  "es": "Runtime del simulador · %@ %@",
+  "pt": "Runtime do simulador · %@ %@",
+  "ru": "Среда симулятора · %@ %@"
+ },
  "模拟器缓存": {
   "en": "Simulator Caches",
   "zh-Hant": "模擬器快取",
@@ -2968,6 +3452,17 @@
   "es": "Desinstalando…",
   "pt": "Desinstalando…",
   "ru": "Удаление…"
+ },
+ "正在压缩「%@」…": {
+  "en": "Compressing “%@”…",
+  "zh-Hant": "正在壓縮「%@」…",
+  "ja": "「%@」を圧縮中…",
+  "ko": "‘%@’ 압축 중…",
+  "de": "„%@“ wird komprimiert …",
+  "fr": "Compression de « %@ »…",
+  "es": "Comprimiendo «%@»…",
+  "pt": "Comprimindo “%@”…",
+  "ru": "Сжатие «%@»…"
  },
  "正在扫描 %@…": {
   "en": "Scanning %@…",
@@ -3068,6 +3563,17 @@
   "pt": "Em uso",
   "ru": "Используется"
  },
+ "正在计算…": {
+  "en": "Calculating…",
+  "zh-Hant": "正在計算…",
+  "ja": "計算中…",
+  "ko": "계산 중…",
+  "de": "Wird berechnet …",
+  "fr": "Calcul…",
+  "es": "Calculando…",
+  "pt": "Calculando…",
+  "ru": "Подсчёт…"
+ },
  "正在计算大小…": {
   "en": "Calculating size…",
   "zh-Hant": "正在計算大小…",
@@ -3156,6 +3662,39 @@
   "pt": "Por padrão uma cópia é mantida: primeiro a que está aberta, depois a de Aplicativos e depois a versão mais recente.",
   "ru": "По умолчанию остаётся одна копия: сначала запущенная, затем из «Программ», затем самая новая версия."
  },
+ "每周总结（多占了 2 GB 以上时通知）": {
+  "en": "Weekly Summary (notify when 2 GB+ grew)",
+  "zh-Hant": "每週總結（多佔了 2 GB 以上時通知）",
+  "ja": "週次まとめ（2 GB 以上増えたら通知）",
+  "ko": "주간 요약(2GB 이상 늘면 알림)",
+  "de": "Wochenübersicht (bei über 2 GB Zuwachs)",
+  "fr": "Résumé hebdomadaire (si +2 Go)",
+  "es": "Resumen semanal (si crece más de 2 GB)",
+  "pt": "Resumo semanal (se crescer mais de 2 GB)",
+  "ru": "Еженедельная сводка (если выросло на 2 ГБ+)"
+ },
+ "每周自动清理": {
+  "en": "Weekly auto-clean",
+  "zh-Hant": "每週自動清理",
+  "ja": "毎週の自動削除",
+  "ko": "주간 자동 정리",
+  "de": "Wöchentliche Bereinigung",
+  "fr": "Nettoyage hebdomadaire",
+  "es": "Limpieza semanal",
+  "pt": "Limpeza semanal",
+  "ru": "Еженедельная очистка"
+ },
+ "每周自动清理会重新生成的缓存": {
+  "en": "Weekly Auto-Clean of Regenerable Caches",
+  "zh-Hant": "每週自動清理會重新產生的快取",
+  "ja": "再生成されるキャッシュを毎週自動削除",
+  "ko": "다시 생기는 캐시 매주 자동 정리",
+  "de": "Wöchentlich selbst regenerierende Caches bereinigen",
+  "fr": "Nettoyer chaque semaine les caches régénérables",
+  "es": "Limpiar cada semana las cachés regenerables",
+  "pt": "Limpar semanalmente caches regeneráveis",
+  "ru": "Еженедельно чистить восстанавливаемые кэши"
+ },
  "每组只留一份": {
   "en": "Keep One per Group",
   "zh-Hant": "每組只留一份",
@@ -3177,6 +3716,28 @@
   "es": "Cada grupo debe conservar al menos un archivo",
   "pt": "Cada grupo precisa manter pelo menos um arquivo",
   "ru": "В каждой группе должен остаться хотя бы один файл"
+ },
+ "比上周多 %@": {
+  "en": "%@ more than last week",
+  "zh-Hant": "比上週多 %@",
+  "ja": "先週より %@ 増加",
+  "ko": "지난주보다 %@ 증가",
+  "de": "%@ mehr als letzte Woche",
+  "fr": "%@ de plus que la semaine dernière",
+  "es": "%@ más que la semana pasada",
+  "pt": "%@ a mais que na semana passada",
+  "ru": "На %@ больше, чем неделю назад"
+ },
+ "比上周少 %@": {
+  "en": "%@ less than last week",
+  "zh-Hant": "比上週少 %@",
+  "ja": "先週より %@ 減少",
+  "ko": "지난주보다 %@ 감소",
+  "de": "%@ weniger als letzte Woche",
+  "fr": "%@ de moins que la semaine dernière",
+  "es": "%@ menos que la semana pasada",
+  "pt": "%@ a menos que na semana passada",
+  "ru": "На %@ меньше, чем неделю назад"
  },
  "永久删除（无法恢复）：%@": {
   "en": "Delete permanently (can’t be undone): %@",
@@ -3221,6 +3782,28 @@
   "es": "No hay nada seleccionado para limpiar",
   "pt": "Nada selecionado para limpar",
   "ru": "Ничего не выбрано для очистки"
+ },
+ "没有压缩「%@」": {
+  "en": "Did not compress “%@”",
+  "zh-Hant": "沒有壓縮「%@」",
+  "ja": "「%@」は圧縮しませんでした",
+  "ko": "‘%@’을(를) 압축하지 않음",
+  "de": "„%@“ nicht komprimiert",
+  "fr": "« %@ » non compressé",
+  "es": "No se comprimió «%@»",
+  "pt": "“%@” não foi comprimido",
+  "ru": "«%@» не сжато"
+ },
+ "没有容器在用的镜像，要用时会重新下载或构建": {
+  "en": "Images no container uses; pulled or built again when needed",
+  "zh-Hant": "沒有容器在用的映像，要用時會重新下載或建置",
+  "ja": "どのコンテナも使っていないイメージです。必要なら再取得・再ビルドされます",
+  "ko": "어떤 컨테이너도 쓰지 않는 이미지입니다. 필요하면 다시 받거나 빌드합니다",
+  "de": "Von keinem Container genutzte Images; bei Bedarf neu geladen oder gebaut",
+  "fr": "Images utilisées par aucun conteneur ; retéléchargées ou reconstruites au besoin",
+  "es": "Imágenes que ningún contenedor usa; se descargan o construyen de nuevo si hace falta",
+  "pt": "Imagens que nenhum contêiner usa; baixadas ou construídas de novo quando preciso",
+  "ru": "Образы, которые не использует ни один контейнер; при необходимости скачаются или соберутся снова"
  },
  "没有找到它在资源库里留下的文件": {
   "en": "No leftover files found in the Library folder",
@@ -3288,6 +3871,28 @@
   "pt": "Sem permissão (pode ser necessário Acesso Total ao Disco, ou o arquivo é protegido pelo sistema)",
   "ru": "Нет доступа (возможно, нужен полный доступ к диску или файл защищён системой)"
  },
+ "没有清理后又长回来的东西": {
+  "en": "Nothing came back after cleaning",
+  "zh-Hant": "沒有清理後又長回來的東西",
+  "ja": "削除後にまた増えたものはありません",
+  "ko": "정리 후 다시 생긴 것은 없습니다",
+  "de": "Nichts ist nach dem Bereinigen zurückgekehrt",
+  "fr": "Rien n’est revenu après nettoyage",
+  "es": "Nada volvió tras limpiar",
+  "pt": "Nada voltou após limpar",
+  "ru": "После очистки ничего не вернулось"
+ },
+ "没有超过 %@ 天没动过的": {
+  "en": "Nothing untouched for over %@ days",
+  "zh-Hant": "沒有超過 %@ 天沒動過的",
+  "ja": "%@ 日以上変更のないものはありません",
+  "ko": "%@일 넘게 변경 없는 항목이 없습니다",
+  "de": "Nichts seit über %@ Tagen unverändert",
+  "fr": "Rien d’inchangé depuis plus de %@ jours",
+  "es": "Nada sin cambios desde hace más de %@ días",
+  "pt": "Nada sem alterações há mais de %@ dias",
+  "ru": "Нет ничего без изменений более %@ дн."
+ },
  "没有重复的应用": {
   "en": "No duplicate apps",
   "zh-Hant": "沒有重複的應用程式",
@@ -3343,6 +3948,17 @@
   "pt": "Não foi possível alterar “%@”",
   "ru": "Не удалось изменить «%@»"
  },
+ "没能运行：%@": {
+  "en": "Could not run: %@",
+  "zh-Hant": "沒能執行：%@",
+  "ja": "実行できませんでした：%@",
+  "ko": "실행할 수 없음: %@",
+  "de": "Konnte nicht ausführen: %@",
+  "fr": "Impossible d’exécuter : %@",
+  "es": "No se pudo ejecutar: %@",
+  "pt": "Não foi possível executar: %@",
+  "ru": "Не удалось выполнить: %@"
+ },
  "活动监视器": {
   "en": "Activity Monitor",
   "zh-Hant": "活動監視器",
@@ -3376,6 +3992,17 @@
   "pt": "Cache do navegador",
   "ru": "Кэш браузеров"
  },
+ "涨得最多的是「%@」（+%@）。": {
+  "en": "“%@” grew most (+%@).",
+  "zh-Hant": "漲得最多的是「%@」（+%@）。",
+  "ja": "もっとも増えたのは「%@」（+%@）です。",
+  "ko": "가장 많이 늘어난 것은 ‘%@’(+%@)입니다.",
+  "de": "Am meisten wuchs „%@“ (+%@).",
+  "fr": "« %@ » a le plus grossi (+%@).",
+  "es": "Lo que más creció fue «%@» (+%@).",
+  "pt": "O que mais cresceu foi “%@” (+%@).",
+  "ru": "Больше всего выросло «%@» (+%@)."
+ },
  "清理": {
   "en": "Clean",
   "zh-Hant": "清理",
@@ -3386,6 +4013,39 @@
   "es": "Limpiar",
   "pt": "Limpar",
   "ru": "Очистка"
+ },
+ "清理了 %@ 项会自动重新生成的缓存，腾出 %@。": {
+  "en": "Cleaned %@ regenerable cache items and freed %@.",
+  "zh-Hant": "清理了 %@ 項會自動重新產生的快取，騰出 %@。",
+  "ja": "再生成されるキャッシュ %@ 項目を削除し、%@ 空けました。",
+  "ko": "다시 생기는 캐시 %@개를 정리해 %@ 확보했습니다.",
+  "de": "%@ selbst regenerierende Caches bereinigt, %@ frei.",
+  "fr": "%@ caches régénérables nettoyés, %@ libérés.",
+  "es": "Se limpiaron %@ cachés regenerables y se liberaron %@.",
+  "pt": "%@ caches regeneráveis limpos, %@ liberados.",
+  "ru": "Очищено восстанавливаемых кэшей: %@, освобождено %@."
+ },
+ "清理后又长回来了": {
+  "en": "Came back after cleaning",
+  "zh-Hant": "清理後又長回來了",
+  "ja": "削除後にまた増えた",
+  "ko": "정리 후 다시 생김",
+  "de": "Nach dem Bereinigen zurückgekehrt",
+  "fr": "Revenu après nettoyage",
+  "es": "Volvió tras limpiar",
+  "pt": "Voltou após limpar",
+  "ru": "Вернулось после очистки"
+ },
+ "清理后又长回来的": {
+  "en": "Came back after cleaning",
+  "zh-Hant": "清理後又長回來的",
+  "ja": "削除後にまた増えたもの",
+  "ko": "정리 후 다시 생긴 것",
+  "de": "Nach dem Bereinigen zurückgekehrt",
+  "fr": "Revenu après nettoyage",
+  "es": "Volvió tras limpiar",
+  "pt": "Voltou após limpar",
+  "ru": "Вернулось после очистки"
  },
  "清理所选": {
   "en": "Clean Selected",
@@ -3595,6 +4255,17 @@
   "es": "Descubre qué ocupa espacio, carpeta a carpeta",
   "pt": "Veja o que ocupa espaço, pasta por pasta",
   "ru": "Посмотрите, что занимает место, уровень за уровнем"
+ },
+ "看看里面最大的几样": {
+  "en": "Show Largest Contents",
+  "zh-Hant": "看看裡面最大的幾樣",
+  "ja": "中の大きいものを見る",
+  "ko": "안에서 가장 큰 항목 보기",
+  "de": "Größte Inhalte zeigen",
+  "fr": "Voir les plus gros éléments",
+  "es": "Ver lo más grande",
+  "pt": "Ver os maiores itens",
+  "ru": "Показать самое крупное внутри"
  },
  "硬盘剩 %@": {
   "en": "%@ free",
@@ -3860,6 +4531,17 @@
   "pt": "Total: %@",
   "ru": "Всего: %@"
  },
+ "经常长回来的缓存，删了也只能空几天。可以考虑在右键菜单里选「以后不再显示这一项」。": {
+  "en": "Caches that keep coming back only stay gone for a few days. Consider “Don’t Show This Again” in the right-click menu.",
+  "zh-Hant": "經常長回來的快取，刪了也只能空幾天。可以考慮在右鍵選單裡選「以後不再顯示這一項」。",
+  "ja": "何度も戻ってくるキャッシュは、削除しても数日しか持ちません。右クリックメニューの「今後この項目を表示しない」も検討してください。",
+  "ko": "자꾸 다시 생기는 캐시는 지워도 며칠뿐입니다. 오른쪽 클릭 메뉴의 ‘이 항목 다시 표시 안 함’을 고려하세요.",
+  "de": "Caches, die immer wiederkommen, bleiben nur ein paar Tage weg. Erwäge „Nicht mehr anzeigen“ im Kontextmenü.",
+  "fr": "Les caches qui reviennent sans cesse ne disparaissent que quelques jours. Pensez à « Ne plus afficher » dans le menu contextuel.",
+  "es": "Las cachés que siempre vuelven solo desaparecen unos días. Considera «No volver a mostrar» en el menú contextual.",
+  "pt": "Caches que sempre voltam somem só por alguns dias. Considere “Não mostrar de novo” no menu de contexto.",
+  "ru": "Кэши, которые постоянно возвращаются, исчезают лишь на пару дней. Попробуйте «Больше не показывать» в контекстном меню."
+ },
  "结束": {
   "en": "End",
   "zh-Hant": "終止",
@@ -3981,6 +4663,28 @@
   "pt": "Máquinas virtuais",
   "ru": "Виртуальные машины"
  },
+ "要重新下载": {
+  "en": "Needs re-download",
+  "zh-Hant": "要重新下載",
+  "ja": "再ダウンロードが必要",
+  "ko": "다시 내려받아야 함",
+  "de": "Neu laden nötig",
+  "fr": "À retélécharger",
+  "es": "Hay que volver a descargar",
+  "pt": "Precisa baixar de novo",
+  "ru": "Нужно скачать снова"
+ },
+ "记住变化（只存在这台电脑上）": {
+  "en": "Remember Changes (stays on this Mac)",
+  "zh-Hant": "記住變化（只存在這台電腦上）",
+  "ja": "変化を記録（この Mac のみ）",
+  "ko": "변화 기억(이 Mac에만 저장)",
+  "de": "Änderungen merken (nur auf diesem Mac)",
+  "fr": "Mémoriser les changements (sur ce Mac uniquement)",
+  "es": "Recordar cambios (solo en este Mac)",
+  "pt": "Lembrar mudanças (só neste Mac)",
+  "ru": "Запоминать изменения (только на этом Mac)"
+ },
  "设备备份 · %@": {
   "en": "Device backup · %@",
   "zh-Hant": "裝置備份 · %@",
@@ -4014,6 +4718,17 @@
   "pt": "Idioma",
   "ru": "Язык"
  },
+ "请确认不再需要": {
+  "en": "Make sure you don’t need them",
+  "zh-Hant": "請確認不再需要",
+  "ja": "不要か確認してください",
+  "ko": "더 이상 필요 없는지 확인하세요",
+  "de": "Prüfe, ob du sie noch brauchst",
+  "fr": "Vérifiez qu’ils ne servent plus",
+  "es": "Confirma que ya no los necesitas",
+  "pt": "Confirme que não precisa mais",
+  "ru": "Убедитесь, что они не нужны"
+ },
  "超过": {
   "en": "Older than",
   "zh-Hant": "超過",
@@ -4024,6 +4739,17 @@
   "es": "Con más de",
   "pt": "Com mais de",
   "ru": "Старше"
+ },
+ "超过 %@ 天没动过的": {
+  "en": "Untouched for over %@ days",
+  "zh-Hant": "超過 %@ 天沒動過的",
+  "ja": "%@ 日以上変更なし",
+  "ko": "%@일 넘게 변경 없음",
+  "de": "Seit über %@ Tagen unverändert",
+  "fr": "Inchangés depuis plus de %@ jours",
+  "es": "Sin cambios desde hace más de %@ días",
+  "pt": "Sem alterações há mais de %@ dias",
+  "ru": "Без изменений более %@ дн."
  },
  "跟随系统": {
   "en": "Automatic",
@@ -4058,6 +4784,17 @@
   "pt": "Você ainda não limpou nada",
   "ru": "Очистка еще не выполнялась"
  },
+ "还要再多扫描几天，才能看出变化。每天打开 Trim 扫描一次就会自动记录。": {
+  "en": "A few more days of scans are needed to show changes. Opening Trim once a day records them automatically.",
+  "zh-Hant": "還要再多掃描幾天，才能看出變化。每天打開 Trim 掃描一次就會自動記錄。",
+  "ja": "変化が分かるには、あと数日分のスキャンが必要です。毎日 Trim を開くと自動で記録されます。",
+  "ko": "변화를 보려면 며칠 더 검사가 필요합니다. 매일 Trim을 열면 자동으로 기록됩니다.",
+  "de": "Für Änderungen braucht es noch ein paar Tage Scans. Trim einmal täglich öffnen zeichnet sie automatisch auf.",
+  "fr": "Il faut encore quelques jours d’analyses pour voir des changements. Ouvrir Trim une fois par jour suffit.",
+  "es": "Hacen falta unos días más de análisis para ver cambios. Abrir Trim una vez al día los registra solo.",
+  "pt": "São necessários mais alguns dias de verificações para ver mudanças. Abrir o Trim uma vez por dia registra tudo.",
+  "ru": "Чтобы увидеть изменения, нужно ещё несколько дней сканирований. Открывайте Trim раз в день — всё запишется само."
+ },
  "这一份正在运行，先退出它": {
   "en": "This copy is running. Quit it first.",
   "zh-Hant": "這一份正在執行，先結束它",
@@ -4091,6 +4828,17 @@
   "pt": "São arquivos que você baixou, por isso não vêm selecionados; confira bem antes. Os arquivos apagados vão para o Lixo.",
   "ru": "Это файлы, которые Вы загрузили сами, поэтому они не выбраны; проверьте их внимательно. Удаленные файлы попадут в Корзину."
  },
+ "这些记录只存在这台电脑上，可以在设置里关掉「记住变化」并删除。": {
+  "en": "These records stay on this Mac. Turn off “Remember changes” in Settings to delete them.",
+  "zh-Hant": "這些記錄只存在這台電腦上，可以在設定裡關掉「記住變化」並刪除。",
+  "ja": "この記録はこの Mac にだけ保存されます。設定で「変化を記録」をオフにすると削除されます。",
+  "ko": "이 기록은 이 Mac에만 저장됩니다. 설정에서 ‘변화 기억’을 끄면 삭제됩니다.",
+  "de": "Diese Daten bleiben auf diesem Mac. „Änderungen merken“ in den Einstellungen ausschalten löscht sie.",
+  "fr": "Ces données restent sur ce Mac. Désactivez « Mémoriser les changements » pour les supprimer.",
+  "es": "Estos registros se quedan en este Mac. Desactiva «Recordar cambios» en Ajustes para borrarlos.",
+  "pt": "Esses registros ficam neste Mac. Desative “Lembrar mudanças” nos Ajustes para apagá-los.",
+  "ru": "Эти записи хранятся только на этом Mac. Выключите «Запоминать изменения» в настройках, чтобы удалить их."
+ },
  "这台电脑上还有另一份同样的应用，它们共用下面这些文件，所以默认不勾选。": {
   "en": "There is another copy of this app on this Mac. Both use the files below, so they are not selected by default.",
   "zh-Hant": "這台電腦上還有另一份同樣的應用程式，它們共用下面這些檔案，所以預設不勾選。",
@@ -4112,6 +4860,39 @@
   "es": "La copia local de este dispositivo; no se puede recuperar tras eliminarla",
   "pt": "O backup local deste dispositivo; não pode ser recuperado depois de removido",
   "ru": "Локальная резервная копия устройства; после удаления её не вернуть"
+ },
+ "这周没有明显变大的东西": {
+  "en": "Nothing grew noticeably this week",
+  "zh-Hant": "這週沒有明顯變大的東西",
+  "ja": "今週目立って増えたものはありません",
+  "ko": "이번 주 눈에 띄게 늘어난 것은 없습니다",
+  "de": "Diese Woche ist nichts deutlich gewachsen",
+  "fr": "Rien n’a sensiblement grossi cette semaine",
+  "es": "Nada creció de forma notable esta semana",
+  "pt": "Nada cresceu de forma notável nesta semana",
+  "ru": "За неделю ничего заметно не выросло"
+ },
+ "这周涨得最多的": {
+  "en": "Grew most this week",
+  "zh-Hant": "這週漲得最多的",
+  "ja": "今週もっとも増えたもの",
+  "ko": "이번 주 가장 많이 늘어난 것",
+  "de": "Diese Woche am meisten gewachsen",
+  "fr": "Ce qui a le plus grossi cette semaine",
+  "es": "Lo que más creció esta semana",
+  "pt": "O que mais cresceu nesta semana",
+  "ru": "Больше всего выросло за неделю"
+ },
+ "这周的变化": {
+  "en": "This week’s changes",
+  "zh-Hant": "這週的變化",
+  "ja": "今週の変化",
+  "ko": "이번 주 변화",
+  "de": "Änderungen dieser Woche",
+  "fr": "Changements de la semaine",
+  "es": "Cambios de esta semana",
+  "pt": "Mudanças desta semana",
+  "ru": "Изменения за неделю"
  },
  "这是「%@」启动的后台程序（%@ 个进程）。结束后「%@」里正在用的功能会停止（例如已加载的模型）。可以腾出约 %@。": {
   "en": "This is a background process started by “%@” (%@ processes). Ending it stops features in use in “%@” (such as loaded models). This frees up about %@.",
@@ -4212,6 +4993,28 @@
   "pt": "Escolha uma quantidade e é selecionado o que menos custa remover: primeiro o que se regenera sozinho e, se faltar, mais. Só seleciona; nada é removido ainda",
   "ru": "Выберите объём, и будет отмечен набор, удалить который проще всего: сначала то, что восстановится само, затем, если нужно, остальное. Только выбор, ничего не удаляется"
  },
+ "选中了 %@ 项超过 %@ 天没动过的": {
+  "en": "Selected %@ items untouched for over %@ days",
+  "zh-Hant": "選取了 %@ 項超過 %@ 天沒動過的",
+  "ja": "%@ 日以上変更のない %@ 項目を選択しました",
+  "ko": "%@일 넘게 변경 없는 %@개를 선택했습니다",
+  "de": "%@ Einträge ausgewählt, die seit über %@ Tagen unverändert sind",
+  "fr": "%@ éléments inchangés depuis plus de %@ jours sélectionnés",
+  "es": "Seleccionados %@ elementos sin cambios desde hace más de %@ días",
+  "pt": "%@ itens sem alterações há mais de %@ dias selecionados",
+  "ru": "Выбрано: %@ — без изменений более %@ дн."
+ },
+ "选中很久没动的": {
+  "en": "Select Idle",
+  "zh-Hant": "選取很久沒動的",
+  "ja": "長く使っていないものを選択",
+  "ko": "오래 안 쓴 항목 선택",
+  "de": "Unbenutzte auswählen",
+  "fr": "Sélectionner les inactifs",
+  "es": "Seleccionar inactivos",
+  "pt": "Selecionar inativos",
+  "ru": "Выбрать давно не используемое"
+ },
  "选择左边的应用": {
   "en": "Select an App on the Left",
   "zh-Hant": "選擇左邊的 App",
@@ -4222,6 +5025,28 @@
   "es": "Selecciona una app a la izquierda",
   "pt": "Selecione um app à esquerda",
   "ru": "Выберите программу слева"
+ },
+ "里面最大的几样": {
+  "en": "Largest contents",
+  "zh-Hant": "裡面最大的幾樣",
+  "ja": "中の大きいもの",
+  "ko": "가장 큰 항목",
+  "de": "Größte Inhalte",
+  "fr": "Plus gros éléments",
+  "es": "Lo más grande",
+  "pt": "Maiores itens",
+  "ru": "Самое крупное внутри"
+ },
+ "里面有和别处共用的文件（硬链接），压缩会让它们分开，反而更占地方，所以没有压缩": {
+  "en": "It shares files with other places (hard links); compressing would split them and use more space, so it was left alone",
+  "zh-Hant": "裡面有和別處共用的檔案（硬連結），壓縮會讓它們分開，反而更佔地方，所以沒有壓縮",
+  "ja": "他の場所と共有しているファイル（ハードリンク）があり、圧縮すると分かれてかえって容量が増えるため圧縮しませんでした",
+  "ko": "다른 곳과 공유하는 파일(하드 링크)이 있어 압축하면 오히려 공간이 늘어나므로 압축하지 않았습니다",
+  "de": "Enthält mit anderen Orten geteilte Dateien (Hardlinks); Komprimieren würde sie trennen und mehr Platz brauchen",
+  "fr": "Contient des fichiers partagés ailleurs (liens physiques) ; compresser les séparerait et prendrait plus de place",
+  "es": "Comparte archivos con otros sitios (enlaces duros); comprimir los separaría y ocuparía más",
+  "pt": "Compartilha arquivos com outros lugares (links físicos); comprimir os separaria e ocuparia mais espaço",
+  "ru": "Есть файлы, общие с другими местами (жёсткие ссылки); сжатие разделило бы их и заняло больше места"
  },
  "重复": {
   "en": "Duplicates",
@@ -4343,6 +5168,17 @@
   "es": "Vuelve a descargarla en Android Studio si la necesitas",
   "pt": "Baixe de novo no Android Studio quando precisar",
   "ru": "При необходимости скачайте снова в Android Studio"
+ },
+ "需要管理员密码": {
+  "en": "Needs admin password",
+  "zh-Hant": "需要管理員密碼",
+  "ja": "管理者パスワードが必要",
+  "ko": "관리자 암호 필요",
+  "de": "Admin-Passwort nötig",
+  "fr": "Mot de passe admin requis",
+  "es": "Requiere contraseña de administrador",
+  "pt": "Requer senha de administrador",
+  "ru": "Нужен пароль администратора"
  },
  "需要管理员权限": {
   "en": "Requires administrator access",

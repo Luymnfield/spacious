@@ -125,11 +125,17 @@ enum SystemData {
                 if let idle, idle >= 14 { detail += " · " + L("%@ 天没动过", "\(idle)") }
                 detail += " · " + Scanner.short(u.deletingLastPathComponent())
                 cands.append(Scanner.Candidate(url: u, name: s.name?(u) ?? u.lastPathComponent, selected: s.level == .safe,
-                                               detail: detail, note: s.note()))
+                                               detail: detail, note: s.note(), idleDays: idle))
             }
         }
-        // 不到 1 MB 的 (例如只剩索引、模型文件其实在别处) 不列出来
-        return ScanOutput(items: Scanner.items(cands).filter { $0.size >= minSize })
+        var files = Scanner.items(cands).filter { $0.size >= minSize }   // 不到 1 MB 的 (只剩索引之类) 不列出来
+        // 要用命令清理的: 快照、模拟器、Docker、Ollama
+        let cmds = Commands.scanAll().filter { $0.size >= minSize || $0.size == 0 }
+        // Ollama 能一个个模型删时, 就不再列「全部 Ollama 模型」那一整个文件夹
+        if cmds.contains(where: { $0.name.hasPrefix("Ollama · ") }) {
+            files.removeAll { $0.url.path == Scanner.u(".ollama/models").path }
+        }
+        return ScanOutput(items: files + cmds)
     }
 
     static var minSize: Int64 = 1_000_000
