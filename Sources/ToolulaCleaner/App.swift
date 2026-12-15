@@ -80,6 +80,7 @@ struct ToolulaCleanerApp: App {
                         if arg == "uninstall" { store.section = .uninstall }
                         else if arg == "appCopies" { store.section = .uninstall; uninstall.tab = .copies }
                         else if arg == "appSlim" { store.section = .uninstall; uninstall.tab = .slim }
+                        else if arg == "leftovers" { store.section = .uninstall; uninstall.tab = .orphans }
                         else if arg == "maintenance" { store.section = .maintenance }
                         else if arg == "memory" { store.section = .memory }
                         else if arg == "utilities" { store.section = .utilities }

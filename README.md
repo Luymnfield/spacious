@@ -1,103 +1,145 @@
-# Spacious 
-https://toolula.com/
+# Spacious
 
-A safe, fast cleaner for macOS (native SwiftUI app, macOS 14+).
-It scans first and shows you everything; nothing is removed until you confirm. Items go to the Trash by default and every clean-up can be undone.
+A Mac cleaner and system monitor that shows you everything before it touches anything.
+Native SwiftUI, macOS 14 or later, Apple silicon and Intel. Free and open source.
 
-![Spacious overview](docs/screenshots/home.png)
+**[Download the latest version](../../releases/latest)** · [toolula.com](https://toolula.com/)
 
-## Screenshots
+![Overview](docs/screenshots/home.png)
+
+## At a glance
 
 | | |
 |---|---|
-| ![Dev project junk](docs/screenshots/clean.png) **Clean** — every category with sizes; tick what to remove | ![Uninstall](docs/screenshots/uninstall.png) **Uninstall** — the app plus its settings, caches and data |
-| ![Space map](docs/screenshots/spacemap.png) **Space map** — see what fills your disk, click into folders | ![Duplicates](docs/screenshots/duplicates.png) **Duplicates** — identical files, one copy always kept |
-| ![Startup items](docs/screenshots/startup.png) **Startup** — turn background apps on or off | ![Memory](docs/screenshots/memory.png) **Memory** — pressure, breakdown and the apps using the most |
+| **Clean** | App caches, logs, developer junk, browser caches, old downloads, installers, Trash, large files, System Data |
+| **Dev projects** | `node_modules`, `.venv`, `target`, `build` in projects you haven't touched in 30+ days |
+| **Uninstall** | Removes an app together with its settings, caches and data. Also finds leftovers of apps you already deleted |
+| **Slim apps** | Strips the unused Intel or Apple silicon code from universal apps |
+| **Duplicates** | Identical files, compared by content. One copy in every group is always kept |
+| **Space map** | Treemap of your home folder. Click a block to go one level deeper |
+| **Startup** | Background apps that start at login, with an on/off switch |
+| **Maintain** | Flush DNS, rebuild "Open With", reset Quick Look and font caches, restart Finder and Dock |
+| **Monitor** | CPU, memory pressure, disk and network I/O, battery, temperature, GPU, mic and camera use, top processes |
+| **Tools** | Keep Awake, Clean Screen, Presentation Mode, Screen Off |
+| **Menu bar** | All of the above at a glance, plus quick actions |
 
-## Features
+Everything you remove goes to the Trash and can be undone from inside the app.
 
-- **Clean**: app caches, logs and crash reports, developer junk (Xcode / Homebrew / npm / pip, etc.), browser caches, old files in Downloads, Trash, large files
-- **Dev project junk**: `node_modules`, `.venv`, `target`, `build` and similar folders in old projects (only when the matching project file is next to them; projects changed in the last 30 days are unchecked by default)
-- **Space map**: a treemap showing what takes up your disk; click into folders level by level
-- **Duplicate files**: compares size first, then full content (SHA-256); at least one copy per group is always kept; files inside dev projects are unchecked by default
-- **Startup items**: lists background programs that run at login / startup, with an on/off switch; items whose program no longer exists can be removed
-- **Uninstall apps**: moves the app together with its settings, caches and data to the Trash; also finds leftovers of apps that were already deleted. Apps in subfolders of Applications, on the Desktop and in Downloads are listed too
-- **System Data**: shows what macOS counts as "System Data": AI models (LM Studio, Hugging Face, Ollama, Chrome's on-device model), iPhone and iPad backups, virtual machines (Parallels, VMware, UTM, VirtualBox, Tart), macOS installers, Android emulators and system images, old Node / Rust / Python / Ruby versions, and download caches (uv, Bun, pnpm, Maven, Go, Gradle, Conda). Only caches that download again on their own are selected by default; each item says what removing it costs and how long it has been untouched
-- **Commands macOS uses for its own space**: Time Machine local snapshots (asks for the admin password), unusable iOS simulators, old simulator runtimes, unused Docker images, containers, volumes and build cache, and Ollama models. Only a fixed list of commands can run, each is shown before it runs, and nothing else is ever executed
-- **Look inside before removing**: each folder shows its five largest contents; right-click to hide an item for good (a "Show hidden" link brings them back); projects and System Data can select everything untouched for 30, 60, 90, 180 or 365 days
-- **Shrink instead of removing**: old project dependencies, old toolchain versions and Xcode archives can be compressed in place with macOS's own file compression. Every file stays where it was; folders with hard links, or that change during compression, are left alone
-- **Remember changes** (on by default, stays on this Mac): shows what grew this week, which items are new, and what came back after cleaning
-- **Weekly summary and weekly auto clean** (both optional, off by default): a notification when 2 GB or more appeared in a week; auto clean removes only caches that regenerate on their own, never while you use the window, and never runs commands
-- **Menu bar** (optional): free space in the menu bar, with Open, Full Scan and Free up space
-- **Shut down simulators at power off** (optional), so macOS doesn't wait for them
-- **Projects on external drives** (optional): also looks in Developer, Projects, Code, dev, src and workspace folders at the top of external drives, never on Time Machine or network drives
-- **For scripts**: `"Spacious.app/Contents/MacOS/ToolulaCleaner" --json` prints every category as JSON and removes nothing
-- **Free up space**: pick 5, 10, 20, 50 or 100 GB and the set that costs least to remove is selected for you: first what regenerates on its own, largest first, then more only if needed. Your own files are never selected automatically, and nothing is removed until you confirm
-- **Low space warning** (optional, in the settings menu): a notification when the disk drops below 20 GB or 5% free, once, until space comes back
-- **Purgeable space** is shown under the disk, so you know how much of the free space macOS still has to clear first
-- **Duplicate apps**: finds apps that exist in several places (another copy on the Desktop, old versions, apps built by development projects), which is why Launchpad shows the same icon more than once; keeps one copy of each and moves the rest to the Trash
-- **Memory**: memory pressure, where memory goes, and the apps using the most (can be quit)
-- **Undo**: every clean-up and uninstall can be put back; anything that couldn't be handled is listed with the reason
-- **10 languages**: follows the system language or choose one in Settings; switches instantly
-- **Fast**: parallel `getattrlistbulk` scanning; a full scan takes about 0.3 seconds
+## Clean
+
+Each category lists what it found and how big it is. Things that regenerate on their own are checked by default. Your own files (Downloads, large files, System Data) never are.
+
+![Clean](docs/screenshots/clean.png)
+
+- **Free up space:** pick 5, 10, 20, 50 or 100 GB and Spacious selects the cheapest set to remove, starting with what regenerates.
+- **System Data:** local AI models (Ollama, LM Studio, Hugging Face), iPhone backups, virtual machines, macOS installers, simulators, old Node / Python / Rust versions, package manager caches. Each item says what removing it costs.
+- **Commands instead of deleting:** Time Machine local snapshots, unused simulators, Docker images and build cache, Ollama models. Spacious only runs a fixed list of commands and shows the exact command before it runs.
+- **Shrink instead of delete:** old dependencies and toolchains can be compressed in place with macOS file compression. Nothing moves.
+- **Remembers changes:** see what grew this week and what came back after cleaning. Stays on this Mac.
+
+## Uninstall
+
+The **Installed** tab removes an app with everything it left in `~/Library`. **Leftovers** finds the settings and caches of apps that are already gone. **Duplicates** finds the same app installed twice (the reason Launchpad shows an icon more than once).
+
+![Leftovers](docs/screenshots/uninstall.png)
+
+**Slim** removes the CPU architecture an app doesn't need on this Mac. Running apps, App Store apps and system apps are skipped, and you can keep a backup of the original in the Trash.
+
+![Slim](docs/screenshots/slim.png)
+
+## Duplicates and Space map
+
+| ![Duplicates](docs/screenshots/duplicates.png) | ![Space map](docs/screenshots/spacemap.png) |
+|---|---|
+| Size first, then a full SHA-256 compare. The oldest copy is kept. | Bigger blocks take more space. Right-click to show in Finder. |
+
+## Startup and Maintain
+
+| ![Startup](docs/screenshots/startup.png) | ![Maintain](docs/screenshots/maintenance.png) |
+|---|---|
+| Turning an item off only stops it from starting. Items whose app is gone can be removed. | Fixed macOS commands, shown in full before they run. |
+
+## Monitor
+
+![Monitor](docs/screenshots/monitor.png)
+
+- CPU load, disk and network throughput with 3-minute history
+- Memory pressure, where the memory goes, and which apps use the most (quit them from the list)
+- Battery charge, health, cycle count and power draw. Desktop Macs show "No battery"
+- Thermal state and GPU usage
+- Whether the microphone or camera is in use right now. Spacious only asks macOS if the device is busy. It never opens the mic or camera, so no permission prompt appears
+- Top apps by CPU or memory
+
+Everything here is read-only. Spacious does not install drivers or change fan speeds.
+
+## Tools
+
+![Tools](docs/screenshots/utilities.png)
+
+- **Keep Awake:** stops the display and the Mac from sleeping. Turns off when you switch it off or quit Spacious.
+- **Clean Screen:** a black full-screen overlay that ignores clicks and key presses while you wipe the screen and keyboard. Hold ESC or the Unlock button for 1.5 seconds to exit. It also exits by itself after 3 minutes.
+- **Presentation Mode:** hides desktop icons for screen sharing. Files stay where they are.
+- **Screen Off:** turns the display off now. Move the mouse to wake it.
+
+## Menu bar
+
+| Light | Dark |
+|---|---|
+| ![Menu bar](docs/screenshots/menubar.png) | ![Menu bar, dark](docs/screenshots/menubar-dark.png) |
+
+Free space, live system status, battery and temperature, mic and camera indicator, top processes, local AI coding agent usage (Claude Code, Codex, Gemini, Antigravity), and one-click tools. Can be turned off in Settings.
 
 ## Safety
 
-- Only touches allowed locations in your home folder (caches, logs, etc.); never system files or protected apps (such as Safari)
-- Every item's location is checked again right before it is removed
-- Running apps and browsers are unchecked automatically; Downloads and large files are unchecked by default and are only ever moved to the Trash
+- Only touches known locations in your home folder. Never system files or protected apps.
+- Every path is checked again right before removal.
+- Running apps are unchecked automatically.
+- Downloads and large files only ever go to the Trash.
+- Every clean-up and uninstall can be undone. Anything that couldn't be removed is listed with the reason.
+- External commands come from a fixed allowlist. Nothing else runs.
 
-## Build and install
+## Install
 
-```bash
-./build_app.sh          # builds build/Spacious.app
-./scripts/install.sh    # installs it into Applications
-./scripts/make_dmg.sh   # packages build/Spacious-<version>.dmg
-```
+1. Download `Spacious-<version>.dmg` from [Releases](../../releases/latest).
+2. Open it and drag Spacious into Applications.
+3. The app isn't signed with an Apple Developer ID yet. On first launch, open System Settings › Privacy & Security and click **Open Anyway**.
 
-Builds a universal app (Apple silicon + Intel) by default; `FAST=1 ./build_app.sh` builds only for this Mac's chip, which is quicker. The version number lives in the `VERSION` file.
+Step-by-step guide: [Spacious-Install-Guide.pdf](docs/Spacious-Install-Guide.pdf)
 
-## Release
+Grant **Full Disk Access** if you want Spacious to see the Trash and some protected caches.
 
-```bash
-./scripts/release.sh 1.2.0
-```
+## Command line
 
-Runs the tests, builds the universal DMG, updates the version in the installation guide and prints it to PDF again, tags the release and publishes it on GitHub. It then updates the download data (version, size, SHA-256, link) of toolula.com/apps/trim in the website repository, the same way Toolula PDF does; the website also syncs once a day. Add `--notes "…"` for your own release notes or `--no-site` to leave the website alone.
-
-## Download
-
-Download the DMG from [Releases](../../releases), open it and drag Spacious into Applications.
-The app is not yet signed with an Apple Developer ID, so macOS blocks the first launch: go to System Settings › Privacy & Security and click "Open Anyway".
-
-Installation guide: [docs/Spacious-Install-Guide.pdf](docs/Spacious-Install-Guide.pdf) (source: `docs/guide/install-guide.html`, printed to PDF with Chrome).
-
-## Screenshots for the README
-
-`ToolulaCleaner --demo` shows example machine info (MacBook Pro 16-inch, M4 Max, 128 GB memory, 2 TB disk) and example apps on the Memory page, so screenshots don't reveal the real machine. Combine it with `--fake-home <temp folder>` and `--section <page>`.
-
-## Tests
+The app binary doubles as a CLI. It is dry-run by default.
 
 ```bash
-./scripts/test.sh           # unit tests (run in a temporary fake home folder) + translation check
-swift scripts/e2e.swift     # end-to-end test that opens the real app and clicks real buttons (needs Accessibility permission)
+S="/Applications/Spacious.app/Contents/MacOS/ToolulaCleaner"
+$S status                        # disk, memory, CPU, I/O and what can be cleaned
+$S clean --category appCaches    # preview; add --yes to move to Trash
+$S installer --older-than 30     # old .dmg / .pkg / .xip files
+$S slim --app Figma              # universal apps that can be slimmed
+$S optimize --task dns           # allowlisted maintenance tasks
+$S status --json                 # machine-readable output
 ```
 
-## Translations
+## Languages
 
-UI text is written in the code as `L("<source text>")`. The source text (Simplified Chinese) is used as the key, and translations into the other languages live in `Localization/translations.json`.
-`Localization/extract.py --check` reports missing translations, and the build warns about them automatically.
+English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Português, Русский. Follows the system language, or pick one in Settings.
 
-## Icon
-
-The icon is generated by `scripts/make_icon.swift` (the chameleon shape comes from `Resources/icon_source.png`):
+## Development
 
 ```bash
-swift scripts/make_icon.swift Resources   # writes Resources/toolula_trim_icon.png and Resources/AppIcon.icns
+FAST=1 ./build_app.sh       # build/Spacious.app for this Mac's chip
+./build_app.sh              # universal build
+./scripts/test.sh           # unit tests (in a temporary fake home) + translation check
+swift scripts/e2e.swift     # clicks through the real app (needs Accessibility permission)
+./scripts/release.sh 1.5.1  # test, build DMG, tag, publish GitHub release, update toolula.com
 ```
 
-Then resize it with `sips` and package it with `iconutil -c icns` into `Resources/AppIcon.icns`.
+- UI strings are written as `L("<Chinese source>")`. Translations live in `Localization/translations.json`; `Localization/extract.py --check` lists anything missing.
+- Screenshots: `ToolulaCleaner --demo --fake-home <temp dir> --section <page>` shows sample machine info and data instead of yours. Add `--menubar-preview` to open the menu bar popover in a window.
+- Version number: `VERSION`.
 
 ## License
 
-Spacious is licensed under the [Apache License 2.0](LICENSE). The Toolula name, logos and app icons are not covered by the license; see [NOTICE](NOTICE).
+[Apache License 2.0](LICENSE). The Toolula name, logos and app icons are not covered; see [NOTICE](NOTICE).
