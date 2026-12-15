@@ -22,6 +22,10 @@ It scans first and shows you everything; nothing is removed until you confirm. I
 - **Duplicate files**: compares size first, then full content (SHA-256); at least one copy per group is always kept; files inside dev projects are unchecked by default
 - **Startup items**: lists background programs that run at login / startup, with an on/off switch; items whose program no longer exists can be removed
 - **Uninstall apps**: moves the app together with its settings, caches and data to the Trash; also finds leftovers of apps that were already deleted. Apps in subfolders of Applications, on the Desktop and in Downloads are listed too
+- **System Data**: shows what macOS counts as "System Data": AI models (LM Studio, Hugging Face, Ollama, Chrome's on-device model), iPhone and iPad backups, virtual machines (Parallels, VMware, UTM, VirtualBox, Tart), macOS installers, Android emulators and system images, old Node / Rust / Python / Ruby versions, and download caches (uv, Bun, pnpm, Maven, Go, Gradle, Conda). Only caches that download again on their own are selected by default; each item says what removing it costs and how long it has been untouched
+- **Free up space**: pick 5, 10, 20, 50 or 100 GB and the set that costs least to remove is selected for you: first what regenerates on its own, largest first, then more only if needed. Your own files are never selected automatically, and nothing is removed until you confirm
+- **Low space warning** (optional, in the settings menu): a notification when the disk drops below 20 GB or 5% free, once, until space comes back
+- **Purgeable space** is shown under the disk, so you know how much of the free space macOS still has to clear first
 - **Duplicate apps**: finds apps that exist in several places (another copy on the Desktop, old versions, apps built by development projects), which is why Launchpad shows the same icon more than once; keeps one copy of each and moves the rest to the Trash
 - **Memory**: memory pressure, where memory goes, and the apps using the most (can be quit)
 - **Undo**: every clean-up and uninstall can be put back; anything that couldn't be handled is listed with the reason

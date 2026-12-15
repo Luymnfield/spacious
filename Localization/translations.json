@@ -131,6 +131,17 @@
   "pt": "Usado há %@ dias",
   "ru": "Открывалась %@ дн. назад"
  },
+ "%@ 天没动过": {
+  "en": "untouched for %@ days",
+  "zh-Hant": "%@ 天沒動過",
+  "ja": "%@ 日間変更なし",
+  "ko": "%@일 동안 변경 없음",
+  "de": "seit %@ Tagen unverändert",
+  "fr": "inchangé depuis %@ jours",
+  "es": "sin cambios desde hace %@ días",
+  "pt": "sem alterações há %@ dias",
+  "ru": "без изменений %@ дн."
+ },
  "%@ 天没改过 · %@": {
   "en": "Unchanged for %@ days · %@",
   "zh-Hant": "%@ 天沒改過 · %@",
@@ -274,6 +285,28 @@
   "pt": "Modelo de IA",
   "ru": "ИИ-модель"
  },
+ "AI 模型、iPhone 备份、虚拟机、旧版本的开发工具等，系统设置里算在「系统数据」里": {
+  "en": "AI models, iPhone backups, virtual machines, old developer tool versions and more, which System Settings counts as “System Data”",
+  "zh-Hant": "AI 模型、iPhone 備份、虛擬機、舊版本的開發工具等，系統設定裡算在「系統資料」裡",
+  "ja": "AI モデル、iPhone のバックアップ、仮想マシン、古い開発ツールなど。システム設定では「システムデータ」に含まれます",
+  "ko": "AI 모델, iPhone 백업, 가상 머신, 이전 버전의 개발 도구 등. 시스템 설정에서는 ‘시스템 데이터’로 표시됩니다",
+  "de": "KI-Modelle, iPhone-Backups, virtuelle Maschinen, alte Entwicklerwerkzeuge und mehr – in den Systemeinstellungen unter „Systemdaten“",
+  "fr": "Modèles d’IA, sauvegardes d’iPhone, machines virtuelles, anciennes versions d’outils de développement… comptés comme « Données système » dans Réglages Système",
+  "es": "Modelos de IA, copias de iPhone, máquinas virtuales, versiones antiguas de herramientas de desarrollo y más, que Ajustes del Sistema cuenta como «Datos del sistema»",
+  "pt": "Modelos de IA, backups de iPhone, máquinas virtuais, versões antigas de ferramentas de desenvolvimento e mais, que os Ajustes do Sistema contam como “Dados do sistema”",
+  "ru": "Модели ИИ, резервные копии iPhone, виртуальные машины, старые версии инструментов разработки и другое — в Системных настройках это «Системные данные»"
+ },
+ "Bun 缓存": {
+  "en": "Bun cache",
+  "zh-Hant": "Bun 快取",
+  "ja": "Bun キャッシュ",
+  "ko": "Bun 캐시",
+  "de": "Bun-Cache",
+  "fr": "Cache Bun",
+  "es": "Caché de Bun",
+  "pt": "Cache do Bun",
+  "ru": "Кэш Bun"
+ },
  "Cargo 下载缓存": {
   "en": "Cargo Download Cache",
   "zh-Hant": "Cargo 下載快取",
@@ -284,6 +317,28 @@
   "es": "Caché de descargas de Cargo",
   "pt": "Cache de downloads do Cargo",
   "ru": "Кэш загрузок Cargo"
+ },
+ "Chrome 内置 AI 模型": {
+  "en": "Chrome built-in AI model",
+  "zh-Hant": "Chrome 內建 AI 模型",
+  "ja": "Chrome 内蔵 AI モデル",
+  "ko": "Chrome 내장 AI 모델",
+  "de": "Eingebautes KI-Modell von Chrome",
+  "fr": "Modèle d’IA intégré à Chrome",
+  "es": "Modelo de IA integrado de Chrome",
+  "pt": "Modelo de IA integrado do Chrome",
+  "ru": "Встроенная модель ИИ Chrome"
+ },
+ "Chrome 内置的 AI 模型，Chrome 需要时会重新下载": {
+  "en": "Chrome’s built-in AI model; Chrome downloads it again when needed",
+  "zh-Hant": "Chrome 內建的 AI 模型，Chrome 需要時會重新下載",
+  "ja": "Chrome 内蔵の AI モデルです。必要なら Chrome が再ダウンロードします",
+  "ko": "Chrome 내장 AI 모델입니다. 필요하면 Chrome이 다시 내려받습니다",
+  "de": "Das eingebaute KI-Modell von Chrome; Chrome lädt es bei Bedarf neu",
+  "fr": "Le modèle d’IA intégré à Chrome ; Chrome le retélécharge au besoin",
+  "es": "El modelo de IA integrado de Chrome; Chrome lo vuelve a descargar si hace falta",
+  "pt": "O modelo de IA integrado do Chrome; o Chrome baixa de novo quando precisar",
+  "ru": "Встроенная модель ИИ Chrome; Chrome скачает её снова при необходимости"
  },
  "CocoaPods 依赖包": {
   "en": "CocoaPods packages",
@@ -296,6 +351,17 @@
   "pt": "Pacotes do CocoaPods",
   "ru": "Пакеты CocoaPods"
  },
+ "CocoaPods 索引": {
+  "en": "CocoaPods spec repos",
+  "zh-Hant": "CocoaPods 索引",
+  "ja": "CocoaPods の仕様リポジトリ",
+  "ko": "CocoaPods 사양 저장소",
+  "de": "CocoaPods-Spec-Repos",
+  "fr": "Dépôts de specs CocoaPods",
+  "es": "Repositorios de specs de CocoaPods",
+  "pt": "Repositórios de specs do CocoaPods",
+  "ru": "Репозитории спецификаций CocoaPods"
+ },
  "CocoaPods 缓存": {
   "en": "CocoaPods Cache",
   "zh-Hant": "CocoaPods 快取",
@@ -307,6 +373,17 @@
   "pt": "Cache do CocoaPods",
   "ru": "Кэш CocoaPods"
  },
+ "Conda 下载缓存": {
+  "en": "Conda package cache",
+  "zh-Hant": "Conda 下載快取",
+  "ja": "Conda パッケージキャッシュ",
+  "ko": "Conda 패키지 캐시",
+  "de": "Conda-Paket-Cache",
+  "fr": "Cache des paquets Conda",
+  "es": "Caché de paquetes de Conda",
+  "pt": "Cache de pacotes do Conda",
+  "ru": "Кэш пакетов Conda"
+ },
  "Dart 工具缓存": {
   "en": "Dart tool cache",
   "zh-Hant": "Dart 工具快取",
@@ -317,6 +394,17 @@
   "es": "Caché de herramientas de Dart",
   "pt": "Cache de ferramentas do Dart",
   "ru": "Кэш инструментов Dart"
+ },
+ "Go 模块缓存": {
+  "en": "Go module cache",
+  "zh-Hant": "Go 模組快取",
+  "ja": "Go モジュールキャッシュ",
+  "ko": "Go 모듈 캐시",
+  "de": "Go-Modul-Cache",
+  "fr": "Cache des modules Go",
+  "es": "Caché de módulos de Go",
+  "pt": "Cache de módulos Go",
+  "ru": "Кэш модулей Go"
  },
  "Go 编译缓存": {
   "en": "Go Build Cache",
@@ -339,6 +427,17 @@
   "es": "Archivos compilados de Gradle / Flutter",
   "pt": "Arquivos compilados do Gradle / Flutter",
   "ru": "Результаты сборки Gradle / Flutter"
+ },
+ "Gradle 版本": {
+  "en": "Gradle distributions",
+  "zh-Hant": "Gradle 版本",
+  "ja": "Gradle ディストリビューション",
+  "ko": "Gradle 배포판",
+  "de": "Gradle-Distributionen",
+  "fr": "Distributions Gradle",
+  "es": "Distribuciones de Gradle",
+  "pt": "Distribuições do Gradle",
+  "ru": "Дистрибутивы Gradle"
  },
  "Gradle 缓存": {
   "en": "Gradle Cache",
@@ -373,6 +472,17 @@
   "pt": "Cache de downloads do Homebrew",
   "ru": "Кэш загрузок Homebrew"
  },
+ "Maven 缓存": {
+  "en": "Maven repository",
+  "zh-Hant": "Maven 快取",
+  "ja": "Maven リポジトリ",
+  "ko": "Maven 저장소",
+  "de": "Maven-Repository",
+  "fr": "Dépôt Maven",
+  "es": "Repositorio de Maven",
+  "pt": "Repositório do Maven",
+  "ru": "Репозиторий Maven"
+ },
  "Next.js 编译缓存": {
   "en": "Next.js build cache",
   "zh-Hant": "Next.js 編譯快取",
@@ -405,6 +515,39 @@
   "es": "Caché de compilación de Nuxt",
   "pt": "Cache de compilação do Nuxt",
   "ru": "Кэш сборки Nuxt"
+ },
+ "Ollama 模型（全部）": {
+  "en": "Ollama models (all)",
+  "zh-Hant": "Ollama 模型（全部）",
+  "ja": "Ollama モデル（すべて）",
+  "ko": "Ollama 모델(전체)",
+  "de": "Ollama-Modelle (alle)",
+  "fr": "Modèles Ollama (tous)",
+  "es": "Modelos de Ollama (todos)",
+  "pt": "Modelos do Ollama (todos)",
+  "ru": "Модели Ollama (все)"
+ },
+ "Puppeteer 浏览器": {
+  "en": "Puppeteer browsers",
+  "zh-Hant": "Puppeteer 瀏覽器",
+  "ja": "Puppeteer のブラウザ",
+  "ko": "Puppeteer 브라우저",
+  "de": "Puppeteer-Browser",
+  "fr": "Navigateurs Puppeteer",
+  "es": "Navegadores de Puppeteer",
+  "pt": "Navegadores do Puppeteer",
+  "ru": "Браузеры Puppeteer"
+ },
+ "PyTorch 下载的模型": {
+  "en": "Models downloaded by PyTorch",
+  "zh-Hant": "PyTorch 下載的模型",
+  "ja": "PyTorch がダウンロードしたモデル",
+  "ko": "PyTorch가 내려받은 모델",
+  "de": "Von PyTorch geladene Modelle",
+  "fr": "Modèles téléchargés par PyTorch",
+  "es": "Modelos descargados por PyTorch",
+  "pt": "Modelos baixados pelo PyTorch",
+  "ru": "Модели, скачанные PyTorch"
  },
  "Python 虚拟环境": {
   "en": "Python virtual environment",
@@ -460,6 +603,17 @@
   "es": "Archivos compilados de Swift",
   "pt": "Arquivos compilados do Swift",
   "ru": "Результаты сборки Swift"
+ },
+ "SwiftUI 预览用的模拟器，下次预览时会重新生成": {
+  "en": "Simulators used by SwiftUI previews; created again at the next preview",
+  "zh-Hant": "SwiftUI 預覽用的模擬器，下次預覽時會重新產生",
+  "ja": "SwiftUI プレビュー用のシミュレータです。次のプレビューで再作成されます",
+  "ko": "SwiftUI 미리보기용 시뮬레이터입니다. 다음 미리보기 때 다시 만들어집니다",
+  "de": "Simulatoren für SwiftUI-Vorschauen; bei der nächsten Vorschau neu erstellt",
+  "fr": "Simulateurs des aperçus SwiftUI ; recréés au prochain aperçu",
+  "es": "Simuladores de las vistas previas de SwiftUI; se recrean en la siguiente vista previa",
+  "pt": "Simuladores das pré-visualizações do SwiftUI; recriados na próxima pré-visualização",
+  "ru": "Симуляторы для превью SwiftUI; создадутся заново при следующем превью"
  },
  "Toolula 官网": {
   "en": "Toolula Website",
@@ -538,6 +692,17 @@
   "pt": "Cache de compilação do Xcode, cache do simulador e caches de download do Homebrew / npm / pip etc.",
   "ru": "Кэш сборки Xcode, кэш симуляторов, кэш загрузок Homebrew / npm / pip и др."
  },
+ "Xcode 预览设备": {
+  "en": "Xcode preview devices",
+  "zh-Hant": "Xcode 預覽裝置",
+  "ja": "Xcode プレビューデバイス",
+  "ko": "Xcode 미리보기 기기",
+  "de": "Xcode-Vorschaugeräte",
+  "fr": "Appareils d’aperçu Xcode",
+  "es": "Dispositivos de vista previa de Xcode",
+  "pt": "Dispositivos de pré-visualização do Xcode",
+  "ru": "Устройства превью Xcode"
+ },
  "Yarn 缓存": {
   "en": "Yarn Cache",
   "zh-Hant": "Yarn 快取",
@@ -548,6 +713,17 @@
   "es": "Caché de Yarn",
   "pt": "Cache do Yarn",
   "ru": "Кэш Yarn"
+ },
+ "iPhone / iPad 备份": {
+  "en": "iPhone / iPad backups",
+  "zh-Hant": "iPhone / iPad 備份",
+  "ja": "iPhone / iPad のバックアップ",
+  "ko": "iPhone / iPad 백업",
+  "de": "iPhone-/iPad-Backups",
+  "fr": "Sauvegardes iPhone / iPad",
+  "es": "Copias de iPhone / iPad",
+  "pt": "Backups de iPhone / iPad",
+  "ru": "Резервные копии iPhone / iPad"
  },
  "launchctl 出错（%@）": {
   "en": "launchctl error (%@)",
@@ -571,6 +747,17 @@
   "pt": "O macOS gerencia a memória automaticamente. Aqui você vê se ela é suficiente e quem a está usando",
   "ru": "macOS управляет памятью автоматически. Здесь видно, хватает ли ее и кто ее занимает"
  },
+ "macOS 安装器": {
+  "en": "macOS installers",
+  "zh-Hant": "macOS 安裝程式",
+  "ja": "macOS インストーラ",
+  "ko": "macOS 설치 프로그램",
+  "de": "macOS-Installationsprogramme",
+  "fr": "Programmes d’installation de macOS",
+  "es": "Instaladores de macOS",
+  "pt": "Instaladores do macOS",
+  "ru": "Установщики macOS"
+ },
  "npm 缓存": {
   "en": "npm Cache",
   "zh-Hant": "npm 快取",
@@ -592,6 +779,28 @@
   "es": "Caché de pip",
   "pt": "Cache do pip",
   "ru": "Кэш pip"
+ },
+ "pnpm 缓存": {
+  "en": "pnpm store",
+  "zh-Hant": "pnpm 快取",
+  "ja": "pnpm ストア",
+  "ko": "pnpm 저장소",
+  "de": "pnpm-Store",
+  "fr": "Store pnpm",
+  "es": "Almacén de pnpm",
+  "pt": "Store do pnpm",
+  "ru": "Хранилище pnpm"
+ },
+ "uv 缓存": {
+  "en": "uv cache",
+  "zh-Hant": "uv 快取",
+  "ja": "uv キャッシュ",
+  "ko": "uv 캐시",
+  "de": "uv-Cache",
+  "fr": "Cache uv",
+  "es": "Caché de uv",
+  "pt": "Cache do uv",
+  "ru": "Кэш uv"
  },
  "· macOS 会自动把暂时不用的内存压缩，或者让出缓存，比手动清理聪明得多。": {
   "en": "· macOS automatically compresses memory that isn’t in use or releases cache — far smarter than cleaning by hand.",
@@ -714,6 +923,17 @@
   "pt": "Arquivos em Downloads sem uso há muito tempo; você escolhe quais",
   "ru": "Давно не открывавшиеся файлы в Загрузках; выбираете Вы сами"
  },
+ "下载缓存": {
+  "en": "Download Caches",
+  "zh-Hant": "下載快取",
+  "ja": "ダウンロードキャッシュ",
+  "ko": "다운로드 캐시",
+  "de": "Download-Caches",
+  "fr": "Caches de téléchargement",
+  "es": "Cachés de descarga",
+  "pt": "Caches de download",
+  "ru": "Кэши загрузок"
+ },
  "下载里的旧文件": {
   "en": "Old Files in Downloads",
   "zh-Hant": "下載項目中的舊檔案",
@@ -824,6 +1044,17 @@
   "pt": "Os ajustes, caches e dados deixados na Biblioteca serão encontrados e irão para o Lixo junto com o app",
   "ru": "Найдет ее настройки, кэш и данные в папке «Библиотеки» и переместит их в Корзину вместе с программой"
  },
+ "会自动重新下载": {
+  "en": "Downloads again on its own",
+  "zh-Hant": "會自動重新下載",
+  "ja": "自動で再ダウンロードされます",
+  "ko": "자동으로 다시 내려받습니다",
+  "de": "Wird automatisch neu geladen",
+  "fr": "Se retélécharge automatiquement",
+  "es": "Se vuelve a descargar sola",
+  "pt": "É baixado de novo automaticamente",
+  "ru": "Скачается заново автоматически"
+ },
  "你的启动项": {
   "en": "Your Startup Items",
   "zh-Hant": "你的啟動項目",
@@ -890,6 +1121,17 @@
   "pt": "Primeiro analisa e mostra tudo; só limpa após sua confirmação e, por padrão, move para o Lixo",
   "ru": "Сначала проверка и показ, очистка только после подтверждения; по умолчанию всё идет в Корзину"
  },
+ "先把所有类别扫描一遍，扫描完再选一次": {
+  "en": "Scanning every category first. Choose again when the scan is done",
+  "zh-Hant": "先把所有類別掃描一遍，掃描完再選一次",
+  "ja": "まずすべてのカテゴリをスキャンします。終わったらもう一度選んでください",
+  "ko": "먼저 모든 카테고리를 검사합니다. 검사가 끝나면 다시 고르세요",
+  "de": "Zuerst werden alle Kategorien gescannt. Wähle danach noch einmal",
+  "fr": "Analyse de toutes les catégories d’abord. Choisissez à nouveau une fois terminé",
+  "es": "Primero se analizan todas las categorías. Vuelve a elegir cuando termine",
+  "pt": "Primeiro todas as categorias são verificadas. Escolha de novo ao terminar",
+  "ru": "Сначала сканируются все категории. Выберите снова после сканирования"
+ },
  "先按大小筛选，再逐字节比较内容，只有完全一样的才算重复。": {
   "en": "Files are first matched by size, then compared byte by byte. Only identical files count as duplicates.",
   "zh-Hant": "先依大小篩選，再逐位元組比對內容，只有完全相同的才算重複。",
@@ -922,6 +1164,17 @@
   "es": "Seleccionar todo",
   "pt": "Selecionar Tudo",
   "ru": "Выбрать все"
+ },
+ "全部 Ollama 模型，删掉后要用时需要重新 ollama pull": {
+  "en": "All Ollama models; run ollama pull again to use them",
+  "zh-Hant": "全部 Ollama 模型，刪掉後要用時需要重新 ollama pull",
+  "ja": "すべての Ollama モデルです。使うときは ollama pull をやり直します",
+  "ko": "모든 Ollama 모델입니다. 쓰려면 ollama pull을 다시 해야 합니다",
+  "de": "Alle Ollama-Modelle; zum Benutzen erneut ollama pull ausführen",
+  "fr": "Tous les modèles Ollama ; relancez ollama pull pour les utiliser",
+  "es": "Todos los modelos de Ollama; vuelve a ejecutar ollama pull para usarlos",
+  "pt": "Todos os modelos do Ollama; execute ollama pull de novo para usá-los",
+  "ru": "Все модели Ollama; чтобы пользоваться, снова выполните ollama pull"
  },
  "全面扫描": {
   "en": "Full Scan",
@@ -988,6 +1241,17 @@
   "es": "Desactivar solo impide que se abra automáticamente. No se elimina nada y puedes volver a activarlo cuando quieras.",
   "pt": "Desativar só impede a abertura automática. Nada é apagado, e você pode reativar a qualquer momento.",
   "ru": "Отключение лишь останавливает автозапуск. Ничего не удаляется, включить снова можно в любой момент."
+ },
+ "其中 %@ 是可清除空间：系统需要时会自己腾出来，不一定马上能用": {
+  "en": "%@ of it is purgeable: macOS frees it when needed, so it may not be usable right away",
+  "zh-Hant": "其中 %@ 是可清除空間：系統需要時會自己騰出來，不一定馬上能用",
+  "ja": "うち %@ はパージ可能な領域です。必要なときに macOS が空けるので、すぐに使えるとは限りません",
+  "ko": "그중 %@는 제거 가능한 공간입니다. 필요할 때 macOS가 비우므로 바로 쓸 수 있는 건 아닙니다",
+  "de": "Davon sind %@ löschbar: macOS gibt den Platz bei Bedarf frei, er ist also nicht sofort nutzbar",
+  "fr": "Dont %@ purgeables : macOS les libère au besoin, ils ne sont donc pas forcément utilisables tout de suite",
+  "es": "De ellos, %@ son purgables: macOS los libera cuando hace falta, así que quizá no estén disponibles al momento",
+  "pt": "Disso, %@ é espaço purgável: o macOS libera quando precisar, então pode não estar disponível na hora",
+  "ru": "Из них %@ — очищаемое пространство: macOS освобождает его при необходимости, поэтому сразу оно может быть недоступно"
  },
  "其他 %@ 项": {
   "en": "%@ others",
@@ -1132,6 +1396,17 @@
   "pt": "Pronto",
   "ru": "Готово"
  },
+ "删掉后要用时会重新下载": {
+  "en": "Downloaded again when needed",
+  "zh-Hant": "刪掉後要用時會重新下載",
+  "ja": "必要になったときに再ダウンロードされます",
+  "ko": "필요할 때 다시 내려받습니다",
+  "de": "Wird bei Bedarf neu geladen",
+  "fr": "Retéléchargé au besoin",
+  "es": "Se vuelve a descargar cuando haga falta",
+  "pt": "É baixado de novo quando necessário",
+  "ru": "Скачается заново при необходимости"
+ },
  "删掉多余的": {
   "en": "Remove Extras",
   "zh-Hant": "刪掉多餘的",
@@ -1208,6 +1483,17 @@
   "es": "%@ libres",
   "pt": "%@ livres",
   "ru": "Своб. %@"
+ },
+ "升级用的安装程序，需要时可以在 App Store 重新下载": {
+  "en": "An upgrade installer; download it again from the App Store if needed",
+  "zh-Hant": "升級用的安裝程式，需要時可以在 App Store 重新下載",
+  "ja": "アップグレード用のインストーラです。必要なら App Store から再ダウンロードできます",
+  "ko": "업그레이드용 설치 프로그램입니다. 필요하면 App Store에서 다시 받을 수 있습니다",
+  "de": "Ein Installationsprogramm für Upgrades; bei Bedarf erneut im App Store laden",
+  "fr": "Un programme d’installation de mise à niveau ; retéléchargez-le depuis l’App Store au besoin",
+  "es": "Un instalador de actualización; vuelve a descargarlo del App Store si lo necesitas",
+  "pt": "Um instalador de atualização; baixe de novo na App Store se precisar",
+  "ru": "Установщик обновления; при необходимости скачайте снова из App Store"
  },
  "半年": {
   "en": "6 months",
@@ -1341,6 +1627,17 @@
   "pt": "Lista só pacotes e arquivos compilados que podem ser gerados de novo; o código-fonte não é alterado. Projetos sem alterações há mais de 30 dias ficam marcados por padrão.",
   "ru": "Показываются только пакеты и результаты сборки, которые можно создать заново. Исходный код не затрагивается. Проекты без изменений более 30 дней отмечены по умолчанию."
  },
+ "只剩 %@。打开 Toolula Trim，用「腾出空间」挑一组可以安全删除的东西。": {
+  "en": "Only %@ left. Open Toolula Trim and use Free Up Space to pick what can be removed safely.",
+  "zh-Hant": "只剩 %@。打開 Toolula Trim，用「騰出空間」挑一組可以安全刪除的東西。",
+  "ja": "残り %@ です。Toolula Trim を開き、「空き容量を作る」で安全に削除できるものを選んでください。",
+  "ko": "%@만 남았습니다. Toolula Trim을 열고 ‘공간 확보’로 안전하게 지울 항목을 고르세요.",
+  "de": "Nur noch %@ frei. Öffne Toolula Trim und wähle mit „Speicher freigeben“, was sich sicher entfernen lässt.",
+  "fr": "Plus que %@. Ouvrez Toolula Trim et utilisez « Libérer de l’espace » pour choisir ce qui peut être supprimé sans risque.",
+  "es": "Solo quedan %@. Abre Toolula Trim y usa «Liberar espacio» para elegir lo que se puede eliminar sin riesgo.",
+  "pt": "Restam só %@. Abra o Toolula Trim e use “Liberar espaço” para escolher o que pode ser removido com segurança.",
+  "ru": "Осталось только %@. Откройте Toolula Trim и с помощью «Освободить место» выберите, что можно безопасно удалить."
+ },
  "只找个人文件夹里你自己的文件（不含资源库、隐藏文件夹和照片图库）。每组默认留下最早的那份，开发项目里的文件默认不勾选。": {
   "en": "Only looks at your own files in your Home folder (not Library, hidden folders or the Photos library). The oldest copy in each group is kept by default, and files in dev projects are unchecked by default.",
   "zh-Hant": "只找個人專屬資料夾裡你自己的檔案（不含資源庫、隱藏資料夾和照片圖庫）。每組預設留下最早的那份，開發專案裡的檔案預設不勾選。",
@@ -1362,6 +1659,17 @@
   "es": "Solo busca en tu carpeta personal (sin Biblioteca, carpetas ocultas ni datos de Toolula). No se selecciona nada por omisión; lo eliminado irá a la Papelera.",
   "pt": "Busca só na sua pasta pessoal (sem Biblioteca, pastas ocultas e dados do Toolula). Nada vem selecionado; o que for apagado vai para o Lixo.",
   "ru": "Ищет только в папке пользователя (без папки «Библиотеки», скрытых папок и данных Toolula). По умолчанию ничего не выбрано, удаленное попадет в Корзину."
+ },
+ "只有会自动重新下载的缓存默认勾选。模型、备份、虚拟机删了有代价，请看清再选。删除的东西会移到废纸篓。": {
+  "en": "Only caches that download again on their own are selected by default. Removing models, backups or virtual machines has a cost, so check before selecting. Removed items go to the Trash.",
+  "zh-Hant": "只有會自動重新下載的快取預設勾選。模型、備份、虛擬機刪了有代價，請看清再選。刪除的東西會移到垃圾桶。",
+  "ja": "自動で再ダウンロードされるキャッシュだけが標準で選択されます。モデル、バックアップ、仮想マシンは削除すると困ることがあるので、よく確認してください。削除したものはゴミ箱に移ります。",
+  "ko": "자동으로 다시 내려받는 캐시만 기본으로 선택됩니다. 모델, 백업, 가상 머신은 지우면 대가가 있으니 확인하고 고르세요. 지운 항목은 휴지통으로 옮겨집니다.",
+  "de": "Standardmäßig sind nur Caches ausgewählt, die sich selbst neu laden. Modelle, Backups oder VMs zu löschen hat einen Preis – prüfe vorher. Gelöschtes kommt in den Papierkorb.",
+  "fr": "Seuls les caches qui se téléchargent à nouveau seuls sont sélectionnés par défaut. Supprimer des modèles, sauvegardes ou machines virtuelles a un coût : vérifiez avant. Les éléments supprimés vont à la corbeille.",
+  "es": "Por defecto solo se seleccionan las cachés que se vuelven a descargar solas. Eliminar modelos, copias o máquinas virtuales tiene un coste: revisa antes de elegir. Lo eliminado va a la papelera.",
+  "pt": "Por padrão só são selecionados os caches que voltam a ser baixados sozinhos. Remover modelos, backups ou máquinas virtuais tem um custo: confira antes. O que for removido vai para o lixo.",
+  "ru": "По умолчанию отмечены только кэши, которые скачаются заново сами. Удаление моделей, резервных копий и виртуальных машин не проходит бесследно — проверьте перед выбором. Удалённое попадает в корзину."
  },
  "只清理你用户目录里的缓存和垃圾，不碰系统文件": {
   "en": "Only cleans caches and junk in your user folder — never system files",
@@ -1406,6 +1714,17 @@
   "es": "Se pueden liberar %@",
   "pt": "Pode liberar %@",
   "ru": "Можно освободить %@"
+ },
+ "可清除空间多半是 iCloud 已经上传过的文件、系统缓存和本地快照。macOS 会在空间不够时自动清掉它们。": {
+  "en": "Purgeable space is mostly files already uploaded to iCloud, system caches and local snapshots. macOS clears them on its own when space runs low.",
+  "zh-Hant": "可清除空間多半是 iCloud 已經上傳過的檔案、系統快取和本機快照。macOS 會在空間不夠時自動清掉它們。",
+  "ja": "パージ可能な領域の多くは、iCloud にアップロード済みのファイル、システムキャッシュ、ローカルスナップショットです。容量が足りなくなると macOS が自動で消去します。",
+  "ko": "제거 가능한 공간은 대부분 iCloud에 이미 올라간 파일, 시스템 캐시, 로컬 스냅샷입니다. 공간이 부족하면 macOS가 자동으로 지웁니다.",
+  "de": "Löschbarer Speicher sind meist schon in iCloud geladene Dateien, Systemcaches und lokale Snapshots. macOS entfernt sie selbst, wenn der Platz knapp wird.",
+  "fr": "L’espace purgeable comprend surtout des fichiers déjà envoyés sur iCloud, des caches système et des instantanés locaux. macOS les efface lui-même quand l’espace manque.",
+  "es": "El espacio purgable son sobre todo archivos ya subidos a iCloud, cachés del sistema e instantáneas locales. macOS los borra solo cuando falta espacio.",
+  "pt": "O espaço purgável é principalmente arquivos já enviados ao iCloud, caches do sistema e instantâneos locais. O macOS os apaga sozinho quando falta espaço.",
+  "ru": "Очищаемое пространство — это в основном файлы, уже загруженные в iCloud, системные кэши и локальные снимки. macOS сам удаляет их, когда места не хватает."
  },
  "可用 %@ / 共 %@": {
   "en": "%@ free of %@",
@@ -1616,6 +1935,50 @@
   "pt": "Segurança",
   "ru": "Безопасность"
  },
+ "安卓 SDK 缓存": {
+  "en": "Android SDK cache",
+  "zh-Hant": "Android SDK 快取",
+  "ja": "Android SDK キャッシュ",
+  "ko": "Android SDK 캐시",
+  "de": "Android-SDK-Cache",
+  "fr": "Cache du SDK Android",
+  "es": "Caché del SDK de Android",
+  "pt": "Cache do SDK Android",
+  "ru": "Кэш Android SDK"
+ },
+ "安卓模拟器 · %@": {
+  "en": "Android emulator · %@",
+  "zh-Hant": "Android 模擬器 · %@",
+  "ja": "Android エミュレータ · %@",
+  "ko": "Android 에뮬레이터 · %@",
+  "de": "Android-Emulator · %@",
+  "fr": "Émulateur Android · %@",
+  "es": "Emulador de Android · %@",
+  "pt": "Emulador Android · %@",
+  "ru": "Эмулятор Android · %@"
+ },
+ "安卓模拟器和里面的数据": {
+  "en": "An Android emulator and its data",
+  "zh-Hant": "Android 模擬器和裡面的資料",
+  "ja": "Android エミュレータとそのデータ",
+  "ko": "Android 에뮬레이터와 그 데이터",
+  "de": "Ein Android-Emulator und seine Daten",
+  "fr": "Un émulateur Android et ses données",
+  "es": "Un emulador de Android y sus datos",
+  "pt": "Um emulador Android e os dados dele",
+  "ru": "Эмулятор Android и его данные"
+ },
+ "安卓系统镜像 · %@": {
+  "en": "Android system image · %@",
+  "zh-Hant": "Android 系統映像 · %@",
+  "ja": "Android システムイメージ · %@",
+  "ko": "Android 시스템 이미지 · %@",
+  "de": "Android-Systemabbild · %@",
+  "fr": "Image système Android · %@",
+  "es": "Imagen de sistema de Android · %@",
+  "pt": "Imagem de sistema Android · %@",
+  "ru": "Образ системы Android · %@"
+ },
  "完全没用上的": {
   "en": "Not used at all",
   "zh-Hant": "完全沒用到的",
@@ -1692,6 +2055,17 @@
   "es": "%@ elementos seleccionados, %@ en total",
   "pt": "%@ itens selecionados, %@ no total",
   "ru": "Выбрано объектов: %@, всего %@"
+ },
+ "已勾选 %@，够腾出 %@。看一眼再点「清理所选」": {
+  "en": "Selected %@, enough to free %@. Take a look, then click Clean Selected",
+  "zh-Hant": "已勾選 %@，夠騰出 %@。看一眼再點「清理所選」",
+  "ja": "%@ を選択しました（%@ に十分）。確認してから「選択項目を削除」を押してください",
+  "ko": "%@ 선택됨, %@ 확보에 충분합니다. 확인한 뒤 ‘선택 항목 정리’를 누르세요",
+  "de": "%@ ausgewählt, genug für %@. Kurz prüfen, dann „Auswahl bereinigen“",
+  "fr": "%@ sélectionnés, assez pour libérer %@. Vérifiez puis cliquez sur « Nettoyer la sélection »",
+  "es": "Seleccionados %@, suficiente para liberar %@. Revisa y pulsa «Limpiar selección»",
+  "pt": "Selecionados %@, o bastante para liberar %@. Confira e clique em “Limpar seleção”",
+  "ru": "Выбрано %@ — хватит, чтобы освободить %@. Проверьте и нажмите «Очистить выбранное»"
  },
  "已卸载「%@」，%@ 移到了废纸篓": {
   "en": "Uninstalled “%@” and moved %@ to the Trash",
@@ -2056,6 +2430,17 @@
   "pt": "Lixo",
   "ru": "Корзина"
  },
+ "开发工具": {
+  "en": "Developer Tools",
+  "zh-Hant": "開發工具",
+  "ja": "開発ツール",
+  "ko": "개발 도구",
+  "de": "Entwicklerwerkzeuge",
+  "fr": "Outils de développement",
+  "es": "Herramientas de desarrollo",
+  "pt": "Ferramentas de desenvolvimento",
+  "ru": "Инструменты разработки"
+ },
  "开发者": {
   "en": "Developer",
   "zh-Hant": "開發者",
@@ -2374,6 +2759,17 @@
   "es": "Deshacer",
   "pt": "Desfazer",
   "ru": "Отменить"
+ },
+ "整台虚拟机和里面的所有文件": {
+  "en": "The whole virtual machine and every file in it",
+  "zh-Hant": "整台虛擬機和裡面的所有檔案",
+  "ja": "仮想マシン全体と中のすべてのファイル",
+  "ko": "가상 머신 전체와 그 안의 모든 파일",
+  "de": "Die ganze virtuelle Maschine mit allen Dateien darin",
+  "fr": "La machine virtuelle entière et tous ses fichiers",
+  "es": "Toda la máquina virtual y todos sus archivos",
+  "pt": "A máquina virtual inteira e todos os arquivos dela",
+  "ru": "Вся виртуальная машина и все файлы в ней"
  },
  "文件已经不存在了": {
   "en": "The file no longer exists",
@@ -3002,6 +3398,17 @@
   "pt": "Limpar Seleção",
   "ru": "Очистить выбранное"
  },
+ "清理所选 %@": {
+  "en": "Clean Selected %@",
+  "zh-Hant": "清理所選 %@",
+  "ja": "選択項目を削除 %@",
+  "ko": "선택 항목 정리 %@",
+  "de": "Auswahl bereinigen %@",
+  "fr": "Nettoyer la sélection %@",
+  "es": "Limpiar selección %@",
+  "pt": "Limpar seleção %@",
+  "ru": "Очистить выбранное %@"
+ },
  "清理时直接删除（不经过废纸篓）": {
   "en": "Delete directly when cleaning (skip the Trash)",
   "zh-Hant": "清理時直接刪除（不經過垃圾桶）",
@@ -3200,6 +3607,28 @@
   "pt": "Disco: %@ livres",
   "ru": "Своб. на диске: %@"
  },
+ "硬盘空间不足时提醒": {
+  "en": "Notify When Disk Space Is Low",
+  "zh-Hant": "硬碟空間不足時提醒",
+  "ja": "ディスクの空きが少ないときに通知",
+  "ko": "디스크 공간이 부족하면 알림",
+  "de": "Bei wenig Speicherplatz benachrichtigen",
+  "fr": "Avertir quand l’espace disque est faible",
+  "es": "Avisar cuando quede poco espacio",
+  "pt": "Avisar quando houver pouco espaço",
+  "ru": "Уведомлять, когда мало места"
+ },
+ "硬盘空间快不够了": {
+  "en": "Your disk is almost full",
+  "zh-Hant": "硬碟空間快不夠了",
+  "ja": "ディスクの空きが少なくなっています",
+  "ko": "디스크 공간이 거의 없습니다",
+  "de": "Dein Volume ist fast voll",
+  "fr": "Votre disque est presque plein",
+  "es": "Tu disco está casi lleno",
+  "pt": "Seu disco está quase cheio",
+  "ru": "Диск почти заполнен"
+ },
  "硬盘还剩 %@": {
   "en": "%@ free on disk",
   "zh-Hant": "硬碟還剩 %@",
@@ -3376,6 +3805,17 @@
   "pt": "Fixa do sistema",
   "ru": "Зарезервировано"
  },
+ "系统数据": {
+  "en": "System Data",
+  "zh-Hant": "系統資料",
+  "ja": "システムデータ",
+  "ko": "시스템 데이터",
+  "de": "Systemdaten",
+  "fr": "Données système",
+  "es": "Datos del sistema",
+  "pt": "Dados do sistema",
+  "ru": "Системные данные"
+ },
  "系统正在大量压缩内存，可能偶尔会卡一下。可以退出下面暂时不用的应用，或者关掉一些浏览器标签页。": {
   "en": "macOS is compressing a lot of memory, so things may stutter now and then. Quit apps below that you aren’t using, or close some browser tabs.",
   "zh-Hant": "系統正在大量壓縮記憶體，偶爾可能會卡頓。可以結束下方暫時不用的 App，或關閉一些瀏覽器分頁。",
@@ -3475,6 +3915,17 @@
   "pt": "Dados web",
   "ru": "Веб-данные"
  },
+ "能自动选的加起来只有 %@，还差 %@": {
+  "en": "Everything that can be selected automatically adds up to only %@, %@ short",
+  "zh-Hant": "能自動選的加起來只有 %@，還差 %@",
+  "ja": "自動で選べるものは合計 %@ だけで、%@ 足りません",
+  "ko": "자동으로 고를 수 있는 항목은 모두 합쳐 %@이며, %@ 부족합니다",
+  "de": "Alles automatisch Wählbare ergibt nur %@, es fehlen %@",
+  "fr": "Tout ce qui peut être sélectionné automatiquement ne fait que %@, il manque %@",
+  "es": "Todo lo que se puede seleccionar automáticamente suma solo %@; faltan %@",
+  "pt": "Tudo o que pode ser selecionado automaticamente soma só %@; faltam %@",
+  "ru": "Всё, что можно выбрать автоматически, — только %@, не хватает %@"
+ },
  "脚本": {
   "en": "Scripts",
   "zh-Hant": "腳本",
@@ -3486,6 +3937,28 @@
   "pt": "Scripts",
   "ru": "Скрипты"
  },
+ "腾出 %@ GB": {
+  "en": "Free up %@ GB",
+  "zh-Hant": "騰出 %@ GB",
+  "ja": "%@ GB を空ける",
+  "ko": "%@GB 확보",
+  "de": "%@ GB freigeben",
+  "fr": "Libérer %@ Go",
+  "es": "Liberar %@ GB",
+  "pt": "Liberar %@ GB",
+  "ru": "Освободить %@ ГБ"
+ },
+ "腾出空间…": {
+  "en": "Free Up Space…",
+  "zh-Hant": "騰出空間…",
+  "ja": "空き容量を作る…",
+  "ko": "공간 확보…",
+  "de": "Speicher freigeben …",
+  "fr": "Libérer de l’espace…",
+  "es": "Liberar espacio…",
+  "pt": "Liberar espaço…",
+  "ru": "Освободить место…"
+ },
  "苹果自带的和你还装着的同一厂商的应用都已经排除。默认都不勾选，请看清再选。": {
   "en": "Apple’s own apps and developers whose apps you still have installed are excluded. Nothing is selected by default — check carefully before selecting.",
   "zh-Hant": "Apple 內建的 App，以及與你仍安裝的 App 同一開發者的項目都已排除。預設都不勾選，請看清楚再選。",
@@ -3496,6 +3969,28 @@
   "es": "Se excluyen las apps de Apple y las de desarrolladores que aún tienes instaladas. Nada se selecciona por omisión; revísalo bien.",
   "pt": "Apps da Apple e de desenvolvedores que você ainda tem instalados foram excluídos. Nada vem selecionado; confira bem.",
   "ru": "Программы Apple и разработчиков, чьи программы у Вас еще установлены, исключены. По умолчанию ничего не выбрано — проверьте внимательно."
+ },
+ "虚拟机": {
+  "en": "Virtual Machines",
+  "zh-Hant": "虛擬機",
+  "ja": "仮想マシン",
+  "ko": "가상 머신",
+  "de": "Virtuelle Maschinen",
+  "fr": "Machines virtuelles",
+  "es": "Máquinas virtuales",
+  "pt": "Máquinas virtuais",
+  "ru": "Виртуальные машины"
+ },
+ "设备备份 · %@": {
+  "en": "Device backup · %@",
+  "zh-Hant": "裝置備份 · %@",
+  "ja": "デバイスのバックアップ · %@",
+  "ko": "기기 백업 · %@",
+  "de": "Geräte-Backup · %@",
+  "fr": "Sauvegarde d’appareil · %@",
+  "es": "Copia del dispositivo · %@",
+  "pt": "Backup do dispositivo · %@",
+  "ru": "Резервная копия устройства · %@"
  },
  "设置": {
   "en": "Settings",
@@ -3574,6 +4069,17 @@
   "pt": "Esta cópia está em execução. Feche-a primeiro.",
   "ru": "Эта копия запущена. Сначала закройте её."
  },
+ "这个版本的开发工具，删掉后要用时需要重新安装": {
+  "en": "This version of a developer tool; reinstall it if you need it again",
+  "zh-Hant": "這個版本的開發工具，刪掉後要用時需要重新安裝",
+  "ja": "このバージョンの開発ツールです。再び使うときは再インストールが必要です",
+  "ko": "이 버전의 개발 도구입니다. 다시 쓰려면 재설치해야 합니다",
+  "de": "Diese Version eines Entwicklerwerkzeugs; bei Bedarf neu installieren",
+  "fr": "Cette version d’un outil de développement ; réinstallez-la si besoin",
+  "es": "Esta versión de una herramienta de desarrollo; reinstálala si la necesitas",
+  "pt": "Esta versão de uma ferramenta de desenvolvimento; reinstale se precisar",
+  "ru": "Эта версия инструмента разработки; при необходимости установите заново"
+ },
  "这些是你自己下载的文件，默认都不勾选，请看清楚再选。删除的文件会移到废纸篓。": {
   "en": "These are files you downloaded yourself, so none are selected by default — check carefully before selecting. Deleted files go to the Trash.",
   "zh-Hant": "這些是你自己下載的檔案，預設都不勾選，請看清楚再選。刪除的檔案會移到垃圾桶。",
@@ -3595,6 +4101,17 @@
   "es": "Hay otra copia de esta app en este Mac. Ambas usan los archivos de abajo, así que no están seleccionados.",
   "pt": "Há outra cópia deste app neste Mac. As duas usam os arquivos abaixo, por isso eles não estão selecionados.",
   "ru": "На этом Mac есть ещё одна копия приложения. Обе используют файлы ниже, поэтому они не выбраны."
+ },
+ "这台设备的本地备份，删掉后无法恢复": {
+  "en": "This device’s local backup; it cannot be recovered once removed",
+  "zh-Hant": "這台裝置的本機備份，刪掉後無法復原",
+  "ja": "このデバイスのローカルバックアップです。削除すると復元できません",
+  "ko": "이 기기의 로컬 백업입니다. 지우면 복구할 수 없습니다",
+  "de": "Das lokale Backup dieses Geräts; nach dem Löschen nicht wiederherstellbar",
+  "fr": "Sauvegarde locale de cet appareil ; irrécupérable une fois supprimée",
+  "es": "La copia local de este dispositivo; no se puede recuperar tras eliminarla",
+  "pt": "O backup local deste dispositivo; não pode ser recuperado depois de removido",
+  "ru": "Локальная резервная копия устройства; после удаления её не вернуть"
  },
  "这是「%@」启动的后台程序（%@ 个进程）。结束后「%@」里正在用的功能会停止（例如已加载的模型）。可以腾出约 %@。": {
   "en": "This is a background process started by “%@” (%@ processes). Ending it stops features in use in “%@” (such as loaded models). This frees up about %@.",
@@ -3683,6 +4200,17 @@
   "es": "Salir de la app",
   "pt": "Encerrar App",
   "ru": "Завершить программу"
+ },
+ "选一个大小，自动勾选删了代价最小的一组：先选会自动重新生成的，不够再加别的。只勾选，不会马上删除": {
+  "en": "Pick an amount and the set that costs least to remove is selected: first what regenerates on its own, then more if needed. It only selects; nothing is removed yet",
+  "zh-Hant": "選一個大小，自動勾選刪了代價最小的一組：先選會自動重新產生的，不夠再加別的。只勾選，不會馬上刪除",
+  "ja": "容量を選ぶと、削除しても困らないものから自動で選択します。まず自動で再生成されるもの、足りなければ他のものも。選択するだけで、すぐには削除しません",
+  "ko": "크기를 고르면 지워도 부담이 가장 적은 항목을 자동으로 선택합니다. 먼저 자동으로 다시 생기는 것, 부족하면 다른 것도. 선택만 하고 바로 지우지는 않습니다",
+  "de": "Wähle eine Menge, und die Auswahl, deren Löschen am wenigsten kostet, wird markiert: zuerst, was sich selbst neu erzeugt, dann bei Bedarf mehr. Es wird nur ausgewählt, noch nichts gelöscht",
+  "fr": "Choisissez une quantité : l’ensemble le moins coûteux à supprimer est sélectionné, d’abord ce qui se régénère seul, puis davantage si besoin. Rien n’est encore supprimé",
+  "es": "Elige una cantidad y se selecciona lo que menos cuesta eliminar: primero lo que se regenera solo y, si falta, algo más. Solo selecciona; aún no elimina nada",
+  "pt": "Escolha uma quantidade e é selecionado o que menos custa remover: primeiro o que se regenera sozinho e, se faltar, mais. Só seleciona; nada é removido ainda",
+  "ru": "Выберите объём, и будет отмечен набор, удалить который проще всего: сначала то, что восстановится само, затем, если нужно, остальное. Только выбор, ничего не удаляется"
  },
  "选择左边的应用": {
   "en": "Select an App on the Left",
@@ -3804,6 +4332,17 @@
   "es": "Se necesita “Acceso total al disco” para ver y vaciar la Papelera.",
   "pt": "É preciso “Acesso Total ao Disco” para ver e esvaziar o Lixo.",
   "ru": "Чтобы просматривать и очищать Корзину, нужен «Полный доступ к диску»."
+ },
+ "需要时在 Android Studio 里重新下载": {
+  "en": "Download it again in Android Studio when needed",
+  "zh-Hant": "需要時在 Android Studio 裡重新下載",
+  "ja": "必要なら Android Studio で再ダウンロードします",
+  "ko": "필요하면 Android Studio에서 다시 내려받습니다",
+  "de": "Bei Bedarf in Android Studio neu laden",
+  "fr": "Retéléchargez-la dans Android Studio au besoin",
+  "es": "Vuelve a descargarla en Android Studio si la necesitas",
+  "pt": "Baixe de novo no Android Studio quando precisar",
+  "ru": "При необходимости скачайте снова в Android Studio"
  },
  "需要管理员权限": {
   "en": "Requires administrator access",

@@ -187,6 +187,46 @@ final class CleanerStore: ObservableObject {
         states[k]?.items = items.map { var x = $0; x.selected = on; return x }   // 一次赋值, 只重算一次合计
     }
 
+    // MARK: 腾出空间
+
+    /// 「我要腾出 20 GB」: 自动勾选代价最小的一组, 加起来够这么多. 只勾选, 不删除 (还要点清理、确认).
+    /// 先选删了会自动重新生成的 (从大到小), 不够再加项目垃圾和系统数据里要确认的, 最后才是废纸篓.
+    /// 下载和大文件是你自己的文件, 永远不自动选.
+    func selectToFree(_ target: Int64) {
+        let need = CategoryKind.full.filter { !state($0).scanned }
+        if !need.isEmpty {
+            scan(need)
+            show(L("先把所有类别扫描一遍，扫描完再选一次"))
+            return
+        }
+        let auto: [CategoryKind] = CategoryKind.allCases.filter { $0 != .downloads && $0 != .largeFiles && $0 != .trash }
+        var tiers: [[(CategoryKind, CleanItem)]] = [[], [], []]
+        for k in auto {
+            for i in state(k).items where i.note != L("正在运行") && !(i.note ?? "").contains(L("正在运行")) {
+                tiers[i.safe ? 0 : 1].append((k, i))
+            }
+        }
+        tiers[2] = state(.trash).items.map { (.trash, $0) }
+        var picked = Set<String>()
+        var sum: Int64 = 0
+        outer: for t in tiers {
+            for (k, i) in t.sorted(by: { $0.1.size > $1.1.size }) {
+                if sum >= target { break outer }
+                picked.insert(k.rawValue + "|" + i.id)
+                sum += i.size
+            }
+        }
+        for k in CategoryKind.allCases {
+            guard let items = states[k]?.items else { continue }
+            states[k]?.items = items.map { var x = $0; x.selected = picked.contains(k.rawValue + "|" + x.id); return x }
+        }
+        if sum >= target {
+            show(L("已勾选 %@，够腾出 %@。看一眼再点「清理所选」", "\(Scanner.bytes(sum))", "\(Scanner.bytes(target))"))
+        } else {
+            show(L("能自动选的加起来只有 %@，还差 %@", "\(Scanner.bytes(sum))", "\(Scanner.bytes(target - sum))"))
+        }
+    }
+
     // MARK: 清理
 
     /// 是否永久删除: 废纸篓总是永久; 你自己的文件永远只移到废纸篓

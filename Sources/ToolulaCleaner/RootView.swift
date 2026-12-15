@@ -229,6 +229,7 @@ struct SettingsMenu: View {
     @EnvironmentObject var un: UninstallStore
     @AppStorage("appearance") private var appearance = AppAppearance.system.rawValue
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system
+    @State private var lowSpace = LowSpace.enabled
 
     /// 「语言」后面总带上英文 Language, 看不懂当前语言的人也能找到
     var languageTitle: String {
@@ -238,6 +239,7 @@ struct SettingsMenu: View {
     var body: some View {
         Menu {
             Toggle(L("清理时直接删除（不经过废纸篓）"), isOn: $store.deleteDirectly)
+            Toggle(L("硬盘空间不足时提醒"), isOn: Binding(get: { lowSpace }, set: { lowSpace = $0; LowSpace.enabled = $0 }))
             Text(L("下载和大文件永远只移到废纸篓"))
             Divider()
             Picker(L("外观"), selection: Binding(get: { appearance }, set: {

@@ -41,6 +41,24 @@ struct CleanView: View {
                     Label(L("全面扫描"), systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
                 }
                 .disabled(store.isScanning)
+                // 「我要腾出 20 GB」: 自动勾选代价最小的一组
+                Menu {
+                    ForEach([5, 10, 20, 50, 100], id: \.self) { gb in
+                        Button(L("腾出 %@ GB", "\(gb)")) { store.selectToFree(Int64(gb) * 1_000_000_000) }
+                    }
+                } label: {
+                    Label(L("腾出空间…"), systemImage: "gauge.with.dots.needle.33percent").frame(maxWidth: .infinity)
+                }
+                .disabled(store.isScanning)
+                .help(L("选一个大小，自动勾选删了代价最小的一组：先选会自动重新生成的，不够再加别的。只勾选，不会马上删除"))
+                .accessibilityIdentifier("free-up")
+                if store.selectedCount > 0 {
+                    Button { store.requestClean(CategoryKind.allCases) } label: {
+                        Text(L("清理所选 %@", "\(Scanner.bytes(store.selectedTotal))")).frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent).tint(Color.toolula)
+                    .disabled(store.cleaning)
+                }
             }
             .font(.callout)
             .padding(14)

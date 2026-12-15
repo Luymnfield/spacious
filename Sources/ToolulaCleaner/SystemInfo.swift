@@ -10,6 +10,8 @@ struct DiskInfo: Identifiable, Hashable {
     let free: Int64
     let isSystem: Bool
     let isInternal: Bool
+    /// 可清除空间: 系统需要时会自己腾出来的部分 (已经算在 free 里, 不能当成一定能用的空间)
+    var purgeable: Int64 = 0
     var used: Int64 { max(0, total - free) }
     var usedFraction: Double { total > 0 ? Double(used) / Double(total) : 0 }
 }
@@ -184,10 +186,12 @@ final class SystemInfo: ObservableObject {
             // 系统盘用"重要用途可用空间" (包含可清除空间, 和访达显示一致)
             let free = isRoot ? (v.volumeAvailableCapacityForImportantUsage ?? Int64(v.volumeAvailableCapacity ?? 0))
                               : Int64(v.volumeAvailableCapacity ?? 0)
+            let purgeable = isRoot ? max(0, free - Int64(v.volumeAvailableCapacity ?? Int(free))) : 0
             list.append(DiskInfo(id: u.path, name: v.volumeName ?? u.lastPathComponent, total: Int64(total), free: free,
-                                 isSystem: isRoot, isInternal: v.volumeIsInternal ?? isRoot))
+                                 isSystem: isRoot, isInternal: v.volumeIsInternal ?? isRoot, purgeable: purgeable))
         }
         disks = list.sorted { ($0.isSystem ? 0 : 1, $0.name) < ($1.isSystem ? 0 : 1, $1.name) }
+        LowSpace.check(systemDisk)
     }
 }
 
@@ -255,6 +259,11 @@ struct MachineBadge: View {
                     title: d.isSystem ? L("硬盘（%@）", "\(d.name)") : d.name,
                     detail: L("可用 %@ / 共 %@", "\(SystemInfo.size(d.free))", "\(SystemInfo.size(d.total))"),
                     fraction: d.usedFraction)
+                if d.purgeable >= 1_000_000_000 {
+                    Text(L("其中 %@ 是可清除空间：系统需要时会自己腾出来，不一定马上能用", "\(SystemInfo.size(d.purgeable))"))
+                        .font(large ? .caption : .caption2).foregroundStyle(.secondary)
+                        .help(L("可清除空间多半是 iCloud 已经上传过的文件、系统缓存和本地快照。macOS 会在空间不够时自动清掉它们。"))
+                }
             }
         }
         .help(helpText)
