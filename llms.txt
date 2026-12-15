@@ -1,0 +1,28 @@
+# Spacious (ToolulaCleaner)
+
+> Safe, native macOS disk cleaner, app uninstaller, Universal binary slimmer, allowlist-only system maintenance utility, and live system health monitor.
+
+Spacious puts safety first:
+- Destructive CLI subcommands (`clean`, `installer`, `slim`, `optimize`) default to `--dry-run` (non-destructive preview) unless `--yes` is explicitly passed.
+- Passing `--dry-run` always overrides `--yes`.
+- Deleted files and installers are moved to the macOS Trash (undoable via History), never permanently deleted via `rm`.
+- System maintenance (`optimize`) executes only a fixed, audited allowlist of macOS commands and never accepts arbitrary shell scripts.
+
+## CLI Binary
+
+Inside the built app bundle:
+`Spacious.app/Contents/MacOS/ToolulaCleaner` (or `swift run ToolulaCleaner` in development)
+
+## Commands
+
+- `status [--json] [--demo]`: Report disk capacity/free space, memory usage and pressure, live CPU/load/disk I/O/network throughput, and quick-scan reclaimable sizes.
+- `history [--json] [--limit <n>]`: Read recorded clean history and whether each Trash move can still be undone.
+- `clean [--dry-run] [--yes] [--json] [--category <csv>] [--all]`: Scan and optionally Trash safe caches, logs, developer artifacts, and browser caches (`--category` defaults to `appCaches,logs,developer,browser`).
+- `installer [--dry-run] [--yes] [--json] [--older-than <days>] [--all]`: Scan `~/Downloads`, `~/Desktop`, `~/Documents`, and `~/Public` for `.dmg`, `.pkg`, `.mpkg`, `.iso`, `.xip` installers. Execution with `--yes` requires `--older-than <days>` or `--all`.
+- `slim [--dry-run] [--yes] [--json] [--app <query>] [--backup-to-trash]`: Detect Universal `.app` bundles containing non-host architectures (`x86_64` on Apple Silicon or `arm64` on Intel), excluding `/System`, SIP-protected, App Store (`_MASReceipt`), and running apps. Strips foreign slices with `lipo` and applies an ad-hoc signature (`codesign --force --deep -s -`).
+- `optimize [--dry-run] [--yes] [--json] [--task <csv>] [--include-admin]`: Preview or run allowlisted macOS maintenance tasks (`dns`, `launchServices`, `quicklook`, `fonts`, `finderDock`). Tasks requiring administrator privileges are skipped unless `--include-admin` is provided.
+- `--json` / `--report`: Legacy full-scan JSON or text report modes (read-only).
+
+## Documentation & Skills
+
+- [Agent Skill Guide](skills/spacious/SKILL.md): Safe `--dry-run` workflows and rules for AI agents.
