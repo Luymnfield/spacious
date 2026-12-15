@@ -27,6 +27,7 @@ struct RootView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Palette.canvas)
         }
+        .foregroundStyle(Palette.text)
         .tint(Palette.ink)
         .overlay(alignment: .bottom) {
             if let t = store.toast {
