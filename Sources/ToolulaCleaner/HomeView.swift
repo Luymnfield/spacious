@@ -35,7 +35,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(L("概览")).font(.system(size: 28, weight: .semibold))
                 HStack(spacing: 6) {
-                    Circle().fill(store.isScanning ? Palette.brass : Palette.mint).frame(width: 7, height: 7)
+                    Circle().fill(store.isScanning ? Palette.amber : Palette.gold).frame(width: 7, height: 7)
                     Group {
                         if store.isScanning { Text(L("正在扫描 %@…", "\(store.scanningTitle ?? "")")) }
                         else if let d = store.lastScan { Text(L("上次扫描 ")) + Text(d, style: .time) }
@@ -72,25 +72,25 @@ struct HomeView: View {
                         Text(store.anyScanned ? Scanner.bytes(store.safeTotal + store.reviewTotal) : "—")
                             .font(.system(size: 46, weight: .semibold, design: .rounded))
                             .monospacedDigit()
-                            .foregroundStyle(Palette.forest)
+                            .foregroundStyle(Palette.display)
                             .contentTransition(.numericText())
                             .animation(.easeOut, value: store.safeTotal + store.reviewTotal)
                         if store.isScanning { ProgressView().controlSize(.small) }
                         if let g = ScanHistory.shared.weeklyGrowth(), abs(g) >= 500_000_000 {
                             Text(g > 0 ? L("比上周多 %@", Scanner.bytes(g)) : L("比上周少 %@", Scanner.bytes(-g)))
-                                .font(.callout).foregroundStyle(g > 0 ? Palette.brass : Palette.muted)
+                                .font(.callout).foregroundStyle(g > 0 ? Palette.amber : Palette.muted)
                         }
                     }
                 }
                 Spacer()
             }
             HStack(spacing: 12) {
-                TierCard(title: L("放心删"), hint: L("会自己重新生成"), value: store.safeTotal, color: Palette.forest,
+                TierCard(title: L("放心删"), hint: L("会自己重新生成"), value: store.safeTotal, color: Palette.ink,
                          scanned: store.anyScanned, id: "tier-safe") {
                     store.selectSafeOnly()
                     store.show(L("只勾选了会自己重新生成的"))
                 }
-                TierCard(title: L("看一眼再删"), hint: L("删前确认一下"), value: store.reviewTotal, color: Palette.brass,
+                TierCard(title: L("看一眼再删"), hint: L("删前确认一下"), value: store.reviewTotal, color: Palette.amber,
                          scanned: store.anyScanned, id: "tier-review") {
                     store.section = .category(store.biggestReviewKind ?? .systemData)
                 }
@@ -134,7 +134,7 @@ struct HomeView: View {
                          : store.selectedTotal > 0 ? L("清理 %@", Scanner.bytes(store.selectedTotal)) : L("清理所选"))
                         .frame(minWidth: 120)
                 }
-                .buttonStyle(.borderedProminent).tint(Palette.forest).controlSize(.large)
+                .buttonStyle(.borderedProminent).tint(Palette.ink).controlSize(.large)
                 .disabled(store.selectedCount == 0 || store.cleaning || store.isScanning)
                 .accessibilityIdentifier("home-clean")
             }
@@ -226,7 +226,7 @@ struct HomeView: View {
 
     func bullet(_ s: String) -> some View {
         Label { Text(s).font(.callout).foregroundStyle(.secondary) } icon: {
-            Image(systemName: "checkmark.shield").foregroundStyle(Palette.sage)
+            Image(systemName: "checkmark.shield").foregroundStyle(Palette.mist)
         }
     }
 }
@@ -245,7 +245,7 @@ struct HomeCard<Trailing: View>: View {
             HStack(alignment: .center, spacing: 14) {
                 Image(systemName: icon)
                     .font(.system(size: 17, weight: .medium))
-                    .foregroundStyle(Palette.forest)
+                    .foregroundStyle(Palette.ink)
                     .frame(width: 40, height: 40)
                     .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(Palette.tint))
                 VStack(alignment: .leading, spacing: 3) {

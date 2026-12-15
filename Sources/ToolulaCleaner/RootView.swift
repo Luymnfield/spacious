@@ -27,7 +27,7 @@ struct RootView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Palette.canvas)
         }
-        .tint(Palette.forest)
+        .tint(Palette.ink)
         .overlay(alignment: .bottom) {
             if let t = store.toast {
                 HStack(spacing: 12) {
@@ -167,7 +167,7 @@ struct SidebarDisk: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 12) {
                         ZStack {
-                            Circle().stroke(Palette.sage.opacity(0.35), lineWidth: 6)
+                            Circle().stroke(Palette.mist.opacity(0.35), lineWidth: 6)
                             Circle().trim(from: 0, to: d.usedFraction)
                                 .stroke(UsageBar(fraction: d.usedFraction).color, style: StrokeStyle(lineWidth: 6, lineCap: .round))
                                 .rotationEffect(.degrees(-90))
@@ -227,15 +227,15 @@ struct RailButton: View {
                 Image(systemName: icon)
                     .font(.system(size: 14, weight: selected ? .semibold : .regular))
                     .frame(width: 20)
-                    .foregroundStyle(selected ? Palette.forest : Palette.muted)
+                    .foregroundStyle(selected ? Palette.ink : Palette.muted)
                 Text(title).font(.system(size: 13, weight: selected ? .semibold : .regular))
                     .lineLimit(1).minimumScaleFactor(0.7)
-                    .foregroundStyle(selected ? Palette.forest : Color.primary.opacity(0.85))
+                    .foregroundStyle(selected ? Palette.ink : Color.primary.opacity(0.85))
                 Spacer(minLength: 4)
                 if let sub {
                     Text(sub).font(.system(size: 11, weight: .medium)).monospacedDigit()
                         .lineLimit(1)
-                        .foregroundStyle(subColor ?? (selected ? Palette.forest : Palette.muted))
+                        .foregroundStyle(subColor ?? (selected ? Palette.ink : Palette.muted))
                 }
             }
             .padding(.horizontal, 10)

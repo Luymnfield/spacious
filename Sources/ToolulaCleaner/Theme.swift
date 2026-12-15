@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// 森林 Sage 配色: 低饱和的深松绿做主色, 暖白 / 雾绿做底, 黄铜色表示「看一眼再删」.
+/// 墨蓝香槟配色: 深墨蓝做主色, 香槟金点缀, 象牙白 / 暖灰做底; 琥珀色表示「看一眼再删」.
 /// 每个颜色都有白天和夜间两个值, 跟着外观自动切换.
 enum Palette {
     static func adaptive(_ light: UInt32, _ dark: UInt32) -> Color {
@@ -12,35 +12,37 @@ enum Palette {
         })
     }
 
-    /// 主色: 深松绿 (夜间换成亮一些的鼠尾草绿, 保证看得清)
-    static let forest = adaptive(0x1F5444, 0x4FA886)
-    /// 点缀: 薄荷绿 (圆点、进度)
-    static let mint = adaptive(0x4DB38B, 0x6CCBA5)
-    /// 柔和的鼠尾草绿: 次要图形
-    static let sage = adaptive(0x9DBBAA, 0x4E6A5C)
-    /// 窗口内容的底色: 暖白 / 深炭绿
-    static let canvas = adaptive(0xF7F7F3, 0x161917)
-    /// 侧栏: 雾绿
-    static let sidebar = adaptive(0xEDF1EC, 0x1C211E)
+    /// 主色: 深墨蓝 (夜间换成柔和的石板蓝, 按钮上的白字也看得清)
+    static let ink = adaptive(0x1C2436, 0x5F749E)
+    /// 点缀: 香槟金 (圆点、强调)
+    static let gold = adaptive(0xB48C59, 0xD4B485)
+    /// 大数字: 白天墨蓝, 夜间香槟金
+    static let display = adaptive(0x1C2436, 0xD9BC8F)
+    /// 柔和的暖灰: 次要图形
+    static let mist = adaptive(0xC9C1B3, 0x3E434E)
+    /// 窗口内容的底色: 象牙白 / 深墨
+    static let canvas = adaptive(0xF7F4EE, 0x14161B)
+    /// 侧栏: 暖灰
+    static let sidebar = adaptive(0xEEE9E0, 0x1A1D23)
     /// 卡片
-    static let card = adaptive(0xFFFFFF, 0x212724)
+    static let card = adaptive(0xFFFFFF, 0x1F2229)
     /// 卡片悬停
-    static let cardHover = adaptive(0xFBFCFA, 0x262D29)
+    static let cardHover = adaptive(0xFDFBF7, 0x252931)
     /// 细线
-    static let hairline = adaptive(0xE2E7E1, 0x2E3631)
+    static let hairline = adaptive(0xE5DFD4, 0x2C3039)
     /// 选中的淡底色
-    static let tint = adaptive(0xE3EEE7, 0x243B31)
-    /// 黄铜: 「看一眼再删」
-    static let brass = adaptive(0xA8782C, 0xD6A75E)
-    /// 陶土红: 空间紧张、要小心
-    static let clay = adaptive(0xB5573C, 0xE08467)
+    static let tint = adaptive(0xE1E2E8, 0x2A3244)
+    /// 琥珀: 「看一眼再删」
+    static let amber = adaptive(0x9C6A2E, 0xD9A867)
+    /// 赭红: 空间紧张、要小心
+    static let rust = adaptive(0xA4503A, 0xE08A6E)
     /// 次要文字
-    static let muted = adaptive(0x6C7A72, 0x93A199)
+    static let muted = adaptive(0x7C7568, 0x9A968E)
 }
 
 extension Color {
-    /// Toolula 的品牌色 (森林 Sage)
-    static let toolula = Palette.forest
+    /// 品牌色 (墨蓝)
+    static let toolula = Palette.ink
 }
 
 /// 统一的卡片外观: 白底 + 一根细线 + 大圆角
