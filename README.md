@@ -5,7 +5,11 @@ Native SwiftUI, macOS 14 or later, Apple silicon and Intel. Free and open source
 
 **[Download the latest version](../../releases/latest)** · [toolula.com](https://toolula.com/)
 
-![Overview](docs/screenshots/home.png)
+| Light | Dark |
+|---|---|
+| ![Overview](docs/screenshots/home.png) | ![Overview, dark](docs/screenshots/home-dark.png) |
+
+The dark mode is tuned for long sessions: warm graphite surfaces instead of pure black, warm off-white text instead of pure white, and soft champagne accents.
 
 ## At a glance
 
@@ -21,9 +25,10 @@ Native SwiftUI, macOS 14 or later, Apple silicon and Intel. Free and open source
 | **Maintain** | Flush DNS, rebuild "Open With", reset Quick Look and font caches, restart Finder and Dock |
 | **Monitor** | CPU, memory pressure, disk and network I/O, battery, temperature, GPU, mic and camera use, top processes |
 | **Tools** | Keep Awake, Clean Screen, Presentation Mode, Screen Off |
-| **Menu bar** | All of the above at a glance, plus quick actions |
+| **Recover** | Finds files you deleted by mistake in the Trash, the Safety Vault, Spacious's cleanup history and Time Machine, and puts them back |
+| **Menu bar** | All of the above at a glance, plus quick actions. Keeps running after you close the window, using about 18 MB of memory |
 
-Everything you remove goes to the Trash and can be undone from inside the app.
+Everything you remove goes to the Trash and can be undone from inside the app. When Spacious empties the Trash, items are kept in the Safety Vault for 7 more days.
 
 ## Clean
 
@@ -81,6 +86,20 @@ Everything here is read-only. Spacious does not install drivers or change fan sp
 - **Presentation Mode:** hides desktop icons for screen sharing. Files stay where they are.
 - **Screen Off:** turns the display off now. Move the mouse to wake it.
 
+## Recover
+
+![Recover](docs/screenshots/recovery.png)
+
+Files deleted by mistake are usually still somewhere. Recover (⌘0) looks in all of those places at once:
+
+- **Trash:** your Trash and the trashes on external drives. Search by name and put a file back into any folder. Nothing is ever overwritten.
+- **Spacious cleanups:** anything Spacious moved to the Trash goes straight back to where it was.
+- **Safety Vault:** when Spacious empties the Trash, items wait here for 7 days before they are really deleted. On by default. Turn it off in Settings, or empty the vault right away from this page.
+- **Time Machine:** shows your latest backup and local snapshots, and opens Time Machine at the folder the file used to be in.
+- **Other "Recently Deleted":** Photos, Notes, Mail, iCloud Drive, OneDrive, Dropbox and Google Drive keep their own. Spacious links straight to them.
+
+Spacious never reads the raw disk. On Apple silicon Macs every file is encrypted with its own key, so once something is gone from all of these places no app can bring it back.
+
 ## Menu bar
 
 | Light | Dark |
@@ -89,6 +108,8 @@ Everything here is read-only. Spacious does not install drivers or change fan sp
 
 Free space, live system status, battery and temperature, mic and camera indicator, top processes, local AI coding agent usage (Claude Code, Codex, Gemini, Antigravity), and one-click tools. Can be turned off in Settings.
 
+**Stays in the menu bar.** Closing the window, ⌘Q or Quit in the Dock keeps the menu bar logo and card available, with no Dock icon. In the background every refresh stops and only runs while the card is open. After ⌘Q, or 10 minutes after you close the window, Spacious switches to a window-less menu bar process. That process uses about 18 MB of memory and 0% CPU when idle. To quit completely, use **Quit** in the menu bar card, or turn off "Keep in Menu Bar After Closing or Quitting" in Settings.
+
 ## Safety
 
 - Only touches known locations in your home folder. Never system files or protected apps.
@@ -96,6 +117,7 @@ Free space, live system status, battery and temperature, mic and camera indicato
 - Running apps are unchecked automatically.
 - Downloads and large files only ever go to the Trash.
 - Every clean-up and uninstall can be undone. Anything that couldn't be removed is listed with the reason.
+- Emptying the Trash from Spacious keeps everything in the Safety Vault for 7 days first.
 - External commands come from a fixed allowlist. Nothing else runs.
 
 ## Install
@@ -133,11 +155,11 @@ FAST=1 ./build_app.sh       # build/Spacious.app for this Mac's chip
 ./build_app.sh              # universal build
 ./scripts/test.sh           # unit tests (in a temporary fake home) + translation check
 swift scripts/e2e.swift     # clicks through the real app (needs Accessibility permission)
-./scripts/release.sh 1.5.1  # test, build DMG, tag, publish GitHub release, update toolula.com
+./scripts/release.sh 1.6.1  # test, build DMG, tag, publish GitHub release, update toolula.com
 ```
 
 - UI strings are written as `L("<Chinese source>")`. Translations live in `Localization/translations.json`; `Localization/extract.py --check` lists anything missing.
-- Screenshots: `ToolulaCleaner --demo --fake-home <temp dir> --section <page>` shows sample machine info and data instead of yours. Add `--menubar-preview` to open the menu bar popover in a window.
+- Screenshots: `ToolulaCleaner --demo --fake-home <temp dir> --section <page>` shows sample machine info and data instead of yours. Add `--menubar-preview` to open the menu bar popover in a window. `SPACIOUS_APPEARANCE=light|dark` picks the appearance, and `-AppleLocale en_US` the number format.
 - Version number: `VERSION`.
 
 ## License

@@ -88,6 +88,7 @@ struct ToolulaCleanerApp: App {
                         else if arg == "maintenance" { store.section = .maintenance }
                         else if arg == "memory" { store.section = .memory }
                         else if arg == "utilities" { store.section = .utilities }
+                        else if arg == "recovery" { store.section = .recovery }
                         else if arg == "startup" { store.section = .startup }
                         else if arg == "duplicates" { store.section = .duplicates }
                         else if arg == "diskMap" { store.section = .diskMap }
