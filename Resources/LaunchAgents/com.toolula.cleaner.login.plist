@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 登录时启动 (LoginItem.swift): 只启动菜单栏轻量进程, 不打开窗口 -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.toolula.cleaner.login</string>
+  <key>BundleProgram</key><string>Contents/MacOS/ToolulaCleaner</string>
+  <key>ProgramArguments</key><array><string>Contents/MacOS/ToolulaCleaner</string><string>--background</string></array>
+  <key>AssociatedBundleIdentifiers</key><array><string>com.toolula.cleaner</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>LimitLoadToSessionType</key><string>Aqua</string>
+  <key>ProcessType</key><string>Interactive</string>
+</dict></plist>
