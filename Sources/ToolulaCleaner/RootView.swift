@@ -63,6 +63,7 @@ struct RootView: View {
         }
         .sheet(isPresented: $store.showFailures) { FailureSheet() }
         .onAppear {
+            Task.detached(priority: .background) { Vault.purgeExpired() }
             // 产品截图: --demo 时 SPACIOUS_PAGE=uninstall / memory / … 或 category:<类别> 直接打开那一页
             guard Demo.on, let p = ProcessInfo.processInfo.environment["SPACIOUS_PAGE"] else { return }
             switch p {
@@ -331,6 +332,7 @@ struct SettingsMenu: View {
     var body: some View {
         Menu {
             Toggle(L("清理时直接删除（不经过废纸篓）"), isOn: $store.deleteDirectly)
+            Toggle(L("清空废纸篓后保留 7 天（防误删）"), isOn: $store.keepEmptiedTrash)
             Toggle(L("硬盘空间不足时提醒"), isOn: Binding(get: { lowSpace }, set: { lowSpace = $0; LowSpace.enabled = $0 }))
             Toggle(L("记住变化（只存在这台电脑上）"), isOn: Binding(get: { remember }, set: { remember = $0; ScanHistory.shared.enabled = $0 }))
             Toggle(L("每周总结（多占了 2 GB 以上时通知）"), isOn: Binding(get: { summary }, set: { summary = $0; Weekly.summary = $0 }))

@@ -10,6 +10,8 @@ enum Recovery {
             case spacious(record: UUID)
             /// 废纸篓里的 (卷名; nil = 这台 Mac 的废纸篓)
             case trash(volume: String?)
+            /// 防误删保管区里的 (用 Spacious 清空废纸篓时留下的)
+            case vault
         }
         var id: String { path }
         /// 现在在哪 (废纸篓里)
@@ -29,7 +31,7 @@ enum Recovery {
         let fm = FileManager.default
         var out: [Found] = []
         for r in history where !r.undone {
-            for m in r.moves where fm.fileExists(atPath: m.to) {
+            for m in r.moves where fm.fileExists(atPath: m.to) && !Vault.contains(m.to) {
                 out.append(Found(path: m.to, original: m.from, size: 0, date: r.date, source: .spacious(record: r.id)))
             }
         }
@@ -74,9 +76,10 @@ enum Recovery {
 
     /// 全部找一遍, 最近删的在前
     static func scan(history: [CleanRecord]) -> (items: [Found], needsAccess: Bool) {
+        Vault.purgeExpired()
         let mine = fromHistory(history)
         let t = trash(skipping: Set(mine.map(\.path)))
-        let all = sized(mine + t.items).sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
+        let all = sized(mine + t.items + Vault.items()).sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
         return (all, t.needsAccess)
     }
 

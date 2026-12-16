@@ -1682,6 +1682,17 @@
   "ru": "Оставить",
   "zh-Hant": "保留"
  },
+ "保管区 · %@ 天后删除": {
+  "de": "Ablage · in %@ Tagen gelöscht",
+  "en": "Vault · deleted in %@ days",
+  "es": "Depósito · se borra en %@ días",
+  "fr": "Coffre · supprimé dans %@ jours",
+  "ja": "保管庫 · %@ 日後に削除",
+  "ko": "보관함 · %@일 후 삭제",
+  "pt": "Cofre · apagado em %@ dias",
+  "ru": "Хранилище · удаление через %@ дн.",
+  "zh-Hant": "保管區 · %@ 天後刪除"
+ },
  "偏好设置": {
   "de": "Einstellungen",
   "en": "Preferences",
@@ -2154,6 +2165,17 @@
   "pt": "Serão recriados ou baixados de novo na próxima compilação ou instalação. Os arquivos do Xcode guardam versões que você gerou e não vêm selecionados.",
   "ru": "При следующей сборке или установке всё будет создано или загружено заново. Архивы Xcode содержат Ваши сборки и по умолчанию не выбраны.",
   "zh-Hant": "刪除後，下次編譯或安裝時會重新產生、重新下載。Xcode 封存中是你打包過的版本，預設不勾選。"
+ },
+ "删除后无法再找回。": {
+  "de": "Das kann nicht rückgängig gemacht werden.",
+  "en": "This can’t be undone.",
+  "es": "No se puede deshacer.",
+  "fr": "Cette action est irréversible.",
+  "ja": "削除すると元に戻せません。",
+  "ko": "삭제하면 되돌릴 수 없습니다.",
+  "pt": "Não é possível desfazer.",
+  "ru": "Это действие нельзя отменить.",
+  "zh-Hant": "刪除後無法再找回。"
  },
  "删除这个启动项": {
   "de": "Dieses Autostart-Objekt löschen",
@@ -3277,6 +3299,17 @@
   "ru": "Выкл.",
   "zh-Hant": "已關閉"
  },
+ "已关闭：用 Spacious 清空废纸篓会直接永久删除。": {
+  "de": "Aus: Leert Spacious den Papierkorb, wird sofort endgültig gelöscht.",
+  "en": "Off: emptying the Trash with Spacious deletes items permanently right away.",
+  "es": "Desactivado: al vaciar la Papelera con Spacious se borra todo al instante.",
+  "fr": "Désactivé : vider la Corbeille avec Spacious supprime aussitôt définitivement.",
+  "ja": "オフ：Spacious でゴミ箱を空にすると、すぐに完全に削除されます。",
+  "ko": "꺼짐: Spacious로 휴지통을 비우면 즉시 영구 삭제됩니다.",
+  "pt": "Desligado: esvaziar o Lixo com o Spacious apaga tudo na hora.",
+  "ru": "Выключено: очистка Корзины через Spacious сразу удаляет файлы навсегда.",
+  "zh-Hant": "已關閉：用 Spacious 清空垃圾桶會直接永久刪除。"
+ },
  "已删除应用的残留": {
   "de": "Reste gelöschter Apps",
   "en": "Leftovers of Deleted Apps",
@@ -3518,6 +3551,17 @@
   "pt": "%@ itens limpos, %@",
   "ru": "Очищено объектов: %@, %@",
   "zh-Hant": "已清理 %@ 項，%@"
+ },
+ "已清空保管区，腾出 %@": {
+  "de": "Ablage geleert, %@ frei",
+  "en": "Vault emptied, %@ freed",
+  "es": "Depósito vaciado, %@ liberados",
+  "fr": "Coffre vidé, %@ libérés",
+  "ja": "保管庫を空にしました（%@ 解放）",
+  "ko": "보관함을 비웠습니다. %@ 확보",
+  "pt": "Cofre esvaziado, %@ liberados",
+  "ru": "Хранилище очищено, освобождено %@",
+  "zh-Hant": "已清空保管區，騰出 %@"
  },
  "已用 %@": {
   "de": "%@ belegt",
@@ -5147,6 +5191,28 @@
   "ru": "На %@ меньше, чем неделю назад",
   "zh-Hant": "比上週少 %@"
  },
+ "永久删除": {
+  "de": "Endgültig löschen",
+  "en": "Delete Permanently",
+  "es": "Borrar para siempre",
+  "fr": "Supprimer définitivement",
+  "ja": "完全に削除",
+  "ko": "영구 삭제",
+  "pt": "Apagar de vez",
+  "ru": "Удалить навсегда",
+  "zh-Hant": "永久刪除"
+ },
+ "永久删除保管区里的 %@？": {
+  "de": "%@ in der Ablage endgültig löschen?",
+  "en": "Permanently delete %@ in the vault?",
+  "es": "¿Borrar para siempre %@ del depósito?",
+  "fr": "Supprimer définitivement %@ du coffre ?",
+  "ja": "保管庫の %@ を完全に削除しますか？",
+  "ko": "보관함의 %@을(를) 영구 삭제할까요?",
+  "pt": "Apagar de vez %@ do cofre?",
+  "ru": "Удалить навсегда %@ из хранилища?",
+  "zh-Hant": "永久刪除保管區裡的 %@？"
+ },
  "永久删除（无法恢复）：%@": {
   "de": "Endgültig löschen (nicht widerrufbar): %@",
   "en": "Delete permanently (can’t be undone): %@",
@@ -5664,6 +5730,17 @@
   "ru": "Очистить (с безвозвратным удалением)",
   "zh-Hant": "清理（含永久刪除）"
  },
+ "清空后先在保管区留 7 天，期间可以在「找回」里放回，7 天后才真正删除、腾出空间。": {
+  "de": "Geleerte Objekte bleiben 7 Tage in der Sicherheitsablage und lassen sich unter „Wiederherstellen“ zurücklegen. Danach werden sie gelöscht und der Platz wird frei.",
+  "en": "Emptied items stay in the Safety Vault for 7 days and can be put back from Recover. They’re deleted, and the space freed, after 7 days.",
+  "es": "Lo vaciado se queda 7 días en el depósito y puede devolverse desde Recuperar. Después se borra y se libera el espacio.",
+  "fr": "Les éléments vidés restent 7 jours dans le coffre et peuvent être remis via Récupérer. Ils sont ensuite supprimés et l’espace libéré.",
+  "ja": "空にした項目は保管庫に 7 日間残り、その間は「復元」から戻せます。7 日後に完全に削除され、空き容量になります。",
+  "ko": "비운 항목은 보관함에 7일간 남아 있어 ‘복구’에서 되돌릴 수 있습니다. 7일 후 완전히 삭제되어 공간이 확보됩니다.",
+  "pt": "O que for esvaziado fica 7 dias no cofre e pode ser devolvido em Recuperar. Depois é apagado e o espaço é liberado.",
+  "ru": "Очищенные файлы 7 дней лежат в хранилище, их можно вернуть в «Восстановлении». Затем они удаляются, и место освобождается.",
+  "zh-Hant": "清空後先在保管區留 7 天，期間可以在「找回」裡放回，7 天後才真正刪除、騰出空間。"
+ },
  "清空后无法恢复，请确认里面没有还要用的东西。": {
   "de": "Nach dem Entleeren lässt sich nichts wiederherstellen. Bitte sicherstellen, dass nichts mehr benötigt wird.",
   "en": "Emptied items can’t be recovered. Make sure there’s nothing here you still need.",
@@ -5675,6 +5752,17 @@
   "ru": "После очистки восстановить ничего нельзя. Убедитесь, что там нет нужных файлов.",
   "zh-Hant": "清空後無法復原，請確認裡面沒有還要用的東西。"
  },
+ "清空废纸篓后保留 7 天（防误删）": {
+  "de": "Geleerten Papierkorb 7 Tage behalten (Sicherheitsablage)",
+  "en": "Keep Emptied Trash for 7 Days (Safety Vault)",
+  "es": "Conservar la Papelera vaciada 7 días (depósito de seguridad)",
+  "fr": "Garder la Corbeille vidée 7 jours (coffre anti-erreur)",
+  "ja": "空にしたゴミ箱を 7 日間保管（誤削除防止）",
+  "ko": "비운 휴지통을 7일간 보관 (실수 방지)",
+  "pt": "Manter o Lixo esvaziado por 7 dias (cofre de segurança)",
+  "ru": "Хранить очищенную Корзину 7 дней (защита)",
+  "zh-Hant": "清空垃圾桶後保留 7 天（防誤刪）"
+ },
  "清空废纸篓，才会真正腾出空间": {
   "de": "Erst nach dem Entleeren des Papierkorbs wird Platz frei",
   "en": "Space is only freed once the Trash is emptied",
@@ -5685,6 +5773,17 @@
   "pt": "Esvazie o Lixo para liberar espaço de verdade",
   "ru": "Очистите Корзину, чтобы действительно освободить место",
   "zh-Hant": "清空垃圾桶，才會真正釋放空間"
+ },
+ "清空废纸篓：先在保管区留 %@ 天，可以在「找回」里放回；空间 %@ 天后才腾出": {
+  "de": "Papierkorb leeren: %@ Tage in der Sicherheitsablage, zurücklegbar unter „Wiederherstellen“; Platz wird nach %@ Tagen frei",
+  "en": "Empty Trash: kept in the Safety Vault for %@ days and can be put back from Recover; space is freed after %@ days",
+  "es": "Vaciar Papelera: se guarda %@ días en el depósito y puede devolverse desde Recuperar; el espacio se libera tras %@ días",
+  "fr": "Vider la Corbeille : gardé %@ jours dans le coffre, récupérable via Récupérer ; espace libéré après %@ jours",
+  "ja": "ゴミ箱を空にする：保管庫に %@ 日間残り「復元」から戻せます。空き容量になるのは %@ 日後",
+  "ko": "휴지통 비우기: 보관함에 %@일간 남아 ‘복구’에서 되돌릴 수 있으며, 공간은 %@일 후 확보됩니다",
+  "pt": "Esvaziar Lixo: fica %@ dias no cofre e pode ser devolvido em Recuperar; o espaço é liberado após %@ dias",
+  "ru": "Очистка Корзины: %@ дн. в хранилище, можно вернуть в «Восстановлении»; место освободится через %@ дн.",
+  "zh-Hant": "清空垃圾桶：先在保管區留 %@ 天，可以在「找回」裡放回；空間 %@ 天後才騰出"
  },
  "清空所选": {
   "de": "Auswahl löschen",
@@ -5773,6 +5872,17 @@
   "pt": "Versão %@",
   "ru": "Версия %@",
   "zh-Hant": "版本 %@"
+ },
+ "用 Spacious 清空废纸篓时，东西先在这里留 %@ 天，之后才真正删除。现在占用 %@。": {
+  "de": "Leert Spacious den Papierkorb, bleiben Objekte %@ Tage hier, bevor sie endgültig gelöscht werden. Belegt: %@.",
+  "en": "When Spacious empties the Trash, items stay here for %@ days before they’re really deleted. Now using %@.",
+  "es": "Cuando Spacious vacía la Papelera, los elementos se quedan aquí %@ días antes de borrarse del todo. Ocupa %@.",
+  "fr": "Quand Spacious vide la Corbeille, les éléments restent ici %@ jours avant d’être vraiment supprimés. Utilisé : %@.",
+  "ja": "Spacious でゴミ箱を空にすると、項目はここに %@ 日間保管されてから完全に削除されます。現在の使用量 %@。",
+  "ko": "Spacious로 휴지통을 비우면 항목은 %@일 동안 여기에 보관된 뒤 완전히 삭제됩니다. 현재 사용량 %@.",
+  "pt": "Quando o Spacious esvazia o Lixo, os itens ficam aqui %@ dias antes de serem apagados de vez. Ocupando %@.",
+  "ru": "Когда Spacious очищает Корзину, файлы хранятся здесь %@ дн., прежде чем удалиться окончательно. Занято: %@.",
+  "zh-Hant": "用 Spacious 清空垃圾桶時，東西先在這裡留 %@ 天，之後才真正刪除。目前佔用 %@。"
  },
  "用固定的系统命令刷新服务与缓存，解决网络解析慢、预览空白或打开方式重复问题。": {
   "de": "Führt feste Systembefehle aus, um Dienste und Caches zu aktualisieren.",
@@ -6246,6 +6356,17 @@
   "pt": "Desligar agora",
   "ru": "Погасить",
   "zh-Hant": "立即關螢幕"
+ },
+ "立即清空": {
+  "de": "Jetzt leeren",
+  "en": "Empty Now",
+  "es": "Vaciar ahora",
+  "fr": "Vider maintenant",
+  "ja": "今すぐ空にする",
+  "ko": "지금 비우기",
+  "pt": "Esvaziar agora",
+  "ru": "Очистить сейчас",
+  "zh-Hant": "立即清空"
  },
  "系统": {
   "de": "System",
@@ -7423,6 +7544,17 @@
   "pt": "Manter ativo, limpar tela, apresentação e desligar tela com um clique; tudo reversível.",
   "ru": "«Не спать», очистка, презентация и выключение экрана в один клик — всё обратимо.",
   "zh-Hant": "防休眠、擦屏、示範和關螢幕，一鍵完成；全部可以隨時恢復。"
+ },
+ "防误删保管区": {
+  "de": "Sicherheitsablage",
+  "en": "Safety Vault",
+  "es": "Depósito de seguridad",
+  "fr": "Coffre anti-erreur",
+  "ja": "誤削除防止の保管庫",
+  "ko": "실수 삭제 방지 보관함",
+  "pt": "Cofre de segurança",
+  "ru": "Защитное хранилище",
+  "zh-Hant": "防誤刪保管區"
  },
  "随时可以让出来": {
   "de": "Jederzeit freigebbar",

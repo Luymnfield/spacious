@@ -10,6 +10,8 @@ struct RecoveryView: View {
     @State private var query = ""
     @State private var backups = Recovery.Backups()
     @State private var places: [Recovery.Place] = []
+    @State private var vaultSize: Int64 = 0
+    @State private var confirmEmpty = false
 
     var body: some View {
         let shown = Recovery.filter(items, query)
@@ -35,6 +37,7 @@ struct RecoveryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     found(shown)
+                    vaultPanel
                     HStack(alignment: .top, spacing: 20) {
                         backupPanel.frame(maxWidth: .infinity)
                         placesPanel.frame(maxWidth: .infinity)
@@ -93,6 +96,40 @@ struct RecoveryView: View {
                 }
                 .padding(.horizontal, 16).padding(.vertical, 10)
             }
+        }
+    }
+
+    // MARK: 保管区
+
+    var vaultPanel: some View {
+        HStack(spacing: 14) {
+            IconBadge(icon: "archivebox", size: 36)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(L("防误删保管区")).font(.system(size: 13.5, weight: .semibold))
+                Text(store.keepEmptiedTrash
+                     ? L("用 Spacious 清空废纸篓时，东西先在这里留 %@ 天，之后才真正删除。现在占用 %@。", "\(Vault.keepDays)", Scanner.bytes(vaultSize))
+                     : L("已关闭：用 Spacious 清空废纸篓会直接永久删除。"))
+                    .font(.system(size: 12)).foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 12)
+            Toggle("", isOn: $store.keepEmptiedTrash).toggleStyle(.switch).labelsHidden().controlSize(.small).tint(Palette.gold)
+            if vaultSize > 0 {
+                Button(L("立即清空")) { confirmEmpty = true }
+                    .buttonStyle(SecondaryActionButtonStyle(compact: true))
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 14)
+        .card(radius: 16)
+        .confirmationDialog(L("永久删除保管区里的 %@？", Scanner.bytes(vaultSize)), isPresented: $confirmEmpty) {
+            Button(L("永久删除"), role: .destructive) {
+                Task.detached {
+                    let freed = Vault.emptyNow()
+                    await MainActor.run { store.report(L("已清空保管区，腾出 %@", Scanner.bytes(freed))); load() }
+                }
+            }
+        } message: {
+            Text(L("删除后无法再找回。"))
         }
     }
 
@@ -170,10 +207,11 @@ struct RecoveryView: View {
         let history = store.history
         Task.detached(priority: .userInitiated) {
             let r = Recovery.scan(history: history)
+            let vs = FastWalker.size(Vault.root.path)
             let b = Recovery.backups()
             let p = Recovery.places()
             await MainActor.run {
-                items = r.items; needsAccess = r.needsAccess; backups = b; places = p; loading = false
+                items = r.items; needsAccess = r.needsAccess; backups = b; places = p; vaultSize = vs; loading = false
             }
         }
     }
@@ -259,6 +297,9 @@ struct FoundRow: View {
         switch item.source {
         case .spacious: from = L("Spacious 清理") + " · " + (((item.original ?? "") as NSString).deletingLastPathComponent as NSString).abbreviatingWithTildeInPath
         case .trash(let v): from = v.map { L("「%@」的废纸篓", $0) } ?? L("废纸篓")
+        case .vault:
+            let left = max(1, Int(ceil(Vault.expiry(item.date ?? Date()).timeIntervalSinceNow / 86_400)))
+            from = L("保管区 · %@ 天后删除", "\(left)")
         }
         return when.isEmpty ? from : when + " · " + from
     }
