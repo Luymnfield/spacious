@@ -120,6 +120,17 @@
   "ru": "Процессов: %@",
   "zh-Hant": "%@ 個處理程序"
  },
+ "%@ 个，最早 %@": {
+  "de": "%@, ältester %@",
+  "en": "%@, oldest %@",
+  "es": "%@, la más antigua %@",
+  "fr": "%@, le plus ancien %@",
+  "ja": "%@ 個、最古 %@",
+  "ko": "%@개, 가장 오래된 것 %@",
+  "pt": "%@, o mais antigo %@",
+  "ru": "%@, самый ранний %@",
+  "zh-Hant": "%@ 個，最早 %@"
+ },
  "%@ 份": {
   "de": "%@ Kopien",
   "en": "%@ copies",
@@ -802,6 +813,28 @@
   "ru": "Веб-кэш Safari, Chrome, Edge и других браузеров; закладки и пароли не затрагиваются",
   "zh-Hant": "Safari、Chrome、Edge 等瀏覽器的網頁快取，不會動到書籤和密碼"
  },
+ "Spacious 只在这些地方找，不会读取整块硬盘。Apple 芯片 Mac 的硬盘给每个文件单独加密，清空废纸篓后，任何软件都无法再找回。": {
+  "de": "Spacious sucht nur an diesen Orten und liest nie die ganze Festplatte. Auf Macs mit Apple Chip ist jede Datei einzeln verschlüsselt – nach dem Entleeren des Papierkorbs kann keine App sie zurückholen.",
+  "en": "Spacious only looks in these places and never reads the raw disk. On Apple silicon Macs every file is encrypted with its own key, so once the Trash is emptied no app can bring it back.",
+  "es": "Spacious solo busca en estos lugares y nunca lee el disco completo. En los Mac con chip de Apple cada archivo se cifra por separado: al vaciar la Papelera, ninguna app puede recuperarlo.",
+  "fr": "Spacious ne cherche qu’à ces endroits et ne lit jamais le disque brut. Sur les Mac à puce Apple, chaque fichier est chiffré séparément : une fois la Corbeille vidée, aucune app ne peut le récupérer.",
+  "ja": "Spacious はこれらの場所だけを探し、ディスク全体は読み取りません。Apple シリコン搭載 Mac ではファイルごとに個別に暗号化されるため、ゴミ箱を空にした後はどのアプリでも復元できません。",
+  "ko": "Spacious는 이 위치들만 찾으며 디스크 전체를 읽지 않습니다. Apple 실리콘 Mac은 파일마다 따로 암호화하므로 휴지통을 비운 뒤에는 어떤 앱으로도 되살릴 수 없습니다.",
+  "pt": "O Spacious procura apenas nesses locais e nunca lê o disco inteiro. Em Macs com Apple Silicon cada arquivo tem criptografia própria: depois de esvaziar o Lixo, nenhum app consegue recuperá-lo.",
+  "ru": "Spacious ищет только в этих местах и не читает диск целиком. На Mac с чипом Apple каждый файл зашифрован отдельно, поэтому после очистки Корзины никакая программа его не вернет.",
+  "zh-Hant": "Spacious 只在這些地方找，不會讀取整顆硬碟。Apple 晶片 Mac 的硬碟為每個檔案單獨加密，清空垃圾桶後，任何軟體都無法再找回。"
+ },
+ "Spacious 清理": {
+  "de": "Von Spacious bereinigt",
+  "en": "Cleaned by Spacious",
+  "es": "Limpiado por Spacious",
+  "fr": "Nettoyé par Spacious",
+  "ja": "Spacious でクリーンアップ",
+  "ko": "Spacious로 정리",
+  "pt": "Limpo pelo Spacious",
+  "ru": "Очищено Spacious",
+  "zh-Hant": "Spacious 清理"
+ },
  "Swift Package 缓存": {
   "de": "Swift-Package-Cache",
   "en": "Swift Package Cache",
@@ -834,6 +867,17 @@
   "pt": "Simuladores das pré-visualizações do SwiftUI; recriados na próxima pré-visualização",
   "ru": "Симуляторы для превью SwiftUI; создадутся заново при следующем превью",
   "zh-Hant": "SwiftUI 預覽用的模擬器，下次預覽時會重新產生"
+ },
+ "Time Machine 备份": {
+  "de": "Time Machine-Backups",
+  "en": "Time Machine Backups",
+  "es": "Copias de Time Machine",
+  "fr": "Sauvegardes Time Machine",
+  "ja": "Time Machine バックアップ",
+  "ko": "Time Machine 백업",
+  "pt": "Backups do Time Machine",
+  "ru": "Резервные копии Time Machine",
+  "zh-Hant": "時光機備份"
  },
  "Time Machine 本地快照 · %@": {
   "de": "Lokaler Time Machine-Snapshot · %@",
@@ -944,6 +988,17 @@
   "pt": "Cache do Yarn",
   "ru": "Кэш Yarn",
   "zh-Hant": "Yarn 快取"
+ },
+ "iCloud 云盘": {
+  "de": "iCloud Drive",
+  "en": "iCloud Drive",
+  "es": "iCloud Drive",
+  "fr": "iCloud Drive",
+  "ja": "iCloud Drive",
+  "ko": "iCloud Drive",
+  "pt": "iCloud Drive",
+  "ru": "iCloud Drive",
+  "zh-Hant": "iCloud 雲碟"
  },
  "iPhone / iPad 备份": {
   "de": "iPhone-/iPad-Backups",
@@ -1088,6 +1143,17 @@
   "ru": "Программа «%@» открыта. Завершите ее перед удалением.",
   "zh-Hant": "「%@」正在執行，解除安裝前需要先結束。"
  },
+ "「%@」的废纸篓": {
+  "de": "Papierkorb auf „%@“",
+  "en": "Trash on “%@”",
+  "es": "Papelera de “%@”",
+  "fr": "Corbeille de « %@ »",
+  "ja": "「%@」のゴミ箱",
+  "ko": "‘%@’의 휴지통",
+  "pt": "Lixo de “%@”",
+  "ru": "Корзина на «%@»",
+  "zh-Hant": "「%@」的垃圾桶"
+ },
  "「应用数据」「沙盒数据」里可能有你的文档、书签或登录信息。以后还想用这些数据，就取消勾选。": {
   "de": "„App-Daten“ und „Sandbox-Daten“ können Dokumente, Lesezeichen oder Anmeldedaten enthalten. Werden diese Daten später noch gebraucht, die Auswahl aufheben.",
   "en": "“App Data” and “Sandbox Data” may contain your documents, bookmarks or sign-in info. If you might want this data later, deselect them.",
@@ -1109,6 +1175,17 @@
   "pt": "Seus apps já são nativos ou de arquitetura única",
   "ru": "Ваши программы уже содержат только одну архитектуру",
   "zh-Hant": "「應用程式」裡的通用 App 都很精簡，或都只有目前晶片版本"
+ },
+ "「最近删除」文件夹，保留 30 天": {
+  "de": "Ordner „Zuletzt gelöscht“, 30 Tage aufbewahrt",
+  "en": "“Recently Deleted” folder, kept for 30 days",
+  "es": "Carpeta “Eliminadas recientemente”, se conserva 30 días",
+  "fr": "Dossier « Suppressions récentes », conservé 30 jours",
+  "ja": "「最近削除した項目」フォルダ、30 日間保持",
+  "ko": "‘최근 삭제된 항목’ 폴더, 30일 동안 보관",
+  "pt": "Pasta “Apagadas”, mantida por 30 dias",
+  "ru": "Папка «Недавно удаленные», хранится 30 дней",
+  "zh-Hant": "「最近刪除」資料夾，保留 30 天"
  },
  "「记住变化」已关闭，打开后从下次扫描开始记录。": {
   "de": "„Änderungen merken“ ist aus. Einschalten, dann wird ab dem nächsten Scan aufgezeichnet.",
@@ -1605,6 +1682,17 @@
   "ru": "Оставить",
   "zh-Hant": "保留"
  },
+ "保管区 · %@ 天后删除": {
+  "de": "Ablage · in %@ Tagen gelöscht",
+  "en": "Vault · deleted in %@ days",
+  "es": "Depósito · se borra en %@ días",
+  "fr": "Coffre · supprimé dans %@ jours",
+  "ja": "保管庫 · %@ 日後に削除",
+  "ko": "보관함 · %@일 후 삭제",
+  "pt": "Cofre · apagado em %@ dias",
+  "ru": "Хранилище · удаление через %@ дн.",
+  "zh-Hant": "保管區 · %@ 天後刪除"
+ },
  "偏好设置": {
   "de": "Einstellungen",
   "en": "Preferences",
@@ -1836,6 +1924,17 @@
   "ru": "Выключать симуляторы при выключении (быстрее)",
   "zh-Hant": "關機時先關掉模擬器（關機更快）"
  },
+ "关闭窗口或退出后仍在菜单栏运行": {
+  "de": "Nach Schließen oder Beenden in der Menüleiste bleiben",
+  "en": "Keep in Menu Bar After Closing or Quitting",
+  "es": "Seguir en la barra de menús al cerrar o salir",
+  "fr": "Rester dans la barre des menus après fermeture ou fin",
+  "ja": "ウインドウを閉じても終了してもメニューバーに残す",
+  "ko": "창을 닫거나 종료해도 메뉴 막대에 유지",
+  "pt": "Manter na barra de menus ao fechar ou encerrar",
+  "ru": "Оставаться в строке меню после закрытия или выхода",
+  "zh-Hant": "關閉視窗或結束後仍在選單列執行"
+ },
  "其中 %@ 是可清除空间：系统需要时会自己腾出来，不一定马上能用": {
   "de": "Davon sind %@ löschbar: macOS gibt den Platz bei Bedarf frei, er ist also nicht sofort nutzbar",
   "en": "%@ of it is purgeable: macOS frees it when needed, so it may not be usable right away",
@@ -1857,6 +1956,17 @@
   "pt": "Mais %@",
   "ru": "Ещё %@",
   "zh-Hant": "其他 %@ 項"
+ },
+ "其他「最近删除」": {
+  "de": "Weitere „Zuletzt gelöscht“",
+  "en": "Other “Recently Deleted”",
+  "es": "Otros “Eliminado recientemente”",
+  "fr": "Autres « Suppressions récentes »",
+  "ja": "その他の「最近削除した項目」",
+  "ko": "기타 ‘최근 삭제된 항목’",
+  "pt": "Outros “Apagados recentemente”",
+  "ru": "Другие «Недавно удаленные»",
+  "zh-Hant": "其他「最近刪除」"
  },
  "其他项目已经处理好了。下面这些被跳过了，原因写在每一项下面。": {
   "de": "Alles andere wurde erledigt. Die folgenden Objekte wurden übersprungen – der Grund steht jeweils darunter.",
@@ -2066,6 +2176,17 @@
   "pt": "Serão recriados ou baixados de novo na próxima compilação ou instalação. Os arquivos do Xcode guardam versões que você gerou e não vêm selecionados.",
   "ru": "При следующей сборке или установке всё будет создано или загружено заново. Архивы Xcode содержат Ваши сборки и по умолчанию не выбраны.",
   "zh-Hant": "刪除後，下次編譯或安裝時會重新產生、重新下載。Xcode 封存中是你打包過的版本，預設不勾選。"
+ },
+ "删除后无法再找回。": {
+  "de": "Das kann nicht rückgängig gemacht werden.",
+  "en": "This can’t be undone.",
+  "es": "No se puede deshacer.",
+  "fr": "Cette action est irréversible.",
+  "ja": "削除すると元に戻せません。",
+  "ko": "삭제하면 되돌릴 수 없습니다.",
+  "pt": "Não é possível desfazer.",
+  "ru": "Это действие нельзя отменить.",
+  "zh-Hant": "刪除後無法再找回。"
  },
  "删除这个启动项": {
   "de": "Dieses Autostart-Objekt löschen",
@@ -2341,6 +2462,17 @@
   "pt": "Ativar",
   "ru": "Включить",
   "zh-Hant": "前往開啟"
+ },
+ "去授权": {
+  "de": "Zugriff erlauben",
+  "en": "Grant Access",
+  "es": "Conceder acceso",
+  "fr": "Autoriser",
+  "ja": "許可する",
+  "ko": "권한 부여",
+  "pt": "Conceder acesso",
+  "ru": "Разрешить",
+  "zh-Hant": "去授權"
  },
  "去掉用不到的架构，只留当前芯片版本": {
   "de": "Unbenutzte Architekturen entfernen und nur die native Version behalten",
@@ -2804,6 +2936,28 @@
   "ru": "Показать в Finder",
   "zh-Hant": "在 Finder 中顯示"
  },
+ "备份盘没有连接": {
+  "de": "Backup-Volume nicht verbunden",
+  "en": "Backup disk not connected",
+  "es": "Disco de copia no conectado",
+  "fr": "Disque de sauvegarde non connecté",
+  "ja": "バックアップディスク未接続",
+  "ko": "백업 디스크가 연결되지 않음",
+  "pt": "Disco de backup não conectado",
+  "ru": "Диск резервных копий не подключен",
+  "zh-Hant": "備份磁碟未連接"
+ },
+ "备忘录": {
+  "de": "Notizen",
+  "en": "Notes",
+  "es": "Notas",
+  "fr": "Notes",
+  "ja": "メモ",
+  "ko": "메모",
+  "pt": "Notas",
+  "ru": "Заметки",
+  "zh-Hant": "備忘錄"
+ },
  "外观": {
   "de": "Erscheinungsbild",
   "en": "Appearance",
@@ -2869,6 +3023,17 @@
   "pt": "OK",
   "ru": "ОК",
   "zh-Hant": "好"
+ },
+ "如果文件是很早以前删的，可以在下面的 Time Machine 备份里找。": {
+  "de": "Wurde die Datei vor längerer Zeit gelöscht, sieh in den Time Machine-Backups unten nach.",
+  "en": "If you deleted the file long ago, look in the Time Machine backups below.",
+  "es": "Si borraste el archivo hace tiempo, búscalo en las copias de Time Machine de abajo.",
+  "fr": "Si le fichier a été supprimé il y a longtemps, cherchez dans les sauvegardes Time Machine ci-dessous.",
+  "ja": "ずっと前に削除したファイルなら、下の Time Machine バックアップを探してください。",
+  "ko": "오래전에 삭제한 파일이라면 아래 Time Machine 백업에서 찾아보세요.",
+  "pt": "Se o arquivo foi apagado há muito tempo, procure nos backups do Time Machine abaixo.",
+  "ru": "Если файл удален давно, поищите его в резервных копиях Time Machine ниже.",
+  "zh-Hant": "如果檔案是很久以前刪的，可以在下面的時光機備份裡找。"
  },
  "它要运行的程序已经不存在了。启动项文件会移到废纸篓，需要时可以放回去。": {
   "de": "Das Programm, das gestartet werden soll, existiert nicht mehr. Die Autostart-Datei wird in den Papierkorb gelegt und kann bei Bedarf zurückgelegt werden.",
@@ -3145,6 +3310,17 @@
   "ru": "Выкл.",
   "zh-Hant": "已關閉"
  },
+ "已关闭：用 Spacious 清空废纸篓会直接永久删除。": {
+  "de": "Aus: Leert Spacious den Papierkorb, wird sofort endgültig gelöscht.",
+  "en": "Off: emptying the Trash with Spacious deletes items permanently right away.",
+  "es": "Desactivado: al vaciar la Papelera con Spacious se borra todo al instante.",
+  "fr": "Désactivé : vider la Corbeille avec Spacious supprime aussitôt définitivement.",
+  "ja": "オフ：Spacious でゴミ箱を空にすると、すぐに完全に削除されます。",
+  "ko": "꺼짐: Spacious로 휴지통을 비우면 즉시 영구 삭제됩니다.",
+  "pt": "Desligado: esvaziar o Lixo com o Spacious apaga tudo na hora.",
+  "ru": "Выключено: очистка Корзины через Spacious сразу удаляет файлы навсегда.",
+  "zh-Hant": "已關閉：用 Spacious 清空垃圾桶會直接永久刪除。"
+ },
  "已删除应用的残留": {
   "de": "Reste gelöschter Apps",
   "en": "Leftovers of Deleted Apps",
@@ -3343,6 +3519,28 @@
   "ru": "Возвращено объектов: %@",
   "zh-Hant": "已放回 %@ 項"
  },
+ "已放回原处：%@": {
+  "de": "Zurückgelegt: %@",
+  "en": "Put back: %@",
+  "es": "Devuelto a su sitio: %@",
+  "fr": "Remis en place : %@",
+  "ja": "元に戻しました：%@",
+  "ko": "원래 위치로 되돌림: %@",
+  "pt": "Devolvido ao local: %@",
+  "ru": "Возвращено на место: %@",
+  "zh-Hant": "已放回原處：%@"
+ },
+ "已放回：%@": {
+  "de": "Wiederhergestellt: %@",
+  "en": "Recovered: %@",
+  "es": "Recuperado: %@",
+  "fr": "Récupéré : %@",
+  "ja": "復元しました：%@",
+  "ko": "복구함: %@",
+  "pt": "Recuperado: %@",
+  "ru": "Восстановлено: %@",
+  "zh-Hant": "已放回：%@"
+ },
  "已清理 %@ 个残留文件，%@ 移到了废纸篓": {
   "de": "%@ zurückgebliebene Dateien bereinigt, %@ in den Papierkorb gelegt",
   "en": "Cleaned up %@ leftover files and moved %@ to the Trash",
@@ -3364,6 +3562,17 @@
   "pt": "%@ itens limpos, %@",
   "ru": "Очищено объектов: %@, %@",
   "zh-Hant": "已清理 %@ 項，%@"
+ },
+ "已清空保管区，腾出 %@": {
+  "de": "Ablage geleert, %@ frei",
+  "en": "Vault emptied, %@ freed",
+  "es": "Depósito vaciado, %@ liberados",
+  "fr": "Coffre vidé, %@ libérés",
+  "ja": "保管庫を空にしました（%@ 解放）",
+  "ko": "보관함을 비웠습니다. %@ 확보",
+  "pt": "Cofre esvaziado, %@ liberados",
+  "ru": "Хранилище очищено, освобождено %@",
+  "zh-Hant": "已清空保管區，騰出 %@"
  },
  "已用 %@": {
   "de": "%@ belegt",
@@ -3662,6 +3871,17 @@
   "ru": "Корзина",
   "zh-Hant": "垃圾桶"
  },
+ "废纸篓是空的": {
+  "de": "Der Papierkorb ist leer",
+  "en": "The Trash is empty",
+  "es": "La Papelera está vacía",
+  "fr": "La Corbeille est vide",
+  "ja": "ゴミ箱は空です",
+  "ko": "휴지통이 비어 있습니다",
+  "pt": "O Lixo está vazio",
+  "ru": "Корзина пуста",
+  "zh-Hant": "垃圾桶是空的"
+ },
  "开发工具": {
   "de": "Entwicklerwerkzeuge",
   "en": "Developer Tools",
@@ -3926,17 +4146,6 @@
   "ru": "Открыть настройки «Объекты входа»…",
   "zh-Hant": "打開「登入項目」設定…"
  },
- "打开查看": {
-  "de": "Zum Anzeigen öffnen",
-  "en": "Open to see",
-  "es": "Abrir para ver",
-  "fr": "Ouvrir pour afficher",
-  "ja": "開いて確認",
-  "ko": "열어서 보기",
-  "pt": "Abrir para ver",
-  "ru": "Открыть",
-  "zh-Hant": "打開查看"
- },
  "扫描中": {
   "de": "Scannen …",
   "en": "Scanning…",
@@ -3959,6 +4168,17 @@
   "ru": "Поиск больших файлов в Вашей папке пользователя",
   "zh-Hant": "找出個人資料夾中佔空間的大型檔案"
  },
+ "找回": {
+  "de": "Wiederherstellen",
+  "en": "Recover",
+  "es": "Recuperar",
+  "fr": "Récupérer",
+  "ja": "復元",
+  "ko": "복구",
+  "pt": "Recuperar",
+  "ru": "Восстановление",
+  "zh-Hant": "找回"
+ },
  "把 %@ 份多余的应用移到废纸篓？": {
   "de": "%@ überzählige App-Kopien in den Papierkorb legen?",
   "en": "Move %@ extra app copies to the Trash?",
@@ -3969,6 +4189,17 @@
   "pt": "Mover %@ cópias extras de apps para o lixo?",
   "ru": "Переместить лишние копии приложений (%@) в корзину?",
   "zh-Hant": "把 %@ 份多餘的應用程式移到垃圾桶？"
+ },
+ "把「%@」放到哪个文件夹？": {
+  "de": "In welchen Ordner soll „%@“?",
+  "en": "Which folder should “%@” go to?",
+  "es": "¿En qué carpeta pongo “%@”?",
+  "fr": "Dans quel dossier placer « %@ » ?",
+  "ja": "「%@」をどのフォルダに置きますか？",
+  "ko": "‘%@’을(를) 어느 폴더에 둘까요?",
+  "pt": "Em qual pasta colocar “%@”?",
+  "ru": "В какую папку поместить «%@»?",
+  "zh-Hant": "要把「%@」放到哪個資料夾？"
  },
  "把「%@」移到废纸篓？": {
   "de": "„%@“ in den Papierkorb legen?",
@@ -4069,6 +4300,17 @@
   "ru": "По размеру",
   "zh-Hant": "依大小"
  },
+ "按文件名搜索": {
+  "de": "Nach Dateiname suchen",
+  "en": "Search by file name",
+  "es": "Buscar por nombre",
+  "fr": "Rechercher par nom",
+  "ja": "ファイル名で検索",
+  "ko": "파일 이름으로 검색",
+  "pt": "Buscar por nome",
+  "ru": "Поиск по имени файла",
+  "zh-Hant": "按檔名搜尋"
+ },
  "按最近使用": {
   "de": "Nach letzter Nutzung",
   "en": "By Last Used",
@@ -4079,6 +4321,17 @@
   "pt": "Por Uso Recente",
   "ru": "По последнему использованию",
   "zh-Hant": "依最近使用"
+ },
+ "换个关键词，或者在下面的 Time Machine 备份里找。": {
+  "de": "Versuche ein anderes Wort oder sieh in den Time Machine-Backups unten nach.",
+  "en": "Try another word, or look in the Time Machine backups below.",
+  "es": "Prueba otra palabra o busca en las copias de Time Machine de abajo.",
+  "fr": "Essayez un autre mot ou cherchez dans les sauvegardes Time Machine ci-dessous.",
+  "ja": "別のキーワードを試すか、下の Time Machine バックアップを探してください。",
+  "ko": "다른 검색어를 쓰거나 아래 Time Machine 백업에서 찾아보세요.",
+  "pt": "Tente outra palavra ou procure nos backups do Time Machine abaixo.",
+  "ru": "Попробуйте другое слово или поищите в резервных копиях Time Machine ниже.",
+  "zh-Hant": "換個關鍵字，或在下面的時光機備份裡找。"
  },
  "授权并运行": {
   "de": "Autorisieren & Ausführen",
@@ -4179,6 +4432,39 @@
   "ru": "Свернуть",
   "zh-Hant": "收起"
  },
+ "放到这里": {
+  "de": "Hierhin legen",
+  "en": "Put Here",
+  "es": "Poner aquí",
+  "fr": "Placer ici",
+  "ja": "ここに置く",
+  "ko": "여기에 놓기",
+  "pt": "Colocar aqui",
+  "ru": "Поместить сюда",
+  "zh-Hant": "放到這裡"
+ },
+ "放回…": {
+  "de": "Zurücklegen …",
+  "en": "Put Back…",
+  "es": "Devolver…",
+  "fr": "Remettre…",
+  "ja": "戻す…",
+  "ko": "되돌리기…",
+  "pt": "Devolver…",
+  "ru": "Вернуть…",
+  "zh-Hant": "放回…"
+ },
+ "放回原处": {
+  "de": "Zurücklegen",
+  "en": "Put Back",
+  "es": "Devolver a su sitio",
+  "fr": "Remettre en place",
+  "ja": "元に戻す",
+  "ko": "원래 위치로",
+  "pt": "Devolver ao local",
+  "ru": "Вернуть на место",
+  "zh-Hant": "放回原處"
+ },
  "放心删": {
   "de": "Sicher zu löschen",
   "en": "Safe to remove",
@@ -4266,6 +4552,17 @@
   "pt": "Cache de arquivos",
   "ru": "Кэш файлов",
   "zh-Hant": "檔案快取"
+ },
+ "文件被删掉或改坏了：先在访达里打开它原来所在的文件夹，再进入时间机器，往回翻到还在的那一刻，点「恢复」。": {
+  "de": "Wurde eine Datei gelöscht oder beschädigt: Öffne ihren Ordner im Finder, starte Time Machine, geh zu einem Zeitpunkt zurück, an dem sie noch intakt war, und klicke auf „Wiederherstellen“.",
+  "en": "If a file was deleted or damaged, open its folder in Finder, enter Time Machine, go back to a moment when it was still fine and click Restore.",
+  "es": "Si un archivo se borró o dañó, abre su carpeta en el Finder, entra en Time Machine, vuelve a un momento en que estaba bien y haz clic en Restaurar.",
+  "fr": "Fichier supprimé ou abîmé ? Ouvrez son dossier dans le Finder, entrez dans Time Machine, revenez à un moment où il était intact et cliquez sur Restaurer.",
+  "ja": "ファイルを削除したり壊したりした場合は、Finder で元のフォルダを開いてから Time Machine に入り、ファイルが無事だった時点まで戻って「復元」をクリックします。",
+  "ko": "파일을 삭제했거나 망가뜨렸다면 Finder에서 원래 폴더를 연 다음 Time Machine에 들어가 파일이 멀쩡했던 시점으로 돌아가 ‘복원’을 클릭하세요.",
+  "pt": "Se um arquivo foi apagado ou danificado, abra a pasta dele no Finder, entre no Time Machine, volte a um momento em que estava bom e clique em Restaurar.",
+  "ru": "Если файл удален или испорчен, откройте его папку в Finder, войдите в Time Machine, вернитесь к моменту, когда файл был цел, и нажмите «Восстановить».",
+  "zh-Hant": "檔案被刪掉或改壞了：先在 Finder 裡打開它原來所在的資料夾，再進入時光機，往回翻到還在的那一刻，按「回復」。"
  },
  "新出现": {
   "de": "Neu",
@@ -4388,6 +4685,28 @@
   "ru": "«Используется» за последние 3 минуты",
   "zh-Hant": "最近 3 分鐘的「已使用」"
  },
+ "最近一次备份": {
+  "de": "Letztes Backup",
+  "en": "Latest backup",
+  "es": "Última copia",
+  "fr": "Dernière sauvegarde",
+  "ja": "最新のバックアップ",
+  "ko": "최근 백업",
+  "pt": "Último backup",
+  "ru": "Последняя копия",
+  "zh-Hant": "最近一次備份"
+ },
+ "最近删除的文件": {
+  "de": "Zuletzt gelöschte Dateien",
+  "en": "Recently deleted files",
+  "es": "Archivos eliminados recientemente",
+  "fr": "Fichiers supprimés récemment",
+  "ja": "最近削除したファイル",
+  "ko": "최근 삭제된 파일",
+  "pt": "Arquivos apagados recentemente",
+  "ru": "Недавно удаленные файлы",
+  "zh-Hant": "最近刪除的檔案"
+ },
  "最近在用": {
   "de": "Zuletzt benutzt",
   "en": "Recently used",
@@ -4442,6 +4761,17 @@
   "pt": "+%@ esta semana",
   "ru": "+%@ за неделю",
   "zh-Hant": "本週 +%@"
+ },
+ "本机快照": {
+  "de": "Lokale Snapshots",
+  "en": "Local snapshots",
+  "es": "Instantáneas locales",
+  "fr": "Instantanés locaux",
+  "ja": "ローカルスナップショット",
+  "ko": "로컬 스냅샷",
+  "pt": "Snapshots locais",
+  "ru": "Локальные снимки",
+  "zh-Hant": "本機快照"
  },
  "查找重复文件": {
   "de": "Doppelte Dateien finden",
@@ -4784,6 +5114,17 @@
   "ru": "По умолчанию остаётся одна копия: сначала запущенная, затем из «Программ», затем самая новая версия.",
   "zh-Hant": "每個應用程式預設留下一份：正在執行的、「應用程式」裡的、版本最新的優先。"
  },
+ "每个账户的「废纸篓」邮箱": {
+  "de": "Das Postfach „Papierkorb“ jedes Accounts",
+  "en": "The Trash mailbox of each account",
+  "es": "El buzón “Papelera” de cada cuenta",
+  "fr": "La boîte « Corbeille » de chaque compte",
+  "ja": "各アカウントの「ゴミ箱」メールボックス",
+  "ko": "각 계정의 ‘휴지통’ 메일상자",
+  "pt": "A caixa “Lixo” de cada conta",
+  "ru": "Ящик «Корзина» каждой учетной записи",
+  "zh-Hant": "每個帳號的「垃圾桶」信箱"
+ },
  "每周总结（多占了 2 GB 以上时通知）": {
   "de": "Wochenübersicht (bei über 2 GB Zuwachs)",
   "en": "Weekly Summary (notify when 2 GB+ grew)",
@@ -4861,6 +5202,28 @@
   "ru": "На %@ меньше, чем неделю назад",
   "zh-Hant": "比上週少 %@"
  },
+ "永久删除": {
+  "de": "Endgültig löschen",
+  "en": "Delete Permanently",
+  "es": "Borrar para siempre",
+  "fr": "Supprimer définitivement",
+  "ja": "完全に削除",
+  "ko": "영구 삭제",
+  "pt": "Apagar de vez",
+  "ru": "Удалить навсегда",
+  "zh-Hant": "永久刪除"
+ },
+ "永久删除保管区里的 %@？": {
+  "de": "%@ in der Ablage endgültig löschen?",
+  "en": "Permanently delete %@ in the vault?",
+  "es": "¿Borrar para siempre %@ del depósito?",
+  "fr": "Supprimer définitivement %@ du coffre ?",
+  "ja": "保管庫の %@ を完全に削除しますか？",
+  "ko": "보관함의 %@을(를) 영구 삭제할까요?",
+  "pt": "Apagar de vez %@ do cofre?",
+  "ru": "Удалить навсегда %@ из хранилища?",
+  "zh-Hant": "永久刪除保管區裡的 %@？"
+ },
  "永久删除（无法恢复）：%@": {
   "de": "Endgültig löschen (nicht widerrufbar): %@",
   "en": "Delete permanently (can’t be undone): %@",
@@ -4882,6 +5245,17 @@
   "pt": "Dados do sandbox",
   "ru": "Данные песочницы",
   "zh-Hant": "沙盒資料"
+ },
+ "没有": {
+  "de": "Keine",
+  "en": "None",
+  "es": "Ninguna",
+  "fr": "Aucun",
+  "ja": "なし",
+  "ko": "없음",
+  "pt": "Nenhum",
+  "ru": "Нет",
+  "zh-Hant": "沒有"
  },
  "没有使用记录": {
   "de": "Keine Nutzungsdaten",
@@ -4937,6 +5311,17 @@
   "pt": "Imagens que nenhum contêiner usa; baixadas ou construídas de novo quando preciso",
   "ru": "Образы, которые не использует ни один контейнер; при необходимости скачаются или соберутся снова",
   "zh-Hant": "沒有容器在用的映像，要用時會重新下載或建置"
+ },
+ "没有找到「%@」": {
+  "de": "Keine Treffer für „%@“",
+  "en": "No results for “%@”",
+  "es": "Sin resultados para “%@”",
+  "fr": "Aucun résultat pour « %@ »",
+  "ja": "「%@」は見つかりません",
+  "ko": "‘%@’을(를) 찾을 수 없습니다",
+  "pt": "Nenhum resultado para “%@”",
+  "ru": "Ничего не найдено по запросу «%@»",
+  "zh-Hant": "沒有找到「%@」"
  },
  "没有找到它在资源库里留下的文件": {
   "de": "Keine zurückgebliebenen Dateien im Ordner „Library“ gefunden",
@@ -5124,6 +5509,17 @@
   "pt": "Não foi possível ativar Manter ativo",
   "ru": "Не удалось включить «Не спать»",
   "zh-Hant": "未能開啟防休眠"
+ },
+ "没能放回": {
+  "de": "Konnte nicht zurückgelegt werden",
+  "en": "Couldn’t put it back",
+  "es": "No se pudo devolver",
+  "fr": "Impossible de le remettre",
+  "ja": "元に戻せませんでした",
+  "ko": "되돌리지 못했습니다",
+  "pt": "Não foi possível devolver",
+  "ru": "Не удалось вернуть",
+  "zh-Hant": "沒能放回"
  },
  "没能更改「%@」": {
   "de": "„%@“ konnte nicht geändert werden",
@@ -5345,6 +5741,17 @@
   "ru": "Очистить (с безвозвратным удалением)",
   "zh-Hant": "清理（含永久刪除）"
  },
+ "清空后先在保管区留 7 天，期间可以在「找回」里放回，7 天后才真正删除、腾出空间。": {
+  "de": "Geleerte Objekte bleiben 7 Tage in der Sicherheitsablage und lassen sich unter „Wiederherstellen“ zurücklegen. Danach werden sie gelöscht und der Platz wird frei.",
+  "en": "Emptied items stay in the Safety Vault for 7 days and can be put back from Recover. They’re deleted, and the space freed, after 7 days.",
+  "es": "Lo vaciado se queda 7 días en el depósito y puede devolverse desde Recuperar. Después se borra y se libera el espacio.",
+  "fr": "Les éléments vidés restent 7 jours dans le coffre et peuvent être remis via Récupérer. Ils sont ensuite supprimés et l’espace libéré.",
+  "ja": "空にした項目は保管庫に 7 日間残り、その間は「復元」から戻せます。7 日後に完全に削除され、空き容量になります。",
+  "ko": "비운 항목은 보관함에 7일간 남아 있어 ‘복구’에서 되돌릴 수 있습니다. 7일 후 완전히 삭제되어 공간이 확보됩니다.",
+  "pt": "O que for esvaziado fica 7 dias no cofre e pode ser devolvido em Recuperar. Depois é apagado e o espaço é liberado.",
+  "ru": "Очищенные файлы 7 дней лежат в хранилище, их можно вернуть в «Восстановлении». Затем они удаляются, и место освобождается.",
+  "zh-Hant": "清空後先在保管區留 7 天，期間可以在「找回」裡放回，7 天後才真正刪除、騰出空間。"
+ },
  "清空后无法恢复，请确认里面没有还要用的东西。": {
   "de": "Nach dem Entleeren lässt sich nichts wiederherstellen. Bitte sicherstellen, dass nichts mehr benötigt wird.",
   "en": "Emptied items can’t be recovered. Make sure there’s nothing here you still need.",
@@ -5356,6 +5763,17 @@
   "ru": "После очистки восстановить ничего нельзя. Убедитесь, что там нет нужных файлов.",
   "zh-Hant": "清空後無法復原，請確認裡面沒有還要用的東西。"
  },
+ "清空废纸篓后保留 7 天（防误删）": {
+  "de": "Geleerten Papierkorb 7 Tage behalten (Sicherheitsablage)",
+  "en": "Keep Emptied Trash for 7 Days (Safety Vault)",
+  "es": "Conservar la Papelera vaciada 7 días (depósito de seguridad)",
+  "fr": "Garder la Corbeille vidée 7 jours (coffre anti-erreur)",
+  "ja": "空にしたゴミ箱を 7 日間保管（誤削除防止）",
+  "ko": "비운 휴지통을 7일간 보관 (실수 방지)",
+  "pt": "Manter o Lixo esvaziado por 7 dias (cofre de segurança)",
+  "ru": "Хранить очищенную Корзину 7 дней (защита)",
+  "zh-Hant": "清空垃圾桶後保留 7 天（防誤刪）"
+ },
  "清空废纸篓，才会真正腾出空间": {
   "de": "Erst nach dem Entleeren des Papierkorbs wird Platz frei",
   "en": "Space is only freed once the Trash is emptied",
@@ -5366,6 +5784,17 @@
   "pt": "Esvazie o Lixo para liberar espaço de verdade",
   "ru": "Очистите Корзину, чтобы действительно освободить место",
   "zh-Hant": "清空垃圾桶，才會真正釋放空間"
+ },
+ "清空废纸篓：先在保管区留 %@ 天，可以在「找回」里放回；空间 %@ 天后才腾出": {
+  "de": "Papierkorb leeren: %@ Tage in der Sicherheitsablage, zurücklegbar unter „Wiederherstellen“; Platz wird nach %@ Tagen frei",
+  "en": "Empty Trash: kept in the Safety Vault for %@ days and can be put back from Recover; space is freed after %@ days",
+  "es": "Vaciar Papelera: se guarda %@ días en el depósito y puede devolverse desde Recuperar; el espacio se libera tras %@ días",
+  "fr": "Vider la Corbeille : gardé %@ jours dans le coffre, récupérable via Récupérer ; espace libéré après %@ jours",
+  "ja": "ゴミ箱を空にする：保管庫に %@ 日間残り「復元」から戻せます。空き容量になるのは %@ 日後",
+  "ko": "휴지통 비우기: 보관함에 %@일간 남아 ‘복구’에서 되돌릴 수 있으며, 공간은 %@일 후 확보됩니다",
+  "pt": "Esvaziar Lixo: fica %@ dias no cofre e pode ser devolvido em Recuperar; o espaço é liberado após %@ dias",
+  "ru": "Очистка Корзины: %@ дн. в хранилище, можно вернуть в «Восстановлении»; место освободится через %@ дн.",
+  "zh-Hant": "清空垃圾桶：先在保管區留 %@ 天，可以在「找回」裡放回；空間 %@ 天後才騰出"
  },
  "清空所选": {
   "de": "Auswahl löschen",
@@ -5433,6 +5862,17 @@
   "ru": "Презентация",
   "zh-Hant": "示範模式"
  },
+ "照片": {
+  "de": "Fotos",
+  "en": "Photos",
+  "es": "Fotos",
+  "fr": "Photos",
+  "ja": "写真",
+  "ko": "사진",
+  "pt": "Fotos",
+  "ru": "Фото",
+  "zh-Hant": "照片"
+ },
  "版本 %@": {
   "de": "Version %@",
   "en": "Version %@",
@@ -5443,6 +5883,17 @@
   "pt": "Versão %@",
   "ru": "Версия %@",
   "zh-Hant": "版本 %@"
+ },
+ "用 Spacious 清空废纸篓时，东西先在这里留 %@ 天，之后才真正删除。现在占用 %@。": {
+  "de": "Leert Spacious den Papierkorb, bleiben Objekte %@ Tage hier, bevor sie endgültig gelöscht werden. Belegt: %@.",
+  "en": "When Spacious empties the Trash, items stay here for %@ days before they’re really deleted. Now using %@.",
+  "es": "Cuando Spacious vacía la Papelera, los elementos se quedan aquí %@ días antes de borrarse del todo. Ocupa %@.",
+  "fr": "Quand Spacious vide la Corbeille, les éléments restent ici %@ jours avant d’être vraiment supprimés. Utilisé : %@.",
+  "ja": "Spacious でゴミ箱を空にすると、項目はここに %@ 日間保管されてから完全に削除されます。現在の使用量 %@。",
+  "ko": "Spacious로 휴지통을 비우면 항목은 %@일 동안 여기에 보관된 뒤 완전히 삭제됩니다. 현재 사용량 %@.",
+  "pt": "Quando o Spacious esvazia o Lixo, os itens ficam aqui %@ dias antes de serem apagados de vez. Ocupando %@.",
+  "ru": "Когда Spacious очищает Корзину, файлы хранятся здесь %@ дн., прежде чем удалиться окончательно. Занято: %@.",
+  "zh-Hant": "用 Spacious 清空垃圾桶時，東西先在這裡留 %@ 天，之後才真正刪除。目前佔用 %@。"
  },
  "用固定的系统命令刷新服务与缓存，解决网络解析慢、预览空白或打开方式重复问题。": {
   "de": "Führt feste Systembefehle aus, um Dienste und Caches zu aktualisieren.",
@@ -5652,6 +6103,17 @@
   "pt": "Monitor",
   "ru": "Монитор",
   "zh-Hant": "監控"
+ },
+ "相簿里的「最近删除」，保留 30 天": {
+  "de": "Album „Zuletzt gelöscht“, 30 Tage aufbewahrt",
+  "en": "“Recently Deleted” album, kept for 30 days",
+  "es": "Álbum “Eliminado”, se conserva 30 días",
+  "fr": "Album « Suppressions récentes », conservé 30 jours",
+  "ja": "「最近削除した項目」アルバム、30 日間保持",
+  "ko": "‘최근 삭제된 항목’ 앨범, 30일 동안 보관",
+  "pt": "Álbum “Apagados”, mantido por 30 dias",
+  "ru": "Альбом «Недавно удаленные», хранится 30 дней",
+  "zh-Hant": "相簿中的「最近刪除」，保留 30 天"
  },
  "看一眼再删": {
   "de": "Erst prüfen",
@@ -5905,6 +6367,17 @@
   "pt": "Desligar agora",
   "ru": "Погасить",
   "zh-Hant": "立即關螢幕"
+ },
+ "立即清空": {
+  "de": "Jetzt leeren",
+  "en": "Empty Now",
+  "es": "Vaciar ahora",
+  "fr": "Vider maintenant",
+  "ja": "今すぐ空にする",
+  "ko": "지금 비우기",
+  "pt": "Esvaziar agora",
+  "ru": "Очистить сейчас",
+  "zh-Hant": "立即清空"
  },
  "系统": {
   "de": "System",
@@ -6170,6 +6643,50 @@
   "ru": "Веб-данные",
   "zh-Hant": "網頁資料"
  },
+ "网页版 Dropbox 里的「已删除的文件」": {
+  "de": "„Gelöschte Dateien“ in Dropbox im Web",
+  "en": "“Deleted files” in Dropbox on the web",
+  "es": "“Archivos eliminados” de Dropbox en la web",
+  "fr": "« Fichiers supprimés » de Dropbox sur le web",
+  "ja": "Web 版 Dropbox の「削除したファイル」",
+  "ko": "웹 Dropbox의 ‘삭제된 파일’",
+  "pt": "“Arquivos excluídos” do Dropbox na web",
+  "ru": "«Удаленные файлы» Dropbox в браузере",
+  "zh-Hant": "網頁版 Dropbox 中的「已刪除的檔案」"
+ },
+ "网页版 Google Drive 里的「回收站」": {
+  "de": "Der Papierkorb in Google Drive im Web",
+  "en": "The Trash in Google Drive on the web",
+  "es": "La papelera de Google Drive en la web",
+  "fr": "La corbeille de Google Drive sur le web",
+  "ja": "Web 版 Google ドライブの「ゴミ箱」",
+  "ko": "웹 Google Drive의 ‘휴지통’",
+  "pt": "A lixeira do Google Drive na web",
+  "ru": "Корзина Google Диска в браузере",
+  "zh-Hant": "網頁版 Google Drive 中的「垃圾桶」"
+ },
+ "网页版 OneDrive 里的「回收站」": {
+  "de": "Der Papierkorb in OneDrive im Web",
+  "en": "The Recycle bin in OneDrive on the web",
+  "es": "La papelera de reciclaje de OneDrive en la web",
+  "fr": "La corbeille de OneDrive sur le web",
+  "ja": "Web 版 OneDrive の「ごみ箱」",
+  "ko": "웹 OneDrive의 ‘휴지통’",
+  "pt": "A lixeira do OneDrive na web",
+  "ru": "Корзина OneDrive в браузере",
+  "zh-Hant": "網頁版 OneDrive 中的「資源回收筒」"
+ },
+ "网页版 iCloud 云盘里的「最近删除」，保留 30 天": {
+  "de": "„Zuletzt gelöscht“ in iCloud Drive im Web, 30 Tage aufbewahrt",
+  "en": "“Recently Deleted” in iCloud Drive on the web, kept for 30 days",
+  "es": "“Eliminado recientemente” de iCloud Drive en la web, 30 días",
+  "fr": "« Suppressions récentes » d’iCloud Drive sur le web, conservé 30 jours",
+  "ja": "Web 版 iCloud Drive の「最近削除した項目」、30 日間保持",
+  "ko": "웹 iCloud Drive의 ‘최근 삭제된 항목’, 30일 동안 보관",
+  "pt": "“Apagados recentemente” do iCloud Drive na web, 30 dias",
+  "ru": "«Недавно удаленные» в iCloud Drive в браузере, 30 дней",
+  "zh-Hant": "網頁版 iCloud 雲碟中的「最近刪除」，保留 30 天"
+ },
  "耗电功率": {
   "de": "Verbrauch",
   "en": "Power draw",
@@ -6302,6 +6819,17 @@
   "ru": "Настройки",
   "zh-Hant": "設定"
  },
+ "设置 Time Machine": {
+  "de": "Time Machine einrichten",
+  "en": "Set Up Time Machine",
+  "es": "Configurar Time Machine",
+  "fr": "Configurer Time Machine",
+  "ja": "Time Machine を設定",
+  "ko": "Time Machine 설정",
+  "pt": "Configurar Time Machine",
+  "ru": "Настроить Time Machine",
+  "zh-Hant": "設定時光機"
+ },
  "该应用当前不允许瘦身（可能是系统应用、App Store 应用或正在运行）：%@": {
   "de": "Diese App kann derzeit nicht verschlankt werden (System-App, App-Store-App oder aktiv): %@",
   "en": "This app cannot be slimmed right now (it may be a system app, App Store app, or running): %@",
@@ -6334,6 +6862,17 @@
   "pt": "Idioma",
   "ru": "Язык",
   "zh-Hant": "語言"
+ },
+ "误删的文件通常还在这几个地方：废纸篓、Spacious 的清理记录、Time Machine 备份。在这里一起找，找到后放回去。": {
+  "de": "Versehentlich gelöschte Dateien liegen meist noch im Papierkorb, im Spacious-Verlauf oder in einem Time Machine-Backup. Hier alles durchsuchen und Dateien zurücklegen.",
+  "en": "Files you deleted by mistake are usually still in one of these places: the Trash, Spacious’s cleanup history or a Time Machine backup. Search them all here and put files back.",
+  "es": "Los archivos borrados por error suelen seguir en la Papelera, el historial de Spacious o una copia de Time Machine. Búscalos aquí y devuélvelos a su sitio.",
+  "fr": "Les fichiers supprimés par erreur sont souvent encore dans la Corbeille, l’historique de Spacious ou une sauvegarde Time Machine. Cherchez partout ici et remettez-les en place.",
+  "ja": "誤って削除したファイルは、たいていゴミ箱、Spacious のクリーンアップ履歴、Time Machine バックアップのどこかに残っています。ここでまとめて探して元に戻せます。",
+  "ko": "실수로 삭제한 파일은 보통 휴지통, Spacious 정리 기록, Time Machine 백업 중 한 곳에 남아 있습니다. 여기서 한꺼번에 찾아 되돌리세요.",
+  "pt": "Arquivos apagados por engano geralmente ainda estão no Lixo, no histórico do Spacious ou num backup do Time Machine. Procure tudo aqui e devolva-os.",
+  "ru": "Случайно удаленные файлы обычно еще лежат в Корзине, в истории Spacious или в резервной копии Time Machine. Ищите здесь и возвращайте на место.",
+  "zh-Hant": "誤刪的檔案通常還在這幾個地方：垃圾桶、Spacious 的清理記錄、時光機備份。在這裡一起找，找到後放回去。"
  },
  "请确认不再需要": {
   "de": "Prüfe, ob du sie noch brauchst",
@@ -6499,6 +7038,17 @@
   "pt": "Você ainda não limpou nada",
   "ru": "Очистка еще не выполнялась",
   "zh-Hant": "尚未清理過"
+ },
+ "还没有设置 Time Machine。设置之后，删掉或改坏的文件可以按时间点找回。": {
+  "de": "Time Machine ist noch nicht eingerichtet. Damit lassen sich gelöschte oder beschädigte Dateien von jedem Zeitpunkt zurückholen.",
+  "en": "Time Machine isn’t set up yet. With it, deleted or damaged files can be brought back from any point in time.",
+  "es": "Time Machine aún no está configurado. Con él, los archivos borrados o dañados se recuperan desde cualquier momento.",
+  "fr": "Time Machine n’est pas encore configuré. Il permet de récupérer des fichiers supprimés ou abîmés à n’importe quel moment.",
+  "ja": "Time Machine はまだ設定されていません。設定すると、削除したり壊したりしたファイルを過去の時点から復元できます。",
+  "ko": "아직 Time Machine이 설정되지 않았습니다. 설정하면 삭제했거나 망가진 파일을 과거 시점에서 되살릴 수 있습니다.",
+  "pt": "O Time Machine ainda não está configurado. Com ele, arquivos apagados ou danificados podem ser recuperados de qualquer momento.",
+  "ru": "Time Machine еще не настроен. С ним удаленные или испорченные файлы можно вернуть из любого момента.",
+  "zh-Hant": "還沒有設定時光機。設定之後，刪掉或改壞的檔案可以按時間點找回。"
  },
  "还要再多扫描几天，才能看出变化。每天打开 Spacious 扫描一次就会自动记录。": {
   "de": "Für Änderungen braucht es noch ein paar Tage Scans. Spacious einmal täglich öffnen zeichnet sie automatisch auf.",
@@ -6676,6 +7226,17 @@
   "ru": "Здесь нечего очищать",
   "zh-Hant": "這裡沒有需要清理的項目"
  },
+ "进入时间机器": {
+  "de": "Time Machine öffnen",
+  "en": "Enter Time Machine",
+  "es": "Entrar en Time Machine",
+  "fr": "Entrer dans Time Machine",
+  "ja": "Time Machine に入る",
+  "ko": "Time Machine 열기",
+  "pt": "Entrar no Time Machine",
+  "ru": "Открыть Time Machine",
+  "zh-Hant": "進入時光機"
+ },
  "连同设置、缓存和数据一起删干净，也能清理已删除应用的残留": {
   "de": "Apps samt Einstellungen, Caches und Daten entfernen – auch Reste bereits gelöschter Apps",
   "en": "Remove apps along with their settings, caches and data, and clean up leftovers of deleted apps",
@@ -6764,6 +7325,28 @@
   "ru": "Выберите программу слева",
   "zh-Hant": "選擇左邊的 App"
  },
+ "选择文件原来所在的文件夹": {
+  "de": "Wähle den Ordner, in dem die Datei lag",
+  "en": "Choose the folder the file used to be in",
+  "es": "Elige la carpeta donde estaba el archivo",
+  "fr": "Choisissez le dossier où se trouvait le fichier",
+  "ja": "ファイルが元々あったフォルダを選択",
+  "ko": "파일이 원래 있던 폴더를 선택하세요",
+  "pt": "Escolha a pasta onde o arquivo estava",
+  "ru": "Выберите папку, где был файл",
+  "zh-Hant": "選擇檔案原來所在的資料夾"
+ },
+ "选择文件夹并进入时间机器": {
+  "de": "Ordner wählen und Time Machine öffnen",
+  "en": "Choose Folder and Enter Time Machine",
+  "es": "Elegir carpeta y entrar en Time Machine",
+  "fr": "Choisir un dossier et entrer dans Time Machine",
+  "ja": "フォルダを選んで Time Machine に入る",
+  "ko": "폴더 선택 후 Time Machine 열기",
+  "pt": "Escolher pasta e entrar no Time Machine",
+  "ru": "Выбрать папку и открыть Time Machine",
+  "zh-Hant": "選擇資料夾並進入時光機"
+ },
  "通用应用同时包含 Apple 芯片和 Intel 两个版本。去掉当前电脑用不到的那一份，功能通常不受影响。": {
   "de": "Universelle Apps enthalten Code für Apple Silicon und Intel. Das Entfernen des ungenutzten Teils erhält meist alle Funktionen.",
   "en": "Universal apps bundle both Apple Silicon and Intel code. Stripping the unused slice usually keeps everything working.",
@@ -6785,6 +7368,17 @@
   "pt": "Apps universais incluem várias arquiteturas. Manter apenas %@ economiza espaço.",
   "ru": "Универсальные программы содержат код для разных ЦП. Сохранение только %@ экономит место.",
   "zh-Hant": "通用 App 同時打包了多種晶片的程式碼。只保留目前晶片（%@）的版本可節省空間。"
+ },
+ "邮件": {
+  "de": "Mail",
+  "en": "Mail",
+  "es": "Mail",
+  "fr": "Mail",
+  "ja": "メール",
+  "ko": "Mail",
+  "pt": "Mail",
+  "ru": "Почта",
+  "zh-Hant": "郵件"
  },
  "里面最大的几样": {
   "de": "Größte Inhalte",
@@ -6962,6 +7556,17 @@
   "ru": "«Не спать», очистка, презентация и выключение экрана в один клик — всё обратимо.",
   "zh-Hant": "防休眠、擦屏、示範和關螢幕，一鍵完成；全部可以隨時恢復。"
  },
+ "防误删保管区": {
+  "de": "Sicherheitsablage",
+  "en": "Safety Vault",
+  "es": "Depósito de seguridad",
+  "fr": "Coffre anti-erreur",
+  "ja": "誤削除防止の保管庫",
+  "ko": "실수 삭제 방지 보관함",
+  "pt": "Cofre de segurança",
+  "ru": "Защитное хранилище",
+  "zh-Hant": "防誤刪保管區"
+ },
  "随时可以让出来": {
   "de": "Jederzeit freigebbar",
   "en": "Can be freed anytime",
@@ -7006,6 +7611,17 @@
   "ru": "Чтобы просматривать и очищать Корзину, нужен «Полный доступ к диску».",
   "zh-Hant": "需要「完整磁碟取用權限」才能檢視和清空垃圾桶。"
  },
+ "需要「完全磁盘访问权限」才能查看废纸篓。": {
+  "de": "Zum Durchsuchen des Papierkorbs ist „Festplattenvollzugriff“ nötig.",
+  "en": "Full Disk Access is needed to look in the Trash.",
+  "es": "Se necesita “Acceso total al disco” para ver la Papelera.",
+  "fr": "L’« Accès complet au disque » est nécessaire pour voir la Corbeille.",
+  "ja": "ゴミ箱を見るには「フルディスクアクセス」が必要です。",
+  "ko": "휴지통을 보려면 ‘전체 디스크 접근 권한’이 필요합니다.",
+  "pt": "É preciso “Acesso Total ao Disco” para ver o Lixo.",
+  "ru": "Для просмотра Корзины нужен «Полный доступ к диску».",
+  "zh-Hant": "需要「完整磁碟取用權限」才能查看垃圾桶。"
+ },
  "需要时在 Android Studio 里重新下载": {
   "de": "Bei Bedarf in Android Studio neu laden",
   "en": "Download it again in Android Studio when needed",
@@ -7038,6 +7654,17 @@
   "pt": "Requer permissão de administrador",
   "ru": "Нужны права администратора",
   "zh-Hant": "需要管理者權限"
+ },
+ "项可以找回": {
+  "de": "Objekte wiederherstellbar",
+  "en": "items can be recovered",
+  "es": "elementos recuperables",
+  "fr": "éléments récupérables",
+  "ja": "項目を復元できます",
+  "ko": "개 항목 복구 가능",
+  "pt": "itens recuperáveis",
+  "ru": "объектов можно вернуть",
+  "zh-Hant": "項可以找回"
  },
  "项已开启": {
   "de": "aktiv",

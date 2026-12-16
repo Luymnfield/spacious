@@ -141,11 +141,24 @@ final class SystemInfo: ObservableObject {
         }
     }
 
+    /// 后台时停掉, 不占 CPU
+    func stop() {
+        timer?.invalidate(); timer = nil
+    }
+
     func start() {
         guard timer == nil else { return }
+        if hardwareLoaded { updateMemory(); updateDisks(); startTimer(); return }
+        hardwareLoaded = true
         loadHardware()
         updateMemory()
         updateDisks()
+        startTimer()
+    }
+
+    private var hardwareLoaded = false
+
+    private func startTimer() {
         timer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { _ in
             Task { @MainActor in
                 let s = SystemInfo.shared

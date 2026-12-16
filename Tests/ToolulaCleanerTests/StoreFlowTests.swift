@@ -97,7 +97,12 @@ final class StoreFlowTests: FakeHomeTestCase {
         XCTAssertTrue(store.permanent(.appCaches))
         XCTAssertFalse(store.permanent(.downloads), "下载永远只移到废纸篓")
         XCTAssertFalse(store.permanent(.largeFiles), "大文件永远只移到废纸篓")
+        let keep = store.keepEmptiedTrash
+        store.keepEmptiedTrash = false
         XCTAssertTrue(store.permanent(.trash))
+        store.keepEmptiedTrash = true
+        XCTAssertFalse(store.permanent(.trash), "开着保管区时清空废纸篓先留 7 天")
+        store.keepEmptiedTrash = keep
         store.deleteDirectly = false
     }
 }

@@ -123,6 +123,11 @@ final class MemoryMonitor: ObservableObject {
         didSet { if menuWatchingProcesses { refreshProcesses() } }
     }
 
+    /// 后台时停掉, 不占 CPU
+    func stop() {
+        timer?.invalidate(); timer = nil
+    }
+
     func start() {
         guard timer == nil else { return }
         if Demo.on {

@@ -247,9 +247,7 @@ struct MenuBarContent: View {
         .foregroundStyle(Palette.text)
         .tint(Palette.ink)
         .onAppear {
-            SystemInfo.shared.start()
-            MemoryMonitor.shared.start()
-            AgentUsageMonitor.shared.start()
+            Background.popover(open: true)
             SystemInfo.shared.updateMemory()
             SystemInfo.shared.updateDisks()
             MemoryMonitor.shared.refresh()
@@ -259,6 +257,7 @@ struct MenuBarContent: View {
         }
         .onDisappear {
             MemoryMonitor.shared.menuWatchingProcesses = false
+            Background.popover(open: false)
             confirmQuitID = nil
         }
     }
@@ -928,7 +927,7 @@ struct MenuBarContent: View {
             .help(L("可在 Spacious「设置」中重新开启"))
 
             Button {
-                NSApp.terminate(nil)
+                Background.quit()
             } label: {
                 Text(L("退出"))
                     .lineLimit(1)

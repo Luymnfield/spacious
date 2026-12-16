@@ -78,7 +78,8 @@ enum CategoryKind: String, CaseIterable, Identifiable, Codable, Sendable {
         case .browser: return L("只清理网页缓存，不会动书签、密码、历史记录和登录状态。正在运行的浏览器需要先退出。")
         case .downloads: return L("这些是你自己下载的文件，默认都不勾选，请看清楚再选。删除的文件会移到废纸篓。")
         case .installers: return L("这些是你下载或保存的安装包，默认都不勾选，请确认应用已经装好后再清理。删除的文件会移到废纸篓。")
-        case .trash: return L("清空后无法恢复，请确认里面没有还要用的东西。")
+        case .trash: return Vault.enabled ? L("清空后先在保管区留 7 天，期间可以在「找回」里放回，7 天后才真正删除、腾出空间。")
+                                          : L("清空后无法恢复，请确认里面没有还要用的东西。")
         case .largeFiles: return L("只找个人文件夹里的文件（不含资源库、隐藏文件夹和 Toolula 数据）。默认不勾选，删除的文件会移到废纸篓。")
         }
     }

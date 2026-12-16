@@ -48,7 +48,7 @@ enum CLI {
             case "--fake-home", "--section", "--height", "--select":
                 idx += 2
                 continue
-            case "--demo":
+            case "--demo", "--background":
                 idx += 1
                 continue
             case "-h", "--help":

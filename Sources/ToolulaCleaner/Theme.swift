@@ -13,44 +13,49 @@ enum Palette {
         })
     }
 
-    /// 主色: 深墨蓝 (夜间换成柔和的石板蓝, 按钮上的白字也看得清)
-    static let ink = adaptive(0x1C2436, 0x7487AE)
-    /// 点缀: 香槟金 (圆点、强调)
-    static let gold = adaptive(0xB48C59, 0xC8B08A)
-    /// 大数字: 白天墨蓝, 夜间香槟金
-    static let display = adaptive(0x1C2436, 0xCDB794)
-    /// 柔和的暖灰: 次要图形
-    static let mist = adaptive(0xC9C1B3, 0x41464F)
-    /// 窗口内容的底色: 象牙白 / 深墨
-    static let canvas = adaptive(0xF7F4EE, 0x1E2126)
-    /// 侧栏: 暖灰
-    static let sidebar = adaptive(0xEEE9E0, 0x23262C)
-    /// 卡片
-    static let card = adaptive(0xFFFFFF, 0x272B32)
+    /// 主色: 白天深墨蓝; 夜间换成柔和的香槟色 (按钮上用深色字), 和大数字同一家
+    static let ink = adaptive(0x1C2436, 0xCDB892)
+    /// 点缀: 香槟金 (圆点、比例条、强调)
+    static let gold = adaptive(0xBC9663, 0xBDA27B)
+    /// 大数字: 白天墨蓝, 夜间暖香槟 (不刺眼)
+    static let display = adaptive(0x1C2436, 0xD6C29E)
+    /// 柔和的暖灰: 次要图形、比例条里「你自己的文件」
+    static let mist = adaptive(0xDCD5C8, 0x3A3E46)
+    /// 窗口内容的底色: 象牙白 / 夜间暖一点的深灰 (不用纯黑)
+    static let canvas = adaptive(0xF8F6F1, 0x1B1D21)
+    /// 侧栏: 白天和夜间都是深墨蓝 (夜间更深一点)
+    static let sidebar = adaptive(0x171C28, 0x121418)
+    /// 卡片 / 面板
+    static let card = adaptive(0xFFFFFF, 0x222429)
     /// 卡片悬停
-    static let cardHover = adaptive(0xFDFBF7, 0x2C3038)
+    static let cardHover = adaptive(0xFDFBF8, 0x26292F)
     /// 细线
-    static let hairline = adaptive(0xE5DFD4, 0x32363E)
+    static let hairline = adaptive(0xE8E2D7, 0x2F3238)
     /// 卡片内行的极细分隔线
-    static let hairlineSubtle = adaptive(0xECE7DE, 0x2F333B)
+    static let hairlineSubtle = adaptive(0xEFEAE2, 0x2A2D33)
     /// 凹槽 / 搜索框 / 图表底色
-    static let well = adaptive(0xEFEAE1, 0x191C21)
-    /// 选中的淡底色
-    static let tint = adaptive(0xE1E2E8, 0x343C4D)
+    static let well = adaptive(0xF2EEE7, 0x18191D)
+    /// 选中的淡底色 / 图标方块的底色
+    static let tint = adaptive(0xF0ECE4, 0x2C2F36)
     /// 选中行 / 徽章的描边
-    static let tintBorder = adaptive(0xC7CCD9, 0x4A556B)
-    /// 主按钮上的文字（白底黑蓝 / 夜间石板蓝上的米白文字）
-    static let buttonPrimaryText = adaptive(0xFAF8F4, 0xF7F8FA)
+    static let tintBorder = adaptive(0xDDD6C9, 0x3D414A)
+    /// 主按钮上的文字（墨蓝上的米白 / 夜间香槟上的深色）
+    static let buttonPrimaryText = adaptive(0xFAF8F4, 0x1B1D21)
     /// 琥珀: 「看一眼再删」
-    static let amber = adaptive(0x9C6A2E, 0xC9A26F)
+    static let amber = adaptive(0x94672F, 0xC9A774)
     /// 赭红: 空间紧张、要小心
-    static let rust = adaptive(0xA4503A, 0xCF8C77)
-    /// 正文: 夜间用暖一点的米白, 不用刺眼的纯白
-    static let text = adaptive(0x1F2229, 0xE3DFD7)
-    /// 中间栏 (类别列表、应用列表): 比内容区稍暗一点, 比侧栏亮
-    static let column = adaptive(0xF2EEE7, 0x202328)
+    static let rust = adaptive(0xA4503A, 0xC98F7E)
+    /// 正文: 夜间用暖米白, 对比度够读又不刺眼
+    static let text = adaptive(0x1A1F2B, 0xD9D4CA)
+    /// 中间栏 (类别列表、应用列表): 比内容区稍暗一点
+    static let column = adaptive(0xF2EFE8, 0x1E2024)
     /// 次要文字
-    static let muted = adaptive(0x7C7568, 0xA29E96)
+    static let muted = adaptive(0x7F786B, 0x99948A)
+    /// 侧栏上的选中底色和文字 (侧栏永远是深色)
+    static let railSelected = Color.white.opacity(0.075)
+    static let railText = Color(red: 0.72, green: 0.71, blue: 0.68)
+    static let railMuted = Color(red: 0.50, green: 0.51, blue: 0.55)
+    static let railAccent = Color(red: 0.85, green: 0.76, blue: 0.61)
 }
 
 extension Color {
@@ -58,7 +63,7 @@ extension Color {
     static let toolula = Palette.ink
 }
 
-/// 统一的卡片外观: 白底 + 细线描边 + 顶部微弱高光 + 大圆角
+/// 统一的卡片外观: 白底 + 极细的边 + 很淡的柔和阴影, 不用描边框住
 struct CardStyle: ViewModifier {
     var hover = false
     var radius: CGFloat = 14
@@ -66,23 +71,14 @@ struct CardStyle: ViewModifier {
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+        let dark = scheme == .dark
         content
             .background(shape.fill(hover ? Palette.cardHover : Palette.card))
-            .overlay(
-                shape.strokeBorder(
-                    LinearGradient(
-                        colors: [
-                            scheme == .dark ? Color.white.opacity(hover ? 0.11 : 0.075) : Color.white.opacity(0.9),
-                            Palette.hairline,
-                        ],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    ),
-                    lineWidth: 0.75
-                )
-            )
-            .shadow(color: .black.opacity(scheme == .dark ? (hover ? 0.28 : 0.16) : (hover ? 0.065 : 0.03)),
-                    radius: hover ? 9 : 3.5, y: hover ? 3.5 : 1.5)
+            .overlay(shape.strokeBorder(dark ? Color.white.opacity(hover ? 0.09 : 0.055) : Color(red: 0.11, green: 0.14, blue: 0.21).opacity(hover ? 0.1 : 0.07),
+                                        lineWidth: 0.5))
+            .shadow(color: Color(red: 0.11, green: 0.14, blue: 0.21).opacity(dark ? 0 : 0.04), radius: 1, y: 0.5)
+            .shadow(color: (dark ? Color.black : Color(red: 0.11, green: 0.14, blue: 0.21)).opacity(dark ? (hover ? 0.32 : 0.22) : (hover ? 0.07 : 0.035)),
+                    radius: hover ? 14 : 10, y: hover ? 5 : 3)
     }
 }
 
@@ -127,22 +123,11 @@ struct IconBadge: View {
     let icon: String
     var size: CGFloat = 46
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
         Image(systemName: icon)
-            .font(.system(size: size * 0.42, weight: .medium))
-            .symbolRenderingMode(.hierarchical)
+            .font(.system(size: size * 0.4, weight: .regular))
             .foregroundStyle(Palette.ink)
             .frame(width: size, height: size)
-            .background(
-                shape.fill(
-                    LinearGradient(
-                        colors: [Palette.tint, Palette.tint.opacity(0.68)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-            )
-            .overlay(shape.strokeBorder(Palette.tintBorder.opacity(0.45), lineWidth: 0.75))
+            .background(RoundedRectangle(cornerRadius: size * 0.27, style: .continuous).fill(Palette.tint))
     }
 }
 
@@ -165,15 +150,16 @@ struct RowBackground: View {
     var selected = false
     var hover = false
     var radius: CGFloat = 9
+    @Environment(\.colorScheme) private var scheme
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
-        shape
-            .fill(selected ? Palette.tint : (hover ? Color.primary.opacity(0.042) : .clear))
-            .overlay {
-                if selected {
-                    shape.strokeBorder(Palette.tintBorder.opacity(0.55), lineWidth: 0.75)
-                }
-            }
+        if selected {
+            shape.fill(Palette.card)
+                .overlay(shape.strokeBorder(scheme == .dark ? Color.white.opacity(0.06) : Color.black.opacity(0.05), lineWidth: 0.5))
+                .shadow(color: .black.opacity(scheme == .dark ? 0.25 : 0.05), radius: 3, y: 1)
+        } else {
+            shape.fill(hover ? Color.primary.opacity(0.04) : .clear)
+        }
     }
 }
 

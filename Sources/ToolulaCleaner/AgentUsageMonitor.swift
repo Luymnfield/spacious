@@ -1137,6 +1137,11 @@ final class AgentUsageMonitor: ObservableObject {
     private nonisolated(unsafe) var scanCache: AgentScanCache = [:]
     private let workerQueue = DispatchQueue(label: "com.toolula.cleaner.agent-usage", qos: .utility)
 
+    /// 后台时停掉
+    func stop() {
+        timer?.invalidate(); timer = nil
+    }
+
     func start() {
         guard timer == nil else { return }
         refresh()
