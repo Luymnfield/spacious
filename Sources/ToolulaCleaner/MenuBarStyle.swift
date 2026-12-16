@@ -61,6 +61,7 @@ struct MenuBarChrome: ViewModifier {
 private struct MenuBarMaterial: NSViewRepresentable {
     func makeNSView(context: Context) -> NSVisualEffectView {
         let v = NSVisualEffectView()
+        v.identifier = MenuBarWindowStyler.materialID
         v.material = .popover
         v.blendingMode = .behindWindow
         v.state = .active
@@ -69,22 +70,71 @@ private struct MenuBarMaterial: NSViewRepresentable {
     func updateNSView(_ v: NSVisualEffectView, context: Context) {}
 }
 
-/// 把卡片所在的窗口变透明, 去掉系统自带的底和边: 外形完全由 MenuBarChrome 画, 阴影跟着圆角走
+/// 把卡片所在的窗口变透明, 去掉系统自带的底和圆角: 外形完全由 MenuBarChrome 画, 阴影跟着圆角走.
+/// 系统每次弹出卡片时可能把自己的底重新放回来, 所以每次窗口显示都再处理一遍
 private struct MenuBarWindowStyler: NSViewRepresentable {
+    static let materialID = NSUserInterfaceItemIdentifier("spacious-menubar-material")
+
     final class Probe: NSView {
+        private var observers: [NSObjectProtocol] = []
+
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
+            observers.forEach(NotificationCenter.default.removeObserver)
+            observers = []
             guard let w = window else { return }
+            for name in [NSWindow.didBecomeKeyNotification, NSWindow.didChangeOcclusionStateNotification, NSWindow.didResizeNotification] {
+                observers.append(NotificationCenter.default.addObserver(forName: name, object: w, queue: .main) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.apply() }
+                })
+            }
+            apply()
+        }
+
+        func apply() {
+            guard let w = window, let top = w.contentView?.superview ?? w.contentView else { return }
             w.isOpaque = false
             w.backgroundColor = .clear
             w.hasShadow = true
-            // 窗口自带的毛玻璃 (在我们的内容后面) 藏起来, 不然圆角外会露出一圈
-            if let frame = w.contentView?.superview {
-                for v in frame.subviews where v is NSVisualEffectView { v.isHidden = true }
-            }
+            clear(top)
+            Self.debugDump(w)
             DispatchQueue.main.async { w.invalidateShadow() }
+        }
+
+        /// 系统的毛玻璃藏起来, 各层的底色、圆角遮罩、边框都去掉 (我们自己的毛玻璃除外)
+        private func clear(_ v: NSView) {
+            if let e = v as? NSVisualEffectView {
+                if e.identifier == MenuBarWindowStyler.materialID { return }
+                e.isHidden = true
+                return
+            }
+            if let l = v.layer {
+                l.backgroundColor = NSColor.clear.cgColor
+                l.borderWidth = 0
+                l.cornerRadius = 0
+                l.mask = nil
+            }
+            // 卡片内容 (SwiftUI 画的圆角卡片等) 不能动: 只处理内容视图本身那一层
+            if v === window?.contentView { return }
+            for s in v.subviews { clear(s) }
+        }
+
+        /// 排查用: SPACIOUS_DEBUG_MENUBAR=文件路径, 把卡片窗口的结构写进去
+        private static func debugDump(_ w: NSWindow) {
+            guard let path = ProcessInfo.processInfo.environment["SPACIOUS_DEBUG_MENUBAR"] else { return }
+            var out = "window \(type(of: w)) \(w.frame) opaque=\(w.isOpaque) style=\(w.styleMask.rawValue)\n"
+            func walk(_ v: NSView, _ d: Int) {
+                guard d < 6 else { return }
+                var extra = ""
+                if let e = v as? NSVisualEffectView { extra = " material=\(e.material.rawValue) hidden=\(e.isHidden) mask=\(e.maskImage != nil)" }
+                if let l = v.layer { extra += " radius=\(l.cornerRadius) mask=\(l.mask != nil) bg=\(l.backgroundColor != nil)" }
+                out += String(repeating: "  ", count: d) + "\(String(describing: type(of: v)).prefix(60)) \(v.frame)\(extra)\n"
+                for s in v.subviews { walk(s, d + 1) }
+            }
+            if let top = w.contentView?.superview { walk(top, 0) }
+            try? out.write(toFile: path, atomically: true, encoding: .utf8)
         }
     }
     func makeNSView(context: Context) -> Probe { Probe() }
-    func updateNSView(_ v: Probe, context: Context) { v.window?.invalidateShadow() }
+    func updateNSView(_ v: Probe, context: Context) { v.apply() }
 }
