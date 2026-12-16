@@ -55,7 +55,7 @@ enum Background {
 
     static func mainWindowClosed() {
         guard !NSApp.windows.contains(where: { MainWindow.isMain($0) && $0.isVisible }) else { return }
-        guard enabled else { NSApp.terminate(nil); return }
+        guard enabled else { quit(); return }
         guard menuBarShown else {
             // 菜单栏图标关着: 留在 Dock 里, 也停掉刷新
             pauseMonitors()
@@ -94,8 +94,35 @@ enum Background {
         cfg.arguments = ["--background"] + (Demo.on ? ["--demo"] : [])
         NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: cfg) { app, error in
             guard app != nil, error == nil else { return }
-            DispatchQueue.main.async { NSApp.terminate(nil) }
+            DispatchQueue.main.async { quit() }
         }
+    }
+
+    /// 真正退出 (菜单栏卡片里的「退出」、轻量重启、关掉了这个选项)
+    private static var quitting = false
+    static func quit() {
+        quitting = true
+        NSApp.terminate(nil)
+    }
+
+    /// ⌘Q 或 Dock 里的「退出」: 开着这个选项时只关窗口, 菜单栏图标和卡片还在, 并马上换成轻量进程.
+    /// 关机、重启、注销时照常退出
+    static func shouldTerminate() -> Bool {
+        if quitting || !enabled || !menuBarShown || systemIsEnding() { return true }
+        for w in NSApp.windows where MainWindow.isMain(w) { w.close() }
+        if !active { mainWindowClosed() }
+        // 用户明确说了「退出」: 不等 10 分钟, 能换就马上换成轻量进程
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { MainActor.assumeIsolated { relaunchLight() } }
+        return false
+    }
+
+    /// 关机 / 重启 / 注销时系统发来的退出
+    static func systemIsEnding() -> Bool {
+        guard let ev = NSAppleEventManager.shared().currentAppleEvent,
+              ev.eventClass == AEEventClass(kCoreEventClass), ev.eventID == AEEventID(kAEQuitApplication),
+              let reason = ev.attributeDescriptor(forKeyword: AEKeyword(kAEQuitReason))?.typeCodeValue else { return false }
+        return [kAELogOut, kAEReallyLogOut, kAEShowRestartDialog, kAEShowShutdownDialog, kAERestart, kAEShutDown]
+            .map { OSType($0) }.contains(OSType(reason))
     }
 
     /// 轻量进程里打开过主窗口

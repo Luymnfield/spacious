@@ -71,6 +71,10 @@ struct RootView: View {
                     NSApp.windows.first(where: { MainWindow.isMain($0) })?.performClose(nil)
                 }
             }
+            // 测「退出」: --demo 时 SPACIOUS_QUIT_AFTER=秒数 过一会儿按一次 ⌘Q
+            if Demo.on, let s = ProcessInfo.processInfo.environment["SPACIOUS_QUIT_AFTER"].flatMap(Double.init) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + s) { NSApp.terminate(nil) }
+            }
             guard Demo.on, let p = ProcessInfo.processInfo.environment["SPACIOUS_PAGE"] else { return }
             switch p {
             case "uninstall": store.section = .uninstall
@@ -346,7 +350,7 @@ struct SettingsMenu: View {
             Toggle(L("每周自动清理会重新生成的缓存"), isOn: Binding(get: { autoClean }, set: { autoClean = $0; Weekly.autoClean = $0 }))
             Divider()
             Toggle(L("在菜单栏显示 Spacious"), isOn: $menuBar)
-            Toggle(L("关闭窗口后在菜单栏继续运行"), isOn: Binding(get: { keepRunning }, set: { keepRunning = $0; Background.enabled = $0 }))
+            Toggle(L("关闭窗口或退出后仍在菜单栏运行"), isOn: Binding(get: { keepRunning }, set: { keepRunning = $0; Background.enabled = $0 }))
                 .disabled(!menuBar)
             Toggle(L("在菜单栏显示 AI 编程助手用量"), isOn: $showAgentUsage)
             Toggle(L("关机时先关掉模拟器（关机更快）"), isOn: Binding(get: { simShutdown }, set: { simShutdown = $0; SimulatorShutdown.enabled = $0 }))

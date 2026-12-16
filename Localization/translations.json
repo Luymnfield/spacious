@@ -1924,16 +1924,16 @@
   "ru": "Выключать симуляторы при выключении (быстрее)",
   "zh-Hant": "關機時先關掉模擬器（關機更快）"
  },
- "关闭窗口后在菜单栏继续运行": {
-  "de": "Nach dem Schließen in der Menüleiste weiterlaufen",
-  "en": "Keep Running in Menu Bar After Closing Window",
-  "es": "Seguir en la barra de menús al cerrar la ventana",
-  "fr": "Continuer dans la barre des menus après fermeture",
-  "ja": "ウインドウを閉じた後もメニューバーで実行",
-  "ko": "창을 닫은 후에도 메뉴 막대에서 계속 실행",
-  "pt": "Continuar na barra de menus ao fechar a janela",
-  "ru": "Работать в строке меню после закрытия окна",
-  "zh-Hant": "關閉視窗後在選單列繼續執行"
+ "关闭窗口或退出后仍在菜单栏运行": {
+  "de": "Nach Schließen oder Beenden in der Menüleiste bleiben",
+  "en": "Keep in Menu Bar After Closing or Quitting",
+  "es": "Seguir en la barra de menús al cerrar o salir",
+  "fr": "Rester dans la barre des menus après fermeture ou fin",
+  "ja": "ウインドウを閉じても終了してもメニューバーに残す",
+  "ko": "창을 닫거나 종료해도 메뉴 막대에 유지",
+  "pt": "Manter na barra de menus ao fechar ou encerrar",
+  "ru": "Оставаться в строке меню после закрытия или выхода",
+  "zh-Hant": "關閉視窗或結束後仍在選單列執行"
  },
  "其中 %@ 是可清除空间：系统需要时会自己腾出来，不一定马上能用": {
   "de": "Davon sind %@ löschbar: macOS gibt den Platz bei Bedarf frei, er ist also nicht sofort nutzbar",

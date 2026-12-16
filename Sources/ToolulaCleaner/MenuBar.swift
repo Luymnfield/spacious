@@ -927,7 +927,7 @@ struct MenuBarContent: View {
             .help(L("可在 Spacious「设置」中重新开启"))
 
             Button {
-                NSApp.terminate(nil)
+                Background.quit()
             } label: {
                 Text(L("退出"))
                     .lineLimit(1)
