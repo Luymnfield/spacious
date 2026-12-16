@@ -336,6 +336,7 @@ struct SettingsMenu: View {
     @AppStorage(AgentUsageMonitor.settingKey) private var showAgentUsage = true
     @AppStorage(MenuBarStyle.opacityKey) private var menuBarOpacity = 1.0
     @State private var loginError: String?
+    @State private var showOpacity = false
     @ObservedObject private var updates = Updates.shared
 
     /// 「语言」后面总带上英文 Language, 看不懂当前语言的人也能找到
@@ -362,10 +363,8 @@ struct SettingsMenu: View {
             Toggle(L("在菜单栏显示 Spacious"), isOn: $menuBar)
             Toggle(L("关闭窗口或退出后仍在菜单栏运行"), isOn: Binding(get: { keepRunning }, set: { keepRunning = $0; Background.enabled = $0 }))
                 .disabled(!menuBar)
-            Picker(L("菜单栏卡片透明度"), selection: $menuBarOpacity) {
-                ForEach(MenuBarStyle.levels, id: \.self) { Text(verbatim: MenuBarStyle.label($0)).tag($0) }
-            }
-            .disabled(!menuBar)
+            Button(L("菜单栏卡片透明度…") + "  " + MenuBarStyle.label(menuBarOpacity)) { showOpacity = true }
+                .disabled(!menuBar)
             Toggle(L("在菜单栏显示 AI 编程助手用量"), isOn: $showAgentUsage)
             Toggle(L("关机时先关掉模拟器（关机更快）"), isOn: Binding(get: { simShutdown }, set: { simShutdown = $0; SimulatorShutdown.enabled = $0 }))
             Toggle(L("也在外接硬盘上找开发项目"), isOn: Binding(get: { external }, set: {
@@ -428,6 +427,7 @@ struct SettingsMenu: View {
         .fixedSize()
         .focusEffectDisabled()   // 启动时不要显示蓝色的焦点框
         .help(L("设置"))
+        .sheet(isPresented: $showOpacity) { MenuBarOpacitySheet() }
         .alert(L("没能设置登录时启动"), isPresented: Binding(get: { loginError != nil }, set: { if !$0 { loginError = nil } })) {
             Button(L("打开登录项设置")) { LoginItem.openSettings() }
             Button(L("好"), role: .cancel) {}

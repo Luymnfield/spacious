@@ -10,6 +10,8 @@ enum MenuBarPanel {
     private static var panel: Panel?
     private static var monitors: [Any] = []
     private static var observers: [NSObjectProtocol] = []
+    /// 设置里调透明度时卡片一直开着, 点别处也不收起
+    private static var pinned = false
 
     final class Panel: NSPanel {
         override var canBecomeKey: Bool { true }
@@ -56,7 +58,9 @@ enum MenuBarPanel {
 
     static func toggle() { isOpen ? close() : open() }
 
-    static func open() {
+    static func open(pinned pin: Bool = false) {
+        if isOpen { pinned = pin; return }
+        pinned = pin
         guard let button = item?.button, let bw = button.window else { return }
         let p = panel ?? makePanel()
         panel = p
@@ -64,7 +68,7 @@ enum MenuBarPanel {
         host.sizingOptions = .preferredContentSize
         p.contentViewController = host
         position(p, under: bw.convertToScreen(button.convert(button.bounds, to: nil)))
-        p.makeKeyAndOrderFront(nil)
+        if pin { p.orderFront(nil) } else { p.makeKeyAndOrderFront(nil) }
         button.highlight(true)
 
         // 点卡片外面 (别的 App、桌面) 或按 Esc 就关上
@@ -82,7 +86,9 @@ enum MenuBarPanel {
         })
     }
 
-    static func close() {
+    static func close(force: Bool = false) {
+        if pinned && !force { return }
+        pinned = false
         guard let p = panel, p.isVisible else { return }
         monitors.forEach { NSEvent.removeMonitor($0) }
         monitors = []

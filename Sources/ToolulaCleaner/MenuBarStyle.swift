@@ -4,8 +4,8 @@ import SwiftUI
 /// 菜单栏卡片的外观: 透明度可以在设置里调; 圆角、细边框和阴影跟系统的菜单一样
 enum MenuBarStyle {
     static let opacityKey = "menuBarOpacity"
-    /// 设置里可选的不透明度 (1 = 不透明)
-    static let levels: [Double] = [1, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2]
+    /// 透明度最多 90% (不透明度最低 0.1)
+    static let maxTransparency = 0.9
 
     /// 截图用: 演示模式下 SPACIOUS_MENUBAR_OPACITY=0.8 (不改真实设置)
     static let demoOpacity: Double? = Demo.on ? ProcessInfo.processInfo.environment["SPACIOUS_MENUBAR_OPACITY"].flatMap(Double.init) : nil
@@ -145,4 +145,37 @@ private struct MenuBarWindowStyler: NSViewRepresentable {
     }
     func makeNSView(context: Context) -> Probe { Probe() }
     func updateNSView(_ v: Probe, context: Context) { v.apply() }
+}
+
+/// 设置里调透明度: 滑动条 (0–90%), 同时把菜单栏卡片打开, 拖动时直接看到效果
+struct MenuBarOpacitySheet: View {
+    @AppStorage(MenuBarStyle.opacityKey) private var opacity = 1.0
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(L("菜单栏卡片透明度")).font(.headline)
+            HStack(spacing: 12) {
+                Image(systemName: "square.fill").foregroundStyle(Palette.muted)
+                Slider(value: Binding(get: { 1 - opacity }, set: { opacity = 1 - (($0 * 20).rounded() / 20) }),
+                       in: 0...MenuBarStyle.maxTransparency)
+                    .tint(Palette.gold)
+                Image(systemName: "square.dashed").foregroundStyle(Palette.muted)
+                Text(verbatim: MenuBarStyle.label(opacity))
+                    .monospacedDigit()
+                    .frame(width: 64, alignment: .trailing)
+            }
+            Text(L("菜单栏卡片已经打开，拖动时可以直接看到效果。"))
+                .font(.callout).foregroundStyle(Palette.muted)
+            HStack {
+                Button(L("恢复不透明")) { opacity = 1 }.disabled(opacity >= 1)
+                Spacer()
+                Button(L("完成")) { dismiss() }.keyboardShortcut(.defaultAction)
+            }
+        }
+        .padding(20)
+        .frame(width: 380)
+        .onAppear { MenuBarPanel.open(pinned: true) }
+        .onDisappear { MenuBarPanel.close(force: true) }
+    }
 }
