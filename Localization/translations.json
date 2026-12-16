@@ -7852,5 +7852,60 @@
   "pt": "; disco “%@”%@: %@ no total, %@ disponíveis",
   "ru": "; диск «%@»%@: всего %@, доступно %@",
   "zh-Hant": "；磁碟「%@」%@ 共 %@，可用 %@"
+ },
+ "检查更新…": {
+  "de": "Nach Updates suchen …",
+  "en": "Check for Updates…",
+  "es": "Buscar actualizaciones…",
+  "fr": "Rechercher des mises à jour…",
+  "ja": "アップデートを確認…",
+  "ko": "업데이트 확인…",
+  "pt": "Procurar Atualizações…",
+  "ru": "Проверить обновления…",
+  "zh-Hant": "檢查更新…"
+ },
+ "自动检查更新": {
+  "de": "Automatisch nach Updates suchen",
+  "en": "Check for Updates Automatically",
+  "es": "Buscar actualizaciones automáticamente",
+  "fr": "Rechercher automatiquement les mises à jour",
+  "ja": "アップデートを自動的に確認",
+  "ko": "자동으로 업데이트 확인",
+  "pt": "Procurar atualizações automaticamente",
+  "ru": "Проверять обновления автоматически",
+  "zh-Hant": "自動檢查更新"
+ },
+ "登录时启动（只在菜单栏，不打开窗口）": {
+  "de": "Bei der Anmeldung öffnen (nur Menüleiste, kein Fenster)",
+  "en": "Open at Login (Menu Bar Only, No Window)",
+  "es": "Abrir al iniciar sesión (solo barra de menús, sin ventana)",
+  "fr": "Ouvrir à la connexion (barre des menus uniquement, sans fenêtre)",
+  "ja": "ログイン時に起動（メニューバーのみ、ウインドウなし）",
+  "ko": "로그인 시 실행 (메뉴 막대만, 윈도우 없음)",
+  "pt": "Abrir ao iniciar sessão (só barra de menus, sem janela)",
+  "ru": "Открывать при входе (только в строке меню, без окна)",
+  "zh-Hant": "登入時啟動（只在選單列，不打開視窗）"
+ },
+ "没能设置登录时启动": {
+  "de": "„Bei der Anmeldung öffnen“ konnte nicht eingestellt werden",
+  "en": "Couldn’t Set Open at Login",
+  "es": "No se pudo configurar la apertura al iniciar sesión",
+  "fr": "Impossible de configurer l’ouverture à la connexion",
+  "ja": "ログイン時の起動を設定できませんでした",
+  "ko": "로그인 시 실행을 설정하지 못했습니다",
+  "pt": "Não foi possível configurar a abertura ao iniciar sessão",
+  "ru": "Не удалось включить запуск при входе",
+  "zh-Hant": "沒能設定登入時啟動"
+ },
+ "打开登录项设置": {
+  "de": "Anmeldeobjekte öffnen",
+  "en": "Open Login Items Settings",
+  "es": "Abrir ajustes de ítems de inicio",
+  "fr": "Ouvrir les réglages Ouverture",
+  "ja": "ログイン項目の設定を開く",
+  "ko": "로그인 항목 설정 열기",
+  "pt": "Abrir definições de Itens de início",
+  "ru": "Открыть настройки объектов входа",
+  "zh-Hant": "打開登入項目設定"
  }
 }

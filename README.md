@@ -110,6 +110,8 @@ Free space, live system status, battery and temperature, mic and camera indicato
 
 **Stays in the menu bar.** Closing the window, ⌘Q or Quit in the Dock keeps the menu bar logo and card available, with no Dock icon. In the background every refresh stops and only runs while the card is open. After ⌘Q, or 10 minutes after you close the window, Spacious switches to a window-less menu bar process. That process uses about 18 MB of memory and 0% CPU when idle. To quit completely, use **Quit** in the menu bar card, or turn off "Keep in Menu Bar After Closing or Quitting" in Settings.
 
+**Open at login.** Turn on "Open at Login" in Settings to start the light menu bar process when you log in, with no window and no scan. You can also turn it off in System Settings › General › Login Items.
+
 ## Safety
 
 - Only touches known locations in your home folder. Never system files or protected apps.
@@ -129,6 +131,8 @@ Free space, live system status, battery and temperature, mic and camera indicato
 Step-by-step guide: [Spacious-Install-Guide.pdf](docs/Spacious-Install-Guide.pdf)
 
 Grant **Full Disk Access** if you want Spacious to see the Trash and some protected caches.
+
+From 1.7, Spacious updates itself: it checks once a day and asks before installing. Every update is signed, and one with a wrong signature is never installed. You can turn off automatic checks in Settings, or use **Spacious › Check for Updates…**.
 
 ## Command line
 
@@ -161,6 +165,8 @@ swift scripts/e2e.swift     # clicks through the real app (needs Accessibility p
 - UI strings are written as `L("<Chinese source>")`. Translations live in `Localization/translations.json`; `Localization/extract.py --check` lists anything missing.
 - Screenshots: `ToolulaCleaner --demo --fake-home <temp dir> --section <page>` shows sample machine info and data instead of yours. Add `--menubar-preview` to open the menu bar popover in a window. `SPACIOUS_APPEARANCE=light|dark` picks the appearance, and `-AppleLocale en_US` the number format.
 - Version number: `VERSION`.
+- Updates use [Sparkle](https://sparkle-project.org). `release.sh` signs the DMG with the Ed25519 key in the login keychain ("Spacious update signing key"; public key in `Resources/update-public-key.txt`) and uploads `appcast.xml` with the release. Back the key up: without it, installed copies can't be updated.
+- Developer ID: when a "Developer ID Application" certificate is in the keychain (or `DEVELOPER_ID` is set), `build_app.sh` signs with it and hardened runtime, and `release.sh` notarizes and staples the DMG. Store the notary login once: `xcrun notarytool store-credentials spacious-notary --apple-id <email> --team-id <team>`.
 
 ## License
 

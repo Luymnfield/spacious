@@ -334,6 +334,8 @@ struct SettingsMenu: View {
     @AppStorage("menuBarExtra") private var menuBar = true
     @State private var keepRunning = Background.enabled
     @AppStorage(AgentUsageMonitor.settingKey) private var showAgentUsage = true
+    @State private var loginError: String?
+    @ObservedObject private var updates = Updates.shared
 
     /// 「语言」后面总带上英文 Language, 看不懂当前语言的人也能找到
     var languageTitle: String {
@@ -349,6 +351,13 @@ struct SettingsMenu: View {
             Toggle(L("每周总结（多占了 2 GB 以上时通知）"), isOn: Binding(get: { summary }, set: { summary = $0; Weekly.summary = $0 }))
             Toggle(L("每周自动清理会重新生成的缓存"), isOn: Binding(get: { autoClean }, set: { autoClean = $0; Weekly.autoClean = $0 }))
             Divider()
+            if LoginItem.available {
+                Toggle(L("登录时启动（只在菜单栏，不打开窗口）"), isOn: Binding(get: { LoginItem.enabled }, set: { on in
+                    loginError = LoginItem.set(on)
+                    if on && LoginItem.needsApproval { LoginItem.openSettings() }
+                }))
+                .disabled(!menuBar)
+            }
             Toggle(L("在菜单栏显示 Spacious"), isOn: $menuBar)
             Toggle(L("关闭窗口或退出后仍在菜单栏运行"), isOn: Binding(get: { keepRunning }, set: { keepRunning = $0; Background.enabled = $0 }))
                 .disabled(!menuBar)
@@ -360,6 +369,11 @@ struct SettingsMenu: View {
                 if store.state(.projects).scanned { store.scan([.projects]) }
             }))
             Text(L("下载和大文件永远只移到废纸篓"))
+            if Updates.available {
+                Divider()
+                Toggle(L("自动检查更新"), isOn: $updates.automatic)
+                Button(L("检查更新…")) { updates.check() }.disabled(!updates.canCheck)
+            }
             Divider()
             Picker(L("外观"), selection: Binding(get: { appearance }, set: {
                 appearance = $0
@@ -409,6 +423,12 @@ struct SettingsMenu: View {
         .fixedSize()
         .focusEffectDisabled()   // 启动时不要显示蓝色的焦点框
         .help(L("设置"))
+        .alert(L("没能设置登录时启动"), isPresented: Binding(get: { loginError != nil }, set: { if !$0 { loginError = nil } })) {
+            Button(L("打开登录项设置")) { LoginItem.openSettings() }
+            Button(L("好"), role: .cancel) {}
+        } message: {
+            Text(loginError ?? "")
+        }
         .accessibilityLabel(L("设置"))
         .accessibilityIdentifier("rail-settings")
     }

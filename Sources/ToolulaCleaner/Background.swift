@@ -105,6 +105,9 @@ enum Background {
         NSApp.terminate(nil)
     }
 
+    /// 接下来的退出照常退出 (自动更新装好后重启)
+    static func allowTerminate() { quitting = true }
+
     /// ⌘Q 或 Dock 里的「退出」: 开着这个选项时只关窗口, 菜单栏图标和卡片还在, 并马上换成轻量进程.
     /// 关机、重启、注销时照常退出
     static func shouldTerminate() -> Bool {
@@ -140,6 +143,7 @@ enum Background {
     static func leave() {
         relaunchTimer?.invalidate(); relaunchTimer = nil
         if launchedHidden { revealed = true }
+        Updates.shared.start()
         guard active else { return }
         active = false
         if NSApp.activationPolicy() != .regular { NSApp.setActivationPolicy(.regular) }

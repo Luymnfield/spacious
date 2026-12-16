@@ -116,6 +116,9 @@ struct ToolulaCleanerApp: App {
         .windowStyle(.hiddenTitleBar)
         .commands {
             CommandGroup(replacing: .newItem) {}
+            CommandGroup(after: .appInfo) {
+                if Updates.available { Button(L("检查更新…")) { Updates.shared.check() } }
+            }
             CommandGroup(replacing: .help) {
                 Button(L("Toolula 官网")) { NSWorkspace.shared.open(Toolula.website) }
             }
@@ -171,12 +174,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppAppearance.apply(.current)
         Background.install()
+        // 自动更新: 轻量进程打开窗口时才启动 (见 Background.leave)
+        if !Background.launchedHidden { Updates.shared.start() }
         // 轻量进程没有窗口, 拿不到 openWindow: 用一个不显示的视图把它取出来
         if Background.launchedHidden {
             let host = NSHostingView(rootView: MainWindow.Grabber())
             host.frame = NSRect(x: 0, y: 0, width: 1, height: 1)
             host.layoutSubtreeIfNeeded()
             MainWindow.grabberHost = host
+            // 已经有一个 (同一位置的) Spacious 在运行: 比如刚打开「登录时启动」时系统马上又启动了一个. 让给它
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                let me = Bundle.main.bundleURL.standardizedFileURL
+                let others = NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "")
+                    .filter { $0.processIdentifier != getpid() && $0.bundleURL?.standardizedFileURL == me }
+                if !others.isEmpty && !Background.revealed { MainActor.assumeIsolated { Background.quit() } }
+            }
+            // 登录时启动了, 但菜单栏图标关着: 不能让应用看不见, 打开窗口
+            if !Background.menuBarShown { DispatchQueue.main.async { MainActor.assumeIsolated { _ = MainWindow.show() } } }
         }
         // 关机 / 重启时先把模拟器关掉: 开着的 iOS 模拟器会让 macOS 多等半分钟
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willPowerOffNotification, object: nil, queue: nil) { _ in
