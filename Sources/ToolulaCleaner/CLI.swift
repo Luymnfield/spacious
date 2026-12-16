@@ -51,6 +51,10 @@ enum CLI {
             case "--demo", "--background":
                 idx += 1
                 continue
+            case _ where a.hasPrefix("-Apple") || a.hasPrefix("-NS") || a == "-appearance" || a == "-appLanguage":
+                // 系统和 Xcode 传的设置参数 (-AppleLocale en_US 等), 不是命令行模式
+                idx += 2
+                continue
             case "-h", "--help":
                 opts.helpRequested = true
                 sawCLI = true

@@ -26,5 +26,7 @@ final class BackgroundTests: XCTestCase {
     func testBackgroundArgumentIsNotCLI() {
         XCTAssertNil(CLI.run(args: ["ToolulaCleaner", "--background"]), "--background 是图形界面模式")
         XCTAssertNil(CLI.run(args: ["ToolulaCleaner", "--background", "--demo"]))
+        XCTAssertNil(CLI.run(args: ["ToolulaCleaner", "--demo", "-AppleLocale", "en_US", "-AppleLanguages", "(en)"]),
+                     "系统传的设置参数不是命令行模式")
     }
 }
