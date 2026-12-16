@@ -62,6 +62,10 @@ struct ToolulaCleanerApp: App {
                 .onAppear {
                     // 关掉窗口后再从 Dock 打开, 窗口会重新创建: 下面这些只做一次 (扫描结果都还在)
                     guard !MainWindow.didSetUp else { return }
+                    // 轻量进程启动时系统自己开的窗口: 不扫描, 马上关掉 (WindowSetup 已经把它变成透明)
+                    if Background.launchedHidden && !Background.revealed { return }
+                    let s = store
+                    Background.isBusy = { s.isScanning || s.cleaning }
                     MainWindow.didSetUp = true
                     AppAppearance.apply(.current)
                     uninstall.cleaner = store
@@ -106,6 +110,7 @@ struct ToolulaCleanerApp: App {
             uninstall.relocalize()
             SystemInfo.shared.loadHardware()
         }
+        .hiddenOnBackgroundLaunch()
         .defaultSize(width: WindowSetup.size.width, height: WindowSetup.size.height)
         .windowStyle(.hiddenTitleBar)
         .commands {
@@ -135,6 +140,7 @@ struct ToolulaCleanerApp: App {
 
         MenuBarExtra(isInserted: $menuBar) {
             MenuBarContent()
+                .background(MainWindow.Registrar())
                 .id(language)
                 .environment(\.locale, Locale(identifier: AppLanguage.resolved))
                 .environmentObject(store)
@@ -156,8 +162,21 @@ enum SimulatorShutdown {
 // MARK: - 关掉窗口后点 Dock 图标重新打开
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // 轻量进程: 一开始就不显示 Dock 图标
+        if Background.launchedHidden { NSApp.setActivationPolicy(.accessory) }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppAppearance.apply(.current)
+        Background.install()
+        // 轻量进程没有窗口, 拿不到 openWindow: 用一个不显示的视图把它取出来
+        if Background.launchedHidden {
+            let host = NSHostingView(rootView: MainWindow.Grabber())
+            host.frame = NSRect(x: 0, y: 0, width: 1, height: 1)
+            host.layoutSubtreeIfNeeded()
+            MainWindow.grabberHost = host
+        }
         // 关机 / 重启时先把模拟器关掉: 开着的 iOS 模拟器会让 macOS 多等半分钟
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willPowerOffNotification, object: nil, queue: nil) { _ in
             guard SimulatorShutdown.enabled, Commands.hasSimulators else { return }
@@ -179,8 +198,10 @@ enum MainWindow {
     static var open: (() -> Void)?
 
     /// 已经有主窗口 (最小化 / 隐藏) 就把它拿到前面; 窗口被关掉了就新开一个
-    @discardableResult
+    @MainActor @discardableResult
     static func show() -> Bool {
+        if Background.launchedHidden { Background.revealed = true }
+        if NSApp.activationPolicy() != .regular { NSApp.setActivationPolicy(.regular) }
         NSApp.unhide(nil)
         if let w = NSApp.windows.first(where: { $0.canBecomeMain && !($0 is NSPanel) && $0.contentView != nil && $0.identifier?.rawValue.hasPrefix(id) == true }) {
             if w.isMiniaturized { w.deminiaturize(nil) }
@@ -192,6 +213,23 @@ enum MainWindow {
         open()
         NSApp.activate()
         return true
+    }
+
+    /// 是不是主窗口 (不算菜单栏卡片和其他小窗口)
+    static func isMain(_ w: NSWindow) -> Bool {
+        !(w is NSPanel) && w.identifier?.rawValue.hasPrefix(id) == true
+    }
+
+    static var grabberHost: NSView?
+
+    /// 不放进窗口也能取出 openWindow (body 一算就交出去)
+    struct Grabber: View {
+        @Environment(\.openWindow) private var openWindow
+        var body: some View {
+            let w = openWindow
+            MainWindow.open = MainWindow.open ?? { w(id: MainWindow.id) }
+            return Color.clear.frame(width: 1, height: 1)
+        }
     }
 
     /// 放在窗口里, 把 openWindow 交给 MainWindow
@@ -264,5 +302,16 @@ enum MenuBarPreview {
         window = w
         // 内容量好高度后再贴合一次
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { w.setContentSize(host.fittingSize) }
+    }
+}
+
+extension Scene {
+    /// 轻量进程 (--background) 启动时不开主窗口
+    func hiddenOnBackgroundLaunch() -> some Scene {
+        if #available(macOS 15.0, *) {
+            return defaultLaunchBehavior(Background.launchedHidden ? .suppressed : .automatic)
+        } else {
+            return self
+        }
     }
 }

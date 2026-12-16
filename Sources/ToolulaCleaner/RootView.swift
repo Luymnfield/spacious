@@ -65,6 +65,12 @@ struct RootView: View {
         .onAppear {
             Task.detached(priority: .background) { Vault.purgeExpired() }
             // 产品截图: --demo 时 SPACIOUS_PAGE=uninstall / memory / … 或 category:<类别> 直接打开那一页
+            // 测后台占用: --demo 时 SPACIOUS_CLOSE_AFTER=秒数 过一会儿自己关掉主窗口
+            if Demo.on, let s = ProcessInfo.processInfo.environment["SPACIOUS_CLOSE_AFTER"].flatMap(Double.init) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + s) {
+                    NSApp.windows.first(where: { MainWindow.isMain($0) })?.performClose(nil)
+                }
+            }
             guard Demo.on, let p = ProcessInfo.processInfo.environment["SPACIOUS_PAGE"] else { return }
             switch p {
             case "uninstall": store.section = .uninstall
@@ -322,6 +328,7 @@ struct SettingsMenu: View {
     @State private var simShutdown = SimulatorShutdown.enabled
     @State private var external = CleanerStore.defaults.bool(forKey: ProjectJunk.externalKey)
     @AppStorage("menuBarExtra") private var menuBar = true
+    @State private var keepRunning = Background.enabled
     @AppStorage(AgentUsageMonitor.settingKey) private var showAgentUsage = true
 
     /// 「语言」后面总带上英文 Language, 看不懂当前语言的人也能找到
@@ -339,6 +346,8 @@ struct SettingsMenu: View {
             Toggle(L("每周自动清理会重新生成的缓存"), isOn: Binding(get: { autoClean }, set: { autoClean = $0; Weekly.autoClean = $0 }))
             Divider()
             Toggle(L("在菜单栏显示 Spacious"), isOn: $menuBar)
+            Toggle(L("关闭窗口后在菜单栏继续运行"), isOn: Binding(get: { keepRunning }, set: { keepRunning = $0; Background.enabled = $0 }))
+                .disabled(!menuBar)
             Toggle(L("在菜单栏显示 AI 编程助手用量"), isOn: $showAgentUsage)
             Toggle(L("关机时先关掉模拟器（关机更快）"), isOn: Binding(get: { simShutdown }, set: { simShutdown = $0; SimulatorShutdown.enabled = $0 }))
             Toggle(L("也在外接硬盘上找开发项目"), isOn: Binding(get: { external }, set: {
