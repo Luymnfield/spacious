@@ -103,6 +103,8 @@ struct Toast: Equatable {
 
 @MainActor
 final class CleanerStore: ObservableObject {
+    /// 主窗口和菜单栏卡片共用一个
+    static let shared = CleanerStore()
     /// 清理记录和清理设置存在这里. 端到端测试 (--fake-home) 时用单独的设置文件, 不混进真实记录
     nonisolated(unsafe) static var defaults = UserDefaults.standard
 

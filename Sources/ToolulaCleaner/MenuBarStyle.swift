@@ -98,11 +98,6 @@ private struct MenuBarWindowStyler: NSViewRepresentable {
             w.hasShadow = true
             clear(top)
             if let cv = w.contentView {
-                // SwiftUI 在卡片后面垫了方形的底 (卡片内容之前、没有子视图的整块视图): 藏起来
-                let ours = cv.subviews.firstIndex { isAncestor(of: $0) } ?? cv.subviews.count
-                for v in cv.subviews.prefix(ours) where v.subviews.isEmpty && v.frame.width >= cv.bounds.width - 2 {
-                    v.isHidden = true
-                }
                 // 兜底: 整个窗口内容按卡片的圆角裁掉
                 cv.wantsLayer = true
                 cv.layer?.cornerRadius = MenuBarStyle.radius
@@ -111,12 +106,6 @@ private struct MenuBarWindowStyler: NSViewRepresentable {
             }
             Self.debugDump(w)
             DispatchQueue.main.async { w.invalidateShadow() }
-        }
-
-        private func isAncestor(of v: NSView) -> Bool {
-            var p: NSView? = self
-            while let x = p { if x === v { return true }; p = x.superview }
-            return false
         }
 
         /// 系统的毛玻璃藏起来, 各层的底色、圆角遮罩、边框都去掉 (我们自己的毛玻璃除外)

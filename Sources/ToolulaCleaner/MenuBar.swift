@@ -196,7 +196,7 @@ struct MenuBarContent: View {
     @ObservedObject var info = SystemInfo.shared
     @ObservedObject var mem = MemoryMonitor.shared
     @ObservedObject var agentUsage = AgentUsageMonitor.shared
-    @Environment(\.dismiss) private var dismiss
+    private func dismiss() { MenuBarPanel.close() }
     @AppStorage("menuBarExtra") private var menuBar = true
     @AppStorage(AgentUsageMonitor.settingKey) private var showAgentUsage = true
     @AppStorage(MenuBarStyle.opacityKey) private var opacity = 1.0
