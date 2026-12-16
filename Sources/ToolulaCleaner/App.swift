@@ -310,10 +310,9 @@ enum MenuBarPreview {
     static var window: NSWindow?
     static func show(store: CleanerStore) {
         let host = NSHostingView(rootView: MenuBarContent().environmentObject(store))
-        let w = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.titled, .fullSizeContentView],
+        // 和真的菜单栏卡片一样: 无边框透明窗口, 外形由 MenuBarChrome 画
+        let w = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.borderless],
                          backing: .buffered, defer: false)
-        w.titlebarAppearsTransparent = true
-        w.titleVisibility = .hidden
         w.title = "Spacious Menu Bar Preview"
         w.contentView = host
         w.setContentSize(host.fittingSize)

@@ -334,6 +334,7 @@ struct SettingsMenu: View {
     @AppStorage("menuBarExtra") private var menuBar = true
     @State private var keepRunning = Background.enabled
     @AppStorage(AgentUsageMonitor.settingKey) private var showAgentUsage = true
+    @AppStorage(MenuBarStyle.opacityKey) private var menuBarOpacity = 1.0
     @State private var loginError: String?
     @ObservedObject private var updates = Updates.shared
 
@@ -361,6 +362,10 @@ struct SettingsMenu: View {
             Toggle(L("在菜单栏显示 Spacious"), isOn: $menuBar)
             Toggle(L("关闭窗口或退出后仍在菜单栏运行"), isOn: Binding(get: { keepRunning }, set: { keepRunning = $0; Background.enabled = $0 }))
                 .disabled(!menuBar)
+            Picker(L("菜单栏卡片透明度"), selection: $menuBarOpacity) {
+                ForEach(MenuBarStyle.levels, id: \.self) { Text(verbatim: MenuBarStyle.label($0)).tag($0) }
+            }
+            .disabled(!menuBar)
             Toggle(L("在菜单栏显示 AI 编程助手用量"), isOn: $showAgentUsage)
             Toggle(L("关机时先关掉模拟器（关机更快）"), isOn: Binding(get: { simShutdown }, set: { simShutdown = $0; SimulatorShutdown.enabled = $0 }))
             Toggle(L("也在外接硬盘上找开发项目"), isOn: Binding(get: { external }, set: {

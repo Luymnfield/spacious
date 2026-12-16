@@ -7907,5 +7907,27 @@
   "pt": "Abrir definições de Itens de início",
   "ru": "Открыть настройки объектов входа",
   "zh-Hant": "打開登入項目設定"
+ },
+ "菜单栏卡片透明度": {
+  "de": "Transparenz der Menüleisten-Karte",
+  "en": "Menu Bar Card Transparency",
+  "es": "Transparencia de la tarjeta de la barra de menús",
+  "fr": "Transparence de la carte de la barre des menus",
+  "ja": "メニューバーカードの透明度",
+  "ko": "메뉴 막대 카드 투명도",
+  "pt": "Transparência do cartão da barra de menus",
+  "ru": "Прозрачность карточки в строке меню",
+  "zh-Hant": "選單列卡片透明度"
+ },
+ "不透明": {
+  "de": "Deckend",
+  "en": "Opaque",
+  "es": "Opaca",
+  "fr": "Opaque",
+  "ja": "不透明",
+  "ko": "불투명",
+  "pt": "Opaco",
+  "ru": "Непрозрачная",
+  "zh-Hant": "不透明"
  }
 }

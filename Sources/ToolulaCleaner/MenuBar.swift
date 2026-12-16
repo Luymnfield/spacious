@@ -199,6 +199,7 @@ struct MenuBarContent: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("menuBarExtra") private var menuBar = true
     @AppStorage(AgentUsageMonitor.settingKey) private var showAgentUsage = true
+    @AppStorage(MenuBarStyle.opacityKey) private var opacity = 1.0
     @ObservedObject var utilities = UtilitiesManager.shared
     @State private var pressureHover = false
     @State private var junkHover = false
@@ -222,7 +223,7 @@ struct MenuBarContent: View {
         .scrollDisabled(contentHeight <= limit)
         .frame(width: 348, height: contentHeight > 0 ? min(contentHeight, limit) : nil)
         .onPreferenceChange(MenuBarHeightKey.self) { contentHeight = $0 }
-        .background(Palette.canvas)
+        .modifier(MenuBarChrome(opacity: MenuBarStyle.demoOpacity ?? opacity))
     }
 
     private var content: some View {
@@ -243,7 +244,6 @@ struct MenuBarContent: View {
         }
         .padding(14)
         .frame(width: 348)
-        .background(Palette.canvas)
         .foregroundStyle(Palette.text)
         .tint(Palette.ink)
         .onAppear {
