@@ -210,6 +210,9 @@ struct MenuBarContent: View {
 
     /// 内容的实际高度; 超过屏幕可用高度时 (例如 13 英寸屏幕) 改为滚动
     @State private var contentHeight: CGFloat = 0
+    /// 屏幕不够高时收紧间距
+    @State private var compact = false
+    @State private var atBottom = false
 
     var body: some View {
         let limit = MenuBarFormatter.maxPopoverHeight(screenHeight: NSScreen.main?.visibleFrame.height)
@@ -221,13 +224,26 @@ struct MenuBarContent: View {
         }
         .scrollIndicators(contentHeight > limit ? .automatic : .never)
         .scrollDisabled(contentHeight <= limit)
+        .modifier(ScrolledToBottom(atBottom: $atBottom))
+        // 放不下、还没滚到底: 底部渐隐, 看得出下面还有内容 (不是被截断了)
+        .mask {
+            VStack(spacing: 0) {
+                Color.black
+                LinearGradient(colors: [.black, .black.opacity(contentHeight > limit && !atBottom ? 0 : 1)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 36)
+            }
+        }
         .frame(width: 348, height: contentHeight > 0 ? min(contentHeight, limit) : nil)
-        .onPreferenceChange(MenuBarHeightKey.self) { contentHeight = $0 }
+        .onPreferenceChange(MenuBarHeightKey.self) { h in
+            contentHeight = h
+            // 屏幕不够高: 先把间距收紧, 尽量不用滚动
+            if h > limit && !compact { compact = true }
+        }
         .modifier(MenuBarChrome(opacity: MenuBarStyle.demoOpacity ?? opacity))
     }
 
     private var content: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: compact ? 7 : 10) {
             header
             if let disk = info.systemDisk {
                 diskCard(disk)
@@ -242,7 +258,8 @@ struct MenuBarContent: View {
             Hairline(subtle: true)
             footerBar
         }
-        .padding(14)
+        .padding(.horizontal, 14)
+        .padding(.vertical, compact ? 10 : 14)
         .frame(width: 348)
         .foregroundStyle(Palette.text)
         .tint(Palette.ink)
@@ -986,4 +1003,18 @@ struct UtilityTile: View {
 private struct MenuBarHeightKey: PreferenceKey {
     static let defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+}
+
+/// 菜单栏卡片滚到底了没有 (macOS 15 起; 更早的系统一直当作没到底)
+private struct ScrolledToBottom: ViewModifier {
+    @Binding var atBottom: Bool
+    func body(content: Content) -> some View {
+        if #available(macOS 15, *) {
+            content.onScrollGeometryChange(for: Bool.self) { g in
+                g.contentOffset.y + g.containerSize.height >= g.contentSize.height - 4
+            } action: { _, v in atBottom = v }
+        } else {
+            content
+        }
+    }
 }

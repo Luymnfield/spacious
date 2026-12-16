@@ -5,7 +5,7 @@ import SwiftUI
 enum MenuBarStyle {
     static let opacityKey = "menuBarOpacity"
     /// 设置里可选的不透明度 (1 = 不透明)
-    static let levels: [Double] = [1, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6]
+    static let levels: [Double] = [1, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2]
 
     /// 截图用: 演示模式下 SPACIOUS_MENUBAR_OPACITY=0.8 (不改真实设置)
     static let demoOpacity: Double? = Demo.on ? ProcessInfo.processInfo.environment["SPACIOUS_MENUBAR_OPACITY"].flatMap(Double.init) : nil
