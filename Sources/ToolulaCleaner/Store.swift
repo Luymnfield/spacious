@@ -11,6 +11,7 @@ enum Section: Hashable {
     case maintenance
     case memory
     case utilities
+    case recovery
 }
 
 struct CategoryState {

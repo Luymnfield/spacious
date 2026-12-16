@@ -128,6 +128,7 @@ struct ToolulaCleanerApp: App {
                 Button(L("维护")) { store.section = .maintenance }.keyboardShortcut("7")
                 Button(L("监控")) { store.section = .memory }.keyboardShortcut("8")
                 Button(L("工具")) { store.section = .utilities }.keyboardShortcut("9")
+                Button(L("找回")) { store.section = .recovery }.keyboardShortcut("0")
                 Divider()
             }
         }
@@ -228,11 +229,15 @@ enum AppAppearance: String, CaseIterable, Identifiable {
         case .dark: return "moon"
         }
     }
+    /// 产品截图: --demo 时可以用环境变量 SPACIOUS_APPEARANCE=light|dark 指定外观, 不改真实设置
+    static var demoOverride: AppAppearance? {
+        Demo.on ? ProcessInfo.processInfo.environment["SPACIOUS_APPEARANCE"].flatMap(AppAppearance.init(rawValue:)) : nil
+    }
     static var current: AppAppearance {
-        AppAppearance(rawValue: UserDefaults.standard.string(forKey: "appearance") ?? "") ?? .system
+        demoOverride ?? AppAppearance(rawValue: UserDefaults.standard.string(forKey: "appearance") ?? "") ?? .system
     }
     static func apply(_ a: AppAppearance) {
-        UserDefaults.standard.set(a.rawValue, forKey: "appearance")
+        if demoOverride == nil { UserDefaults.standard.set(a.rawValue, forKey: "appearance") }
         switch a {
         case .system: NSApp.appearance = nil
         case .light: NSApp.appearance = NSAppearance(named: .aqua)

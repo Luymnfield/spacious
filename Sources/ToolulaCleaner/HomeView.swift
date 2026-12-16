@@ -11,15 +11,11 @@ struct HomeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 20) {
                 header
                 if !store.hasFullDiskAccess { AccessBanner() }
                 hero
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(L("工具")).font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.muted)
-                        .tracking(0.3)
-                    grid
-                }
+                grid
                 HStack(alignment: .top, spacing: 16) {
                     historyBox
                     safetyBox
@@ -35,9 +31,8 @@ struct HomeView: View {
     var header: some View {
         HStack(alignment: .center, spacing: 16) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(L("概览")).font(.system(size: 28, weight: .semibold)).tracking(-0.4)
+                Text(L("概览")).font(.system(size: 26, weight: .semibold)).tracking(-0.5)
                 HStack(spacing: 7) {
-                    Circle().fill(store.isScanning ? Palette.amber : Palette.gold).frame(width: 7, height: 7)
                     Group {
                         if store.isScanning { Text(L("正在扫描 %@…", "\(store.scanningTitle ?? "")")) }
                         else if let d = store.lastScan { Text(L("上次扫描 ")) + Text(d, style: .time) }
@@ -50,13 +45,14 @@ struct HomeView: View {
             // 电脑和内存: 点一下看内存
             Button { store.section = .memory } label: {
                 HStack(spacing: 9) {
-                    Circle().fill(mem.snap.pressure.color).frame(width: 7.5, height: 7.5)
+                    Circle().fill(mem.snap.pressure.color).frame(width: 6, height: 6)
+                        .background(Circle().fill(mem.snap.pressure.color.opacity(0.18)).frame(width: 12, height: 12))
                     Text(L("内存压力：%@", "\(mem.snap.pressure.title)"))
-                        .font(.system(size: 12.5, weight: .medium))
+                        .font(.system(size: 12, weight: .regular)).foregroundStyle(Palette.muted)
                     Image(systemName: "chevron.right").font(.system(size: 10.5, weight: .semibold)).foregroundStyle(Palette.muted)
                 }
-                .padding(.horizontal, 14).padding(.vertical, 8)
-                .card(hover: machineHover, radius: 11)
+                .padding(.horizontal, 13).frame(height: 30)
+                .background(Capsule().fill(Palette.text.opacity(machineHover ? 0.075 : 0.045)))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -76,12 +72,7 @@ struct HomeView: View {
                         .font(.system(size: 12.5, weight: .medium))
                         .foregroundStyle(Palette.muted)
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text(store.anyScanned ? Scanner.bytes(heroTotal) : "—")
-                            .font(.system(size: 46, weight: .semibold, design: .rounded))
-                            .tracking(-0.8)
-                            .monospacedDigit()
-                            .foregroundStyle(Palette.display)
-                            .contentTransition(.numericText())
+                        HeroNumber(text: store.anyScanned ? Scanner.bytes(heroTotal) : "—", size: 66)
                             .animation(.easeOut, value: heroTotal)
                         if store.isScanning { ProgressView().controlSize(.small) }
                         if let g = ScanHistory.shared.weeklyGrowth(), abs(g) >= 500_000_000 {
@@ -95,17 +86,19 @@ struct HomeView: View {
             if store.anyScanned {
                 heroProportionBar
             }
-            HStack(spacing: 12) {
-                TierCard(title: L("放心删"), hint: L("会自己重新生成"), value: store.safeTotal, color: Palette.ink,
+            HStack(spacing: 0) {
+                TierCard(title: L("放心删"), hint: L("会自己重新生成"), value: store.safeTotal, color: Palette.display,
                          scanned: store.anyScanned, id: "tier-safe") {
                     store.selectSafeOnly()
                     store.show(L("只勾选了会自己重新生成的"))
                 }
-                TierCard(title: L("看一眼再删"), hint: L("删前确认一下"), value: store.reviewTotal, color: Palette.amber,
+                Rectangle().fill(Palette.hairline).frame(width: 0.5, height: 52)
+                TierCard(title: L("看一眼再删"), hint: L("删前确认一下"), value: store.reviewTotal, color: Palette.gold,
                          scanned: store.anyScanned, id: "tier-review") {
                     store.section = .category(store.biggestReviewKind ?? .systemData)
                 }
-                TierCard(title: L("你自己的文件"), hint: L("下载、大文件、废纸篓"), value: store.yourTotal, color: Palette.muted,
+                Rectangle().fill(Palette.hairline).frame(width: 0.5, height: 52)
+                TierCard(title: L("你自己的文件"), hint: L("下载、大文件、废纸篓"), value: store.yourTotal, color: Palette.mist,
                          scanned: store.anyScanned, id: "tier-yours") {
                     store.section = .category(.downloads)
                 }
@@ -156,7 +149,7 @@ struct HomeView: View {
                 .accessibilityIdentifier("home-clean")
             }
         }
-        .padding(24)
+        .padding(.horizontal, 28).padding(.top, 26).padding(.bottom, 20)
         .card(radius: 18)
     }
 
@@ -167,67 +160,64 @@ struct HomeView: View {
         let y = max(0, Double(store.yourTotal))
         let total = max(1, s + r + y)
         return GeometryReader { g in
-            HStack(spacing: 2) {
-                if s > 0 {
-                    RoundedRectangle(cornerRadius: 3).fill(Palette.ink)
-                        .frame(width: max(4, (g.size.width - 4) * s / total))
-                }
-                if r > 0 {
-                    RoundedRectangle(cornerRadius: 3).fill(Palette.amber)
-                        .frame(width: max(4, (g.size.width - 4) * r / total))
-                }
-                if y > 0 {
-                    RoundedRectangle(cornerRadius: 3).fill(Palette.mist)
-                        .frame(width: max(4, (g.size.width - 4) * y / total))
+            let parts = [(s, Palette.display), (r, Palette.gold), (y, Palette.mist)].filter { $0.0 > 0 }
+            let w = g.size.width - CGFloat(max(0, parts.count - 1)) * 3
+            HStack(spacing: 3) {
+                ForEach(Array(parts.enumerated()), id: \.offset) { _, p in
+                    Capsule().fill(p.1).frame(width: max(6, w * p.0 / total))
                 }
                 Spacer(minLength: 0)
             }
-            .padding(1.5)
-            .background(Capsule().fill(Palette.well))
         }
         .frame(height: 8)
     }
 
     var grid: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 16), GridItem(.flexible(), spacing: 16)], spacing: 16) {
-            ForEach(CategoryKind.allCases) { k in
-                CategoryCard(kind: k, state: store.state(k)) { store.section = .category(k) }
+        HStack(alignment: .top, spacing: 16) {
+            Panel(title: L("清理")) {
+                ForEach(Array(CategoryKind.allCases.enumerated()), id: \.element) { i, k in
+                    if i > 0 { InsetDivider(leading: 58, trailing: 16) }
+                    CategoryCard(kind: k, state: store.state(k)) { store.section = .category(k) }
+                }
             }
-            HomeCard(icon: "xmark.app", title: L("卸载应用"), desc: L("连同设置、缓存和数据一起删干净，也能清理已删除应用的残留")) {
-                store.section = .uninstall
-            } trailing: {
-                if un.apps.isEmpty { Text(L("打开查看")).font(.callout).foregroundStyle(.tertiary) }
-                else { Text(L("%@ 个应用", "\(un.apps.count)")).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit() }
+            .frame(maxWidth: .infinity)
+            Panel(title: L("工具")) {
+                HomeCard(icon: "xmark.app", title: L("卸载应用"), desc: L("连同设置、缓存和数据一起删干净，也能清理已删除应用的残留")) {
+                    store.section = .uninstall
+                } trailing: {
+                    if !un.apps.isEmpty { Text(L("%@ 个应用", "\(un.apps.count)")).font(.system(size: 12)).foregroundStyle(Palette.muted).monospacedDigit() }
+                }
+                InsetDivider(leading: 58, trailing: 16)
+                HomeCard(icon: "power", title: L("启动项"), desc: L("登录或开机时自动运行的后台程序，关掉不用的")) {
+                    store.section = .startup
+                } trailing: {
+                    if startup.loaded { Text(L("%@ 个开启", "\(startup.enabledCount)")).font(.system(size: 12)).foregroundStyle(Palette.muted).monospacedDigit() }
+                }
+                InsetDivider(leading: 58, trailing: 16)
+                HomeCard(icon: "doc.on.doc", title: L("重复文件"), desc: L("内容完全一样的文件，每组留一份")) {
+                    store.section = .duplicates
+                } trailing: {
+                    if dup.scanning { ProgressView().controlSize(.small) }
+                    else if dup.scanned { Text(dup.wasted > 0 ? Scanner.bytes(dup.wasted) : L("很干净")).font(.system(size: 12)).foregroundStyle(Palette.muted).monospacedDigit() }
+                }
+                InsetDivider(leading: 58, trailing: 16)
+                HomeCard(icon: "square.grid.2x2", title: L("空间地图"), desc: L("看看空间都被谁占了，一层层点进去找")) {
+                    store.section = .diskMap
+                } trailing: { EmptyView() }
+                InsetDivider(leading: 58, trailing: 16)
+                HomeCard(icon: "wrench.and.screwdriver", title: L("系统维护"), desc: L("刷新 DNS、缩略图、字体与打开方式等系统缓存")) {
+                    store.section = .maintenance
+                } trailing: {
+                    Text(L("%@ 项", "\(Maintenance.tasks.count)")).font(.system(size: 12)).foregroundStyle(Palette.muted).monospacedDigit()
+                }
+                InsetDivider(leading: 58, trailing: 16)
+                HomeCard(icon: "waveform.path.ecg", title: L("系统监控"), desc: L("实时查看 CPU、内存压力、磁盘读写和网络流量")) {
+                    store.section = .memory
+                } trailing: {
+                    Text(mem.snap.pressure.title).font(.system(size: 12)).foregroundStyle(mem.snap.pressure == .normal ? Palette.muted : mem.snap.pressure.color)
+                }
             }
-            HomeCard(icon: "power", title: L("启动项"), desc: L("登录或开机时自动运行的后台程序，关掉不用的")) {
-                store.section = .startup
-            } trailing: {
-                if startup.loaded { Text(L("%@ 个开启", "\(startup.enabledCount)")).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit() }
-                else { Text(L("打开查看")).font(.callout).foregroundStyle(.tertiary) }
-            }
-            HomeCard(icon: "doc.on.doc", title: L("重复文件"), desc: L("内容完全一样的文件，每组留一份")) {
-                store.section = .duplicates
-            } trailing: {
-                if dup.scanning { ProgressView().controlSize(.small) }
-                else if dup.scanned { Text(dup.wasted > 0 ? Scanner.bytes(dup.wasted) : L("很干净")).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit() }
-                else { Text(L("未扫描")).font(.callout).foregroundStyle(.tertiary) }
-            }
-            HomeCard(icon: "square.grid.2x2", title: L("空间地图"), desc: L("看看空间都被谁占了，一层层点进去找")) {
-                store.section = .diskMap
-            } trailing: {
-                Text(L("打开查看")).font(.callout).foregroundStyle(.tertiary)
-            }
-            HomeCard(icon: "wrench.and.screwdriver", title: L("系统维护"), desc: L("刷新 DNS、缩略图、字体与打开方式等系统缓存")) {
-                store.section = .maintenance
-            } trailing: {
-                Text(L("%@ 项", "\(Maintenance.tasks.count)")).font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit()
-            }
-            HomeCard(icon: "waveform.path.ecg", title: L("系统监控"), desc: L("实时查看 CPU、内存压力、磁盘读写和网络流量")) {
-                store.section = .memory
-            } trailing: {
-                Text(mem.snap.pressure.title)
-                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(mem.snap.pressure.color)
-            }
+            .frame(width: 330)
         }
     }
 
@@ -310,27 +300,64 @@ struct HomeCard<Trailing: View>: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(alignment: .center, spacing: 14) {
-                IconBadge(icon: icon, size: 42)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.system(size: 14.5, weight: .semibold)).tracking(-0.15)
+            HStack(alignment: .center, spacing: 12) {
+                IconBadge(icon: icon, size: 30)
+                VStack(alignment: .leading, spacing: 1.5) {
+                    Text(title).font(.system(size: 13.5, weight: .medium)).tracking(-0.1)
                     Text(desc).font(.system(size: 12)).foregroundStyle(Palette.muted)
-                        .lineSpacing(1.5)
-                        .lineLimit(4).fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1).truncationMode(.tail)
                 }
                 Spacer(minLength: 8)
                 trailing()
-                Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(.tertiary)
+                Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(.tertiary)
+                    .opacity(hover ? 1 : 0.45)
             }
-            .padding(15)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .card(hover: hover)
+            .padding(.horizontal, 16).frame(height: 54)
+            .background(hover ? Color.primary.opacity(0.03) : .clear)
             .contentShape(Rectangle())
+            .help(desc)
         }
         .buttonStyle(.plain)
         .focusEffectDisabled()
         .onHover { hover = $0 }
         .animation(.easeOut(duration: 0.12), value: hover)
+    }
+}
+
+/// 主页上的一块面板: 小标题 + 一列用细线隔开的行
+struct Panel<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title).font(.system(size: 13, weight: .semibold))
+                .padding(.horizontal, 16).frame(height: 40)
+            Hairline(subtle: true).padding(.horizontal, 16)
+            content()
+        }
+        .padding(.bottom, 4)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .card(radius: 16)
+    }
+}
+
+/// 主页大数字: 细字重的数字 + 小一号的单位 (61.1 GB)
+struct HeroNumber: View {
+    let text: String
+    var size: CGFloat = 66
+    var body: some View {
+        let parts = text.split(separator: " ", maxSplits: 1).map(String.init)
+        HStack(alignment: .firstTextBaseline, spacing: size * 0.1) {
+            Text(parts.first ?? text)
+                .font(.system(size: size, weight: .light)).tracking(-size * 0.035)
+                .foregroundStyle(Palette.display)
+                .contentTransition(.numericText())
+            if parts.count > 1 {
+                Text(parts[1]).font(.system(size: size * 0.4, weight: .regular)).foregroundStyle(Palette.muted)
+            }
+        }
+        .monospacedDigit()
     }
 }
 
@@ -352,15 +379,15 @@ struct CategoryCard: View {
         } else if state.scanned {
             VStack(alignment: .trailing, spacing: 2) {
                 Text(state.total > 0 ? Scanner.bytes(state.total) : L("很干净"))
-                    .font(.system(size: 14, weight: .semibold, design: .rounded)).monospacedDigit()
-                    .foregroundStyle(state.total > 0 ? Palette.text : Palette.gold)
+                    .font(.system(size: 13.5, weight: .medium)).monospacedDigit()
+                    .foregroundStyle(state.total > 0 ? Palette.text : Palette.muted)
                 if state.total > 0, state.selectedSize != state.total {
                     Text(state.selectedSize == 0 ? L("未勾选") : L("已选 %@", "\(Scanner.bytes(state.selectedSize))"))
                         .font(.system(size: 11)).foregroundStyle(Palette.muted).monospacedDigit()
                 }
             }
         } else {
-            Text(L("未扫描")).font(.callout).foregroundStyle(.tertiary)
+            Text(L("未扫描")).font(.system(size: 12)).foregroundStyle(.tertiary)
         }
     }
 }
@@ -377,26 +404,23 @@ struct TierCard: View {
     @State private var hover = false
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 12, style: .continuous)
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 7) {
-                    Circle().fill(color).frame(width: 8, height: 8)
-                    Text(title).font(.system(size: 13, weight: .semibold))
+                    RoundedRectangle(cornerRadius: 2, style: .continuous).fill(color).frame(width: 7, height: 7)
+                    Text(title).font(.system(size: 12, weight: .medium)).foregroundStyle(Palette.muted)
                         .lineLimit(1).minimumScaleFactor(0.8)
                     Spacer(minLength: 0)
-                    Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold)).foregroundStyle(.tertiary).opacity(hover ? 1 : 0.35)
+                    Image(systemName: "chevron.right").font(.system(size: 9.5, weight: .semibold)).foregroundStyle(.tertiary).opacity(hover ? 1 : 0)
                 }
                 Text(scanned ? Scanner.bytes(value) : "—")
-                    .font(.system(size: 22, weight: .semibold, design: .rounded)).monospacedDigit()
-                    .foregroundStyle(color)
+                    .font(.system(size: 19, weight: .medium)).tracking(-0.3).monospacedDigit()
                     .contentTransition(.numericText())
-                Text(hint).font(.system(size: 11.5)).foregroundStyle(Palette.muted).lineLimit(1).minimumScaleFactor(0.78)
+                Text(hint).font(.system(size: 11.5)).foregroundStyle(Palette.muted.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.78)
             }
-            .padding(14)
+            .padding(.horizontal, 18).padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(shape.fill(color.opacity(hover ? 0.095 : 0.05)))
-            .overlay(shape.strokeBorder(color.opacity(hover ? 0.28 : 0.14), lineWidth: 0.75))
+            .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.primary.opacity(hover ? 0.03 : 0)))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

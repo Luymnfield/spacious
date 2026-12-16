@@ -26,6 +26,7 @@ struct RootView: View {
                 case .maintenance: MaintenanceView()
                 case .memory: MemoryView()
                 case .utilities: UtilitiesView()
+                case .recovery: RecoveryView()
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -61,6 +62,22 @@ struct RootView: View {
             }
         }
         .sheet(isPresented: $store.showFailures) { FailureSheet() }
+        .onAppear {
+            // 产品截图: --demo 时 SPACIOUS_PAGE=uninstall / memory / … 或 category:<类别> 直接打开那一页
+            guard Demo.on, let p = ProcessInfo.processInfo.environment["SPACIOUS_PAGE"] else { return }
+            switch p {
+            case "uninstall": store.section = .uninstall
+            case "startup": store.section = .startup
+            case "duplicates": store.section = .duplicates
+            case "space": store.section = .diskMap
+            case "maintenance": store.section = .maintenance
+            case "memory": store.section = .memory
+            case "utilities": store.section = .utilities
+            case "recovery": store.section = .recovery
+            default:
+                if p.hasPrefix("category:"), let k = CategoryKind(rawValue: String(p.dropFirst(9))) { store.section = .category(k) }
+            }
+        }
         .toolbar {
         }
         .navigationTitle("Spacious")
@@ -94,10 +111,23 @@ struct RootView: View {
         }
         .frame(width: 218)
         .frame(maxHeight: .infinity, alignment: .top)
-        .background(Palette.sidebar.ignoresSafeArea())
+        .foregroundStyle(Color(red: 0.91, green: 0.90, blue: 0.86))
+        // 侧栏永远是深墨蓝: 里面的控件按深色外观画
+        .environment(\.colorScheme, .dark)
+        .background(railBackground.ignoresSafeArea())
     }
 
     enum RailDisk { case full, small, none }
+
+    @Environment(\.colorScheme) private var scheme
+
+    /// 白天: 带一点蓝的深墨; 夜间: 更深, 和内容区拉开层次
+    var railBackground: some View {
+        LinearGradient(colors: scheme == .dark
+                       ? [Color(red: 0.075, green: 0.082, blue: 0.098), Color(red: 0.063, green: 0.067, blue: 0.082)]
+                       : [Color(red: 0.102, green: 0.125, blue: 0.188), Color(red: 0.078, green: 0.094, blue: 0.141)],
+                       startPoint: .top, endPoint: .bottom)
+    }
 
     func railBody(disk: RailDisk) -> some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -106,7 +136,7 @@ struct RootView: View {
                     Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 34, height: 34)
                     VStack(alignment: .leading, spacing: 1) {
                         Text(verbatim: "Spacious").font(.system(size: 14.5, weight: .semibold)).tracking(-0.2)
-                        Text(verbatim: "by Toolula").font(.system(size: 10.5, weight: .medium)).foregroundStyle(Palette.muted)
+                        Text(verbatim: "by Toolula").font(.system(size: 10.5, weight: .medium)).foregroundStyle(Palette.railMuted)
                     }
                     Spacer(minLength: 0)
                 }
@@ -152,13 +182,16 @@ struct RootView: View {
             RailButton(icon: "wand.and.stars", title: L("工具"), selected: store.section == .utilities,
                        sub: utilities.keepAwake ? L("防休眠") : nil, subColor: utilities.keepAwake ? Palette.gold : nil,
                        shortcut: "9") { store.section = .utilities }
+            RailButton(icon: "arrow.uturn.backward.circle", title: L("找回"), selected: store.section == .recovery, sub: nil, shortcut: "0") {
+                store.section = .recovery
+            }
             Spacer(minLength: 10)
             Hairline(subtle: true).padding(.bottom, 6)
             HStack(spacing: 0) {
                 SettingsMenu()
                 Spacer()
                 Link(destination: Toolula.website) {
-                    Image(systemName: "safari").font(.system(size: 13.5)).foregroundStyle(Palette.muted)
+                    Image(systemName: "safari").font(.system(size: 13.5)).foregroundStyle(Palette.railMuted)
                         .frame(width: 28, height: 28)
                         .contentShape(Rectangle())
                 }
@@ -183,19 +216,19 @@ struct SidebarDisk: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 12) {
                         ZStack {
-                            Circle().stroke(Palette.mist.opacity(0.32), lineWidth: 5.5)
+                            Circle().stroke(Color.white.opacity(0.09), lineWidth: 4)
                             Circle().trim(from: 0, to: d.usedFraction)
-                                .stroke(UsageBar(fraction: d.usedFraction).color, style: StrokeStyle(lineWidth: 5.5, lineCap: .round))
+                                .stroke(d.usedFraction > 0.9 ? Palette.rust : Palette.railAccent, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                                 .rotationEffect(.degrees(-90))
                             Text("\(Int((d.usedFraction * 100).rounded()))%")
                                 .font(.system(size: 10.5, weight: .semibold, design: .rounded)).monospacedDigit()
-                                .foregroundStyle(Palette.muted)
+                                .foregroundStyle(Palette.railText)
                         }
-                        .frame(width: 46, height: 46)
+                        .frame(width: 44, height: 44)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(SystemInfo.size(d.free)).font(.system(size: 17.5, weight: .semibold, design: .rounded)).monospacedDigit()
+                            Text(SystemInfo.size(d.free)).font(.system(size: 16.5, weight: .medium)).tracking(-0.2).monospacedDigit()
                                 .lineLimit(1).minimumScaleFactor(0.7)
-                            Text(L("可用 · 共 %@", SystemInfo.size(d.total))).font(.system(size: 11)).foregroundStyle(Palette.muted)
+                            Text(L("可用 · 共 %@", SystemInfo.size(d.total))).font(.system(size: 11)).foregroundStyle(Palette.railMuted)
                                 .lineLimit(1).minimumScaleFactor(0.7)
                         }
                         Spacer(minLength: 0)
@@ -207,11 +240,12 @@ struct SidebarDisk: View {
                             Text(info.chip.replacingOccurrences(of: "Apple ", with: "") + " · " + info.memory)
                                 .lineLimit(1).minimumScaleFactor(0.7)
                         }
-                        .font(.system(size: 11)).foregroundStyle(Palette.muted)
+                        .font(.system(size: 11)).foregroundStyle(Palette.railMuted)
                     }
                 }
-                .padding(12)
-                .card(hover: hover, radius: 13)
+                .padding(13)
+                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.white.opacity(hover ? 0.06 : 0.035)))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.white.opacity(0.07), lineWidth: 0.5))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -239,28 +273,29 @@ struct RailButton: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 9) {
-                RoundedRectangle(cornerRadius: 1.5)
-                    .fill(selected ? Palette.ink : .clear)
-                    .frame(width: 3, height: 15)
+            HStack(spacing: 10) {
                 Image(systemName: icon)
-                    .font(.system(size: 13.5, weight: selected ? .semibold : .regular))
+                    .font(.system(size: 13.5, weight: .regular))
                     .frame(width: 18)
-                    .foregroundStyle(selected ? Palette.ink : Palette.muted)
-                Text(title).font(.system(size: 13, weight: selected ? .semibold : .regular))
+                    .foregroundStyle(selected ? Palette.railAccent : Palette.railMuted)
+                Text(title).font(.system(size: 13, weight: selected ? .medium : .regular))
                     .lineLimit(1).minimumScaleFactor(0.7)
-                    .foregroundStyle(selected ? Palette.text : Color.primary.opacity(0.84))
+                    .foregroundStyle(selected ? Color.white : Palette.railText)
                 Spacer(minLength: 4)
                 if let sub {
                     Text(sub).font(.system(size: 11, weight: .medium)).monospacedDigit()
                         .lineLimit(1).minimumScaleFactor(0.75)
-                        .foregroundStyle(subColor ?? (selected ? Palette.ink : Palette.muted))
+                        .foregroundStyle(subColor ?? Palette.railMuted)
                 }
             }
-            .padding(.leading, 5)
-            .padding(.trailing, 10)
-            .frame(height: 35)
-            .background(RowBackground(selected: selected, hover: hover, radius: 10))
+            .padding(.horizontal, 10)
+            .frame(height: 33)
+            .background(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(selected ? Palette.railSelected : (hover ? Color.white.opacity(0.04) : .clear))
+                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(Color.white.opacity(selected ? 0.07 : 0), lineWidth: 0.5))
+            )
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -349,7 +384,7 @@ struct SettingsMenu: View {
                 Image(systemName: "gearshape").font(.system(size: 14))
                 Text(L("设置")).font(.system(size: 12.5))
             }
-                .foregroundStyle(Palette.muted)
+                .foregroundStyle(Palette.railMuted)
                 .frame(height: 28)
                 .padding(.horizontal, 8)
                 .contentShape(Rectangle())

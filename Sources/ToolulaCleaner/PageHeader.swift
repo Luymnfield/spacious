@@ -12,9 +12,9 @@ struct PageHeader<Trailing: View, Bar: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 15) {
             HStack(alignment: .center, spacing: 16) {
-                IconBadge(icon: icon)
+                IconBadge(icon: icon, size: 44)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(title).font(.system(size: 25, weight: .semibold)).tracking(-0.35)
+                    Text(title).font(.system(size: 23, weight: .semibold)).tracking(-0.45)
                     Text(desc).font(.system(size: 13)).foregroundStyle(Palette.muted)
                         .lineSpacing(1.5).fixedSize(horizontal: false, vertical: true)
                 }
@@ -33,10 +33,7 @@ struct BigNumber: View {
     let sub: String
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
-            Text(value).font(.system(size: 32, weight: .semibold, design: .rounded)).monospacedDigit()
-                .tracking(-0.5)
-                .foregroundStyle(Palette.display)
-                .contentTransition(.numericText())
+            HeroNumber(text: value, size: 34)
             Text(sub).font(.system(size: 12, weight: .medium)).monospacedDigit().foregroundStyle(Palette.muted)
         }
     }
@@ -80,9 +77,8 @@ struct Badge: View {
     var color: Color = .orange
     var body: some View {
         Text(text).font(.system(size: 11, weight: .medium)).foregroundStyle(color)
-            .padding(.horizontal, 8).padding(.vertical, 3)
-            .background(Capsule().fill(color.opacity(0.12)))
-            .overlay(Capsule().strokeBorder(color.opacity(0.24), lineWidth: 0.5))
+            .padding(.horizontal, 7).padding(.vertical, 2.5)
+            .background(Capsule().fill(color.opacity(0.1)))
             .lineLimit(1).fixedSize()
     }
 }
