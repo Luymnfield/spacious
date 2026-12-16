@@ -7907,5 +7907,60 @@
   "pt": "Abrir definições de Itens de início",
   "ru": "Открыть настройки объектов входа",
   "zh-Hant": "打開登入項目設定"
+ },
+ "菜单栏卡片透明度": {
+  "de": "Transparenz der Menüleisten-Karte",
+  "en": "Menu Bar Card Transparency",
+  "es": "Transparencia de la tarjeta de la barra de menús",
+  "fr": "Transparence de la carte de la barre des menus",
+  "ja": "メニューバーカードの透明度",
+  "ko": "메뉴 막대 카드 투명도",
+  "pt": "Transparência do cartão da barra de menus",
+  "ru": "Прозрачность карточки в строке меню",
+  "zh-Hant": "選單列卡片透明度"
+ },
+ "不透明": {
+  "de": "Deckend",
+  "en": "Opaque",
+  "es": "Opaca",
+  "fr": "Opaque",
+  "ja": "不透明",
+  "ko": "불투명",
+  "pt": "Opaco",
+  "ru": "Непрозрачная",
+  "zh-Hant": "不透明"
+ },
+ "菜单栏卡片透明度…": {
+  "de": "Transparenz der Menüleisten-Karte …",
+  "en": "Menu Bar Card Transparency…",
+  "es": "Transparencia de la tarjeta de la barra de menús…",
+  "fr": "Transparence de la carte de la barre des menus…",
+  "ja": "メニューバーカードの透明度…",
+  "ko": "메뉴 막대 카드 투명도…",
+  "pt": "Transparência do cartão da barra de menus…",
+  "ru": "Прозрачность карточки в строке меню…",
+  "zh-Hant": "選單列卡片透明度…"
+ },
+ "菜单栏卡片已经打开，拖动时可以直接看到效果。": {
+  "de": "Die Menüleisten-Karte ist geöffnet, du siehst die Änderung direkt beim Ziehen.",
+  "en": "The menu bar card is open, so you can see the change as you drag.",
+  "es": "La tarjeta de la barra de menús está abierta: verás el cambio mientras arrastras.",
+  "fr": "La carte de la barre des menus est ouverte : vous voyez le résultat en faisant glisser.",
+  "ja": "メニューバーカードが開いているので、ドラッグしながら効果を確認できます。",
+  "ko": "메뉴 막대 카드가 열려 있어 드래그하면서 바로 확인할 수 있습니다.",
+  "pt": "O cartão da barra de menus está aberto: vê a alteração enquanto arrasta.",
+  "ru": "Карточка в строке меню открыта — изменения видны сразу при перетаскивании.",
+  "zh-Hant": "選單列卡片已經打開，拖動時可以直接看到效果。"
+ },
+ "恢复不透明": {
+  "de": "Wieder deckend",
+  "en": "Make Opaque",
+  "es": "Volver a opaca",
+  "fr": "Rendre opaque",
+  "ja": "不透明に戻す",
+  "ko": "불투명으로 되돌리기",
+  "pt": "Repor opaco",
+  "ru": "Сделать непрозрачной",
+  "zh-Hant": "恢復不透明"
  }
 }

@@ -68,12 +68,13 @@ struct CardStyle: ViewModifier {
     var hover = false
     var radius: CGFloat = 14
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.cardOpacity) private var cardOpacity
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         let dark = scheme == .dark
         content
-            .background(shape.fill(hover ? Palette.cardHover : Palette.card))
+            .background(shape.fill((hover ? Palette.cardHover : Palette.card).opacity(cardOpacity)))
             .overlay(shape.strokeBorder(dark ? Color.white.opacity(hover ? 0.09 : 0.055) : Color(red: 0.11, green: 0.14, blue: 0.21).opacity(hover ? 0.1 : 0.07),
                                         lineWidth: 0.5))
             .shadow(color: Color(red: 0.11, green: 0.14, blue: 0.21).opacity(dark ? 0 : 0.04), radius: 1, y: 0.5)

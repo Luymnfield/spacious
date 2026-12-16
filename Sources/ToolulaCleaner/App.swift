@@ -4,7 +4,7 @@ import SwiftUI
 @main
 struct ToolulaCleanerApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var store = CleanerStore()
+    @StateObject private var store = CleanerStore.shared
     @StateObject private var uninstall = UninstallStore()
     @StateObject private var duplicates = DuplicateStore()
     @StateObject private var startup = StartupStore()
@@ -12,8 +12,6 @@ struct ToolulaCleanerApp: App {
     @StateObject private var maintenance = MaintenanceStore()
     /// 界面语言 (改了之后整个界面重画, 菜单栏也跟着变)
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system
-    /// 在菜单栏显示 Spacious 品牌图标与实时状态卡片（默认开启）
-    @AppStorage("menuBarExtra") private var menuBar = true
 
     init() {
         // 端到端测试: --fake-home <临时文件夹>  把这个文件夹当成个人文件夹 (scripts/e2e.swift 用).
@@ -142,16 +140,6 @@ struct ToolulaCleanerApp: App {
             }
         }
 
-        MenuBarExtra(isInserted: $menuBar) {
-            MenuBarContent()
-                .background(MainWindow.Registrar())
-                .id(language)
-                .environment(\.locale, Locale(identifier: AppLanguage.resolved))
-                .environmentObject(store)
-        } label: {
-            MenuBarLabel()
-        }
-        .menuBarExtraStyle(.window)
     }
 }
 
@@ -174,6 +162,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppAppearance.apply(.current)
         Background.install()
+        // 菜单栏图标和卡片
+        MenuBarPanel.install()
         // 自动更新: 轻量进程打开窗口时才启动 (见 Background.leave)
         if !Background.launchedHidden { Updates.shared.start() }
         // 轻量进程没有窗口, 拿不到 openWindow: 用一个不显示的视图把它取出来
@@ -310,10 +300,9 @@ enum MenuBarPreview {
     static var window: NSWindow?
     static func show(store: CleanerStore) {
         let host = NSHostingView(rootView: MenuBarContent().environmentObject(store))
-        let w = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.titled, .fullSizeContentView],
+        // 和真的菜单栏卡片一样: 无边框透明窗口, 外形由 MenuBarChrome 画
+        let w = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.borderless],
                          backing: .buffered, defer: false)
-        w.titlebarAppearsTransparent = true
-        w.titleVisibility = .hidden
         w.title = "Spacious Menu Bar Preview"
         w.contentView = host
         w.setContentSize(host.fittingSize)
