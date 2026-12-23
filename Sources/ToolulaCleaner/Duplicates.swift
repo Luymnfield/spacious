@@ -26,11 +26,23 @@ struct DupGroup: Identifiable, Hashable, Sendable {
     var keepsOne: Bool { files.contains { !$0.selected } }
 }
 
+/// 重复文件默认保留哪一份
+enum DupKeepOrder: String, CaseIterable, Identifiable, Codable, Sendable {
+    case newest, oldest
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .newest: return L("最新")
+        case .oldest: return L("最早")
+        }
+    }
+}
+
 /// 重复文件: 先按大小分组, 再比较开头结尾, 最后比较完整内容 (SHA-256). 内容完全一样才算重复
 enum Duplicates {
     static let SF_DATALESS: UInt32 = 0x4000_0000
 
-    static func find(minSize: Int64) -> [DupGroup] {
+    static func find(minSize: Int64, keepOrder: DupKeepOrder = .newest) -> [DupGroup] {
         // 1. 找出够大的文件 (和「大文件」一样的范围: 不碰资源库、隐藏文件夹、照片图库等)
         let paths = Locked<[String]>([])
         var opts = FastWalker.Options()
@@ -70,8 +82,8 @@ enum Duplicates {
 
         return full.map { infos in
             var files = infos.map { DupFile(url: URL(fileURLWithPath: $0.path), size: $0.alloc, created: $0.created, selected: true) }
-            files.sort(by: keepFirst)
-            files[0].selected = false   // 默认留下最早的那份
+            files.sort { keepFirst($0, $1, order: keepOrder) }
+            files[0].selected = false   // 默认留下最新（或最早）的那份
             // 开发项目里的文件 (例如 dist 和 public 里同一个字体) 是项目要用的, 默认都不勾选
             for i in files.indices where inProject(files[i].url.path) {
                 files[i].inProject = true
@@ -97,12 +109,14 @@ enum Duplicates {
         return false
     }
 
-    /// 默认留哪一份: 不在下载文件夹里的优先, 然后是最早创建的, 再然后是路径短的
-    static func keepFirst(_ a: DupFile, _ b: DupFile) -> Bool {
+    /// 默认留哪一份: 不在下载文件夹里的优先, 然后按创建时间（最新或最早）, 再然后是路径短的
+    static func keepFirst(_ a: DupFile, _ b: DupFile, order: DupKeepOrder = .newest) -> Bool {
         let dl = Scanner.home.path + "/Downloads/"
         let ad = a.url.path.hasPrefix(dl), bd = b.url.path.hasPrefix(dl)
         if ad != bd { return !ad }
-        if a.created != b.created { return a.created < b.created }
+        if a.created != b.created {
+            return order == .newest ? a.created > b.created : a.created < b.created
+        }
         return a.url.path.count < b.url.path.count
     }
 
@@ -143,6 +157,17 @@ final class DuplicateStore: ObservableObject {
     @Published var minSizeMB = CleanerStore.defaults.object(forKey: "dupMinSizeMB") as? Int ?? 1 {
         didSet { CleanerStore.defaults.set(minSizeMB, forKey: "dupMinSizeMB"); if scanned { scan() } }
     }
+    @Published var keepOrder: DupKeepOrder = {
+        guard let raw = CleanerStore.defaults.string(forKey: "dupKeepOrder"),
+              let order = DupKeepOrder(rawValue: raw) else { return .newest }
+        return order
+    }() {
+        didSet {
+            guard oldValue != keepOrder else { return }
+            CleanerStore.defaults.set(keepOrder.rawValue, forKey: "dupKeepOrder")
+            applyKeepOrder()
+        }
+    }
 
     init() {
         NotificationCenter.default.addObserver(forName: .toolulaUndoFinished, object: nil, queue: .main) { [weak self] _ in
@@ -153,18 +178,38 @@ final class DuplicateStore: ObservableObject {
     var wasted: Int64 { groups.reduce(0) { $0 + $1.wasted } }
     var selectedFiles: [DupFile] { groups.flatMap { $0.files.filter(\.selected) } }
     var selectedSize: Int64 { groups.reduce(0) { $0 + $1.selectedSize } }
+    var hasProjectFiles: Bool { groups.contains { $0.files.contains(where: \.inProject) } }
+    var selectedProjectCount: Int { groups.reduce(0) { $0 + $1.files.filter { $0.selected && $0.inProject }.count } }
 
     func scan() {
         guard !scanning else { return }
         scanning = true
         let min = Int64(minSizeMB) * 1_000_000
+        let order = keepOrder
         Task.detached(priority: .userInitiated) {
-            let g = Duplicates.find(minSize: min)
+            let g = Duplicates.find(minSize: min, keepOrder: order)
             await MainActor.run {
                 withAnimation(.easeOut(duration: 0.25)) { self.groups = g }
                 self.scanning = false
                 self.scanned = true
             }
+        }
+    }
+
+    /// 切换保留规则时重新排序每组文件, 并保留原本已勾选组的勾选范围（含/不含开发项目）
+    func applyKeepOrder() {
+        let order = keepOrder
+        groups = groups.map { g in
+            var g = g
+            let hadSelection = g.files.contains(where: \.selected)
+            let includedProjects = g.files.contains { $0.selected && $0.inProject }
+            g.files.sort { Duplicates.keepFirst($0, $1, order: order) }
+            if hadSelection {
+                for i in g.files.indices {
+                    g.files[i].selected = i != 0 && (includedProjects || !g.files[i].inProject)
+                }
+            }
+            return g
         }
     }
 
@@ -179,13 +224,34 @@ final class DuplicateStore: ObservableObject {
         groups[g].files[f].selected.toggle()
     }
 
-    /// 每组只留一份 (默认的那份), 其余全选
-    func selectAllButOne() {
+    /// 每组只留一份 (按当前保留规则), 其余全选. 默认跳过开发项目里的文件
+    func selectAllButOne(includeProjects: Bool = false) {
+        let order = keepOrder
         groups = groups.map { g in
             var g = g
-            for i in g.files.indices { g.files[i].selected = i != 0 && !g.files[i].inProject }
+            g.files.sort { Duplicates.keepFirst($0, $1, order: order) }
+            for i in g.files.indices {
+                g.files[i].selected = i != 0 && (includeProjects || !g.files[i].inProject)
+            }
             return g
         }
+    }
+
+    /// 单组全选: 按当前保留规则留下第一份，勾选这一组其余所有副本（含开发项目里的）
+    func selectGroupAllButOne(_ groupID: String) {
+        guard let idx = groups.firstIndex(where: { $0.id == groupID }) else { return }
+        let order = keepOrder
+        var g = groups[idx]
+        g.files.sort { Duplicates.keepFirst($0, $1, order: order) }
+        for i in g.files.indices { g.files[i].selected = i != 0 }
+        groups[idx] = g
+    }
+
+    func deselectGroup(_ groupID: String) {
+        guard let idx = groups.firstIndex(where: { $0.id == groupID }) else { return }
+        var g = groups[idx]
+        for i in g.files.indices { g.files[i].selected = false }
+        groups[idx] = g
     }
 
     func selectNone() {

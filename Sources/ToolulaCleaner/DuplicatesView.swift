@@ -4,6 +4,7 @@ import SwiftUI
 /// 重复文件: 一组一组列出内容完全一样的文件
 struct DuplicatesView: View {
     @EnvironmentObject var dup: DuplicateStore
+    @State private var selectMenuHover = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -13,12 +14,19 @@ struct DuplicatesView: View {
             } bar: {
                 HStack(alignment: .firstTextBaseline, spacing: 7) {
                     Image(systemName: "info.circle").font(.system(size: 12.5))
-                    Text(L("只找个人文件夹里你自己的文件（不含资源库、隐藏文件夹和照片图库）。每组默认留下最早的那份，开发项目里的文件默认不勾选。"))
+                    Text(dup.keepOrder == .newest
+                         ? L("只找个人文件夹里的文件（不含资源库、隐藏文件夹和照片图库）。默认保留最新那份，开发项目里的文件默认不勾选。")
+                         : L("只找个人文件夹里的文件（不含资源库、隐藏文件夹和照片图库）。默认保留最早那份，开发项目里的文件默认不勾选。"))
                         .font(.system(size: 12.5)).lineSpacing(1.5)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .foregroundStyle(Palette.muted)
                 Spacer(minLength: 12)
+                Picker(L("保留"), selection: $dup.keepOrder) {
+                    ForEach(DupKeepOrder.allCases) { Text($0.title).tag($0) }
+                }
+                .fixedSize()
+                .accessibilityIdentifier("dup-keep-order")
                 Picker(L("大于"), selection: $dup.minSizeMB) {
                     Text("1 MB").tag(1); Text("10 MB").tag(10); Text("100 MB").tag(100)
                 }
@@ -35,7 +43,9 @@ struct DuplicatesView: View {
             Button(L("移到废纸篓"), role: .destructive) { dup.clean() }
             Button(L("取消"), role: .cancel) {}
         } message: {
-            Text(L("共 %@ 个文件，%@。每组都会留下一份，需要时可以从废纸篓放回去。", "\(dup.selectedFiles.count)", "\(Scanner.bytes(dup.selectedSize))"))
+            let base = L("共 %@ 个文件，%@。每组都会留下一份，需要时可以从废纸篓放回去。", "\(dup.selectedFiles.count)", "\(Scanner.bytes(dup.selectedSize))")
+            let proj = dup.selectedProjectCount
+            Text(proj > 0 ? base + "\n" + L("其中 %@ 个在开发项目里，删除后可能影响项目运行。", "\(proj)") : base)
         }
     }
 
@@ -68,8 +78,44 @@ struct DuplicatesView: View {
 
     var footer: some View {
         HStack(spacing: 10) {
-            Button(L("每组只留一份")) { dup.selectAllButOne() }
-                .buttonStyle(SecondaryActionButtonStyle(compact: true))
+            if dup.hasProjectFiles {
+                HStack(spacing: 5) {
+                    Text(L("全选"))
+                        .font(.system(size: 12.5, weight: .medium))
+                        .foregroundStyle(Palette.text)
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundStyle(Palette.muted)
+                }
+                .padding(.horizontal, 11)
+                .frame(height: 28)
+                .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(selectMenuHover ? Palette.cardHover : Palette.card))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Palette.hairline, lineWidth: 0.75))
+                .shadow(color: .black.opacity(selectMenuHover ? 0.06 : 0.025), radius: selectMenuHover ? 4 : 1.5, y: 1)
+                .overlay {
+                    Menu {
+                        Button(dup.keepOrder == .newest ? L("每组留最新（跳过开发项目）") : L("每组留最早（跳过开发项目）")) {
+                            dup.selectAllButOne(includeProjects: false)
+                        }
+                        Button(dup.keepOrder == .newest ? L("每组留最新（含开发项目）") : L("每组留最早（含开发项目）")) {
+                            dup.selectAllButOne(includeProjects: true)
+                        }
+                    } label: {
+                        Rectangle().fill(Color.clear).contentShape(Rectangle())
+                    }
+                    .menuStyle(.borderlessButton)
+                    .menuIndicator(.hidden)
+                    .accessibilityLabel(L("全选"))
+                    .accessibilityIdentifier("dup-select-all")
+                }
+                .animation(.easeOut(duration: 0.12), value: selectMenuHover)
+                .onHover { selectMenuHover = $0 }
+                .fixedSize()
+            } else {
+                Button(L("全选")) { dup.selectAllButOne(includeProjects: false) }
+                    .buttonStyle(SecondaryActionButtonStyle(compact: true))
+                    .accessibilityIdentifier("dup-select-all")
+            }
             Button(L("全不选")) { dup.selectNone() }
                 .buttonStyle(SecondaryActionButtonStyle(compact: true))
             Text(L("已选 %@ 个 · %@", "\(dup.selectedFiles.count)", "\(Scanner.bytes(dup.selectedSize))"))
@@ -106,6 +152,21 @@ struct GroupCard: View {
                         .font(.system(size: 11.5)).monospacedDigit().foregroundStyle(Palette.muted)
                 }
                 Spacer()
+                if group.files.count > 1 {
+                    let allOthersSelected = group.files.dropFirst().allSatisfy(\.selected)
+                    Button {
+                        if allOthersSelected { dup.deselectGroup(group.id) }
+                        else { dup.selectGroupAllButOne(group.id) }
+                    } label: {
+                        Text(allOthersSelected ? L("全不选") : (dup.keepOrder == .newest ? L("留最新") : L("留最早")))
+                    }
+                    .buttonStyle(CompactPillButtonStyle())
+                    .help(allOthersSelected
+                          ? L("全不选")
+                          : (dup.keepOrder == .newest
+                             ? L("只勾选这一组里的其他副本（含开发项目里的），只留下最新的一份")
+                             : L("只勾选这一组里的其他副本（含开发项目里的），只留下最早的一份")))
+                }
                 Text(L("可腾出 %@", "\(Scanner.bytes(group.wasted))"))
                     .font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit()
                     .foregroundStyle(Palette.display)

@@ -68,7 +68,7 @@ final class DuplicatesTests: FakeHomeTestCase {
     func testFindsIdenticalOnly() throws {
         let a = content(1)
         try put("Documents/a.bin", a)
-        Thread.sleep(forTimeInterval: 1.1)   // 创建时间不同: 默认留下最早的
+        Thread.sleep(forTimeInterval: 1.1)   // 创建时间不同: 默认留下最新的
         try put("Downloads/a copy.bin", a)
         try put("Pictures/a again.bin", a)
         var b = a; b[b.count / 2] ^= 0xFF                    // 一样大, 只有中间一个字节不同
@@ -80,11 +80,17 @@ final class DuplicatesTests: FakeHomeTestCase {
         XCTAssertEqual(groups.count, 1)
         let g = try XCTUnwrap(groups.first)
         XCTAssertEqual(g.files.count, 3)
-        XCTAssertEqual(g.files[0].url.lastPathComponent, "a.bin", "留下不在下载里的那份")
+        XCTAssertEqual(g.files[0].url.lastPathComponent, "a again.bin", "优先留下不在下载里的最新那份")
         XCTAssertFalse(g.files[0].selected)
         XCTAssertTrue(g.files.dropFirst().allSatisfy(\.selected))
         XCTAssertTrue(g.keepsOne)
         XCTAssertEqual(g.wasted, g.size * 2)
+
+        let oldest = Duplicates.find(minSize: 1_000_000, keepOrder: .oldest)
+        let gOld = try XCTUnwrap(oldest.first)
+        XCTAssertEqual(gOld.files[0].url.lastPathComponent, "a.bin", "切换为保留最早时留下不在下载里的最早那份")
+        XCTAssertFalse(gOld.files[0].selected)
+        XCTAssertTrue(gOld.files.dropFirst().allSatisfy(\.selected))
     }
 
     func testHardLinksAreNotDuplicates() throws {
@@ -104,24 +110,77 @@ final class DuplicatesTests: FakeHomeTestCase {
 
     @MainActor func testStoreKeepsAtLeastOneAndCleansWithUndo() async throws {
         let a = content(4)
-        try put("Documents/a.bin", a)
+        let older = try put("Documents/a.bin", a)
         Thread.sleep(forTimeInterval: 1.1)
-        let copy = try put("Documents/copy.bin", a)
+        let newer = try put("Documents/copy.bin", a)
+        let saved = CleanerStore.defaults.string(forKey: "dupKeepOrder")
+        defer {
+            if let saved { CleanerStore.defaults.set(saved, forKey: "dupKeepOrder") }
+            else { CleanerStore.defaults.removeObject(forKey: "dupKeepOrder") }
+        }
         let store = DuplicateStore()
         let cleaner = CleanerStore()
         store.cleaner = cleaner
-        store.groups = Duplicates.find(minSize: 1_000_000)
+        store.keepOrder = .newest
+        store.groups = Duplicates.find(minSize: 1_000_000, keepOrder: .newest)
         let g = try XCTUnwrap(store.groups.first)
+        XCTAssertEqual(g.files[0].url.lastPathComponent, "copy.bin")
         store.toggle(g.id, g.files[0].id)   // 最后一个保留的不能勾上
         XCTAssertFalse(store.groups[0].files[0].selected)
         store.clean()
         for _ in 0..<100 where store.groups.count > 0 || store.cleaning { try await Task.sleep(for: .milliseconds(50)) }
-        XCTAssertFalse(fm.fileExists(atPath: copy.path))
-        XCTAssertTrue(fm.fileExists(atPath: home.appendingPathComponent("Documents/a.bin").path))
+        XCTAssertFalse(fm.fileExists(atPath: older.path))
+        XCTAssertTrue(fm.fileExists(atPath: newer.path))
         let rec = try XCTUnwrap(cleaner.history.first)
         trashed += rec.moves.map { URL(fileURLWithPath: $0.to) }
         XCTAssertEqual(CleanerStore.restore(rec.moves).restored, 1)
-        XCTAssertTrue(fm.fileExists(atPath: copy.path))
+        XCTAssertTrue(fm.fileExists(atPath: older.path))
+    }
+
+    @MainActor func testStoreProjectSelectionAndOrderSwitch() throws {
+        let a = content(5)
+        try put("Code/site/package.json", Data("{}".utf8))
+        let oldProj = try put("Code/site/dist/font.ttf", a)
+        Thread.sleep(forTimeInterval: 1.1)
+        let newProj = try put("Code/site/public/font.ttf", a)
+        let saved = CleanerStore.defaults.string(forKey: "dupKeepOrder")
+        defer {
+            if let saved { CleanerStore.defaults.set(saved, forKey: "dupKeepOrder") }
+            else { CleanerStore.defaults.removeObject(forKey: "dupKeepOrder") }
+        }
+        let store = DuplicateStore()
+        store.keepOrder = .newest
+        store.groups = Duplicates.find(minSize: 1_000_000, keepOrder: .newest)
+        let g = try XCTUnwrap(store.groups.first)
+        XCTAssertTrue(store.hasProjectFiles)
+        XCTAssertEqual(store.selectedProjectCount, 0)
+        XCTAssertEqual(g.files[0].url.path, newProj.path)
+
+        // 安全全选跳过开发项目
+        store.selectAllButOne(includeProjects: false)
+        XCTAssertEqual(store.selectedFiles.count, 0)
+
+        // 单组留最新勾选其余开发项目副本
+        store.selectGroupAllButOne(g.id)
+        XCTAssertEqual(store.selectedProjectCount, 1)
+        XCTAssertFalse(store.groups[0].files[0].selected)
+        XCTAssertEqual(store.groups[0].files[0].url.path, newProj.path)
+        XCTAssertTrue(store.groups[0].files[1].selected)
+
+        // 切换为保留最早: 保持该组已包含项目的选择范围, 改为留下旧的
+        store.keepOrder = .oldest
+        XCTAssertFalse(store.groups[0].files[0].selected)
+        XCTAssertEqual(store.groups[0].files[0].url.path, oldProj.path)
+        XCTAssertTrue(store.groups[0].files[1].selected)
+        XCTAssertEqual(store.groups[0].files[1].url.path, newProj.path)
+
+        // 全局含项目全选（当前为最早）
+        store.deselectGroup(g.id)
+        XCTAssertEqual(store.selectedFiles.count, 0)
+        store.selectAllButOne(includeProjects: true)
+        XCTAssertEqual(store.selectedProjectCount, 1)
+        XCTAssertEqual(store.groups[0].files[0].url.path, oldProj.path)
+        XCTAssertFalse(store.groups[0].files[0].selected)
     }
 }
 

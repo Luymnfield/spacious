@@ -1385,6 +1385,17 @@
   "ru": "Неизвестная команда, не выполнена: %@",
   "zh-Hant": "不認得的命令，沒有執行：%@"
  },
+ "不透明": {
+  "de": "Deckend",
+  "en": "Opaque",
+  "es": "Opaca",
+  "fr": "Opaque",
+  "ja": "不透明",
+  "ko": "불투명",
+  "pt": "Opaco",
+  "ru": "Непрозрачная",
+  "zh-Hant": "不透明"
+ },
  "严重过热": {
   "de": "Kritisch",
   "en": "Critical",
@@ -1934,6 +1945,17 @@
   "pt": "Manter na barra de menus ao fechar ou encerrar",
   "ru": "Оставаться в строке меню после закрытия или выхода",
   "zh-Hant": "關閉視窗或結束後仍在選單列執行"
+ },
+ "其中 %@ 个在开发项目里，删除后可能影响项目运行。": {
+  "en": "%@ of them are in dev projects; removing them may break those projects.",
+  "zh-Hant": "其中 %@ 個在開發專案裡，刪除後可能影響專案執行。",
+  "ja": "そのうち %@ 個は開発プロジェクト内にあり、削除すると動作に影響する可能性があります。",
+  "ko": "그중 %@개는 개발 프로젝트에 있어 삭제하면 프로젝트 실행에 영향을 줄 수 있습니다.",
+  "de": "%@ davon befinden sich in Entwicklungsprojekten; das Löschen kann diese Projekte beeinträchtigen.",
+  "fr": "%@ d'entre eux se trouvent dans des projets de développement ; leur suppression peut affecter leur fonctionnement.",
+  "es": "%@ de ellos están en proyectos de desarrollo; eliminarlos puede afectar su funcionamiento.",
+  "pt": "%@ deles estão em projetos de desenvolvimento; removê-los pode afetar o funcionamento dos projetos.",
+  "ru": "%@ из них находятся в проектах разработки — их удаление может нарушить работу проектов."
  },
  "其中 %@ 是可清除空间：系统需要时会自己腾出来，不一定马上能用": {
   "de": "Davon sind %@ löschbar: macOS gibt den Platz bei Bedarf frei, er ist also nicht sofort nutzbar",
@@ -2584,6 +2606,28 @@
   "ru": "Выбрать только безопасное",
   "zh-Hant": "只勾選放心刪的"
  },
+ "只勾选这一组里的其他副本（含开发项目里的），只留下最新的一份": {
+  "en": "Select all other copies in this group (including dev projects) and keep only the newest one",
+  "zh-Hant": "只勾選這一組裡的其他副本（含開發專案裡的），只留下最新的一份",
+  "ja": "このグループの他のコピー（開発プロジェクト内を含む）をすべて選択し、最新の1つだけを残します",
+  "ko": "이 그룹의 다른 사본(개발 프로젝트 포함)을 모두 선택하고 가장 최신 파일 하나만 남깁니다",
+  "de": "Alle anderen Kopien dieser Gruppe auswählen (inkl. Entwicklungsprojekte) und nur die neueste behalten",
+  "fr": "Sélectionner toutes les autres copies de ce groupe (projets inclus) et ne garder que la plus récente",
+  "es": "Seleccionar las demás copias de este grupo (incluidos proyectos) y conservar solo la más reciente",
+  "pt": "Selecionar todas as outras cópias deste grupo (incluindo projetos) e manter só a mais recente",
+  "ru": "Выбрать остальные копии в этой группе (включая проекты) и оставить только самую новую"
+ },
+ "只勾选这一组里的其他副本（含开发项目里的），只留下最早的一份": {
+  "en": "Select all other copies in this group (including dev projects) and keep only the oldest one",
+  "zh-Hant": "只勾選這一組裡的其他副本（含開發專案裡的），只留下最早的一份",
+  "ja": "このグループの他のコピー（開発プロジェクト内を含む）をすべて選択し、最も古い1つだけを残します",
+  "ko": "이 그룹의 다른 사본(개발 프로젝트 포함)을 모두 선택하고 가장 오래된 파일 하나만 남깁니다",
+  "de": "Alle anderen Kopien dieser Gruppe auswählen (inkl. Entwicklungsprojekte) und nur die älteste behalten",
+  "fr": "Sélectionner toutes les autres copies de ce groupe (projets inclus) et ne garder que la plus ancienne",
+  "es": "Seleccionar las demás copias de este grupo (incluidos proyectos) y conservar solo la más antigua",
+  "pt": "Selecionar todas as outras cópias deste grupo (incluindo projetos) e manter só a mais antiga",
+  "ru": "Выбрать остальные копии в этой группе (включая проекты) и оставить только самую старую"
+ },
  "只在 Spacious 内部运行，不运行命令": {
   "de": "Läuft nur in Spacious – keine Befehle",
   "en": "Runs entirely inside Spacious — no commands run",
@@ -2595,17 +2639,6 @@
   "ru": "Работает внутри Spacious, без команд",
   "zh-Hant": "只在 Spacious 內部執行，不執行指令"
  },
- "只找个人文件夹里你自己的文件（不含资源库、隐藏文件夹和照片图库）。每组默认留下最早的那份，开发项目里的文件默认不勾选。": {
-  "de": "Sucht nur deine eigenen Dateien im Benutzerordner (ohne Library, versteckte Ordner und Fotos-Mediathek). Pro Gruppe bleibt standardmäßig die älteste Datei; Dateien in Entwicklungsprojekten sind standardmäßig nicht ausgewählt.",
-  "en": "Only looks at your own files in your Home folder (not Library, hidden folders or the Photos library). The oldest copy in each group is kept by default, and files in dev projects are unchecked by default.",
-  "es": "Solo busca tus propios archivos en la carpeta de inicio (sin Biblioteca, carpetas ocultas ni la fototeca). Por omisión se conserva la copia más antigua de cada grupo, y los archivos de proyectos de desarrollo no se marcan.",
-  "fr": "Ne cherche que vos propres fichiers dans le dossier de départ (hors Bibliothèque, dossiers masqués et photothèque). Par défaut, la copie la plus ancienne de chaque groupe est conservée et les fichiers des projets de développement ne sont pas cochés.",
-  "ja": "ホームフォルダ内のあなたのファイルだけを探します（ライブラリ、隠しフォルダ、写真ライブラリは除く）。各グループでは最も古いファイルが残るよう設定され、開発プロジェクト内のファイルは最初はチェックされません。",
-  "ko": "홈 폴더에 있는 내 파일만 찾습니다(라이브러리, 숨김 폴더, 사진 보관함 제외). 각 그룹에서 가장 오래된 파일이 기본으로 남으며, 개발 프로젝트 안의 파일은 기본으로 선택되지 않습니다.",
-  "pt": "Busca apenas seus próprios arquivos na Pasta Pessoal (sem Biblioteca, pastas ocultas e fototeca). Por padrão, a cópia mais antiga de cada grupo é mantida e arquivos de projetos de desenvolvimento ficam desmarcados.",
-  "ru": "Ищутся только ваши файлы в папке пользователя (без папки «Библиотека», скрытых папок и медиатеки Фото). По умолчанию в каждой группе остаётся самая старая копия, а файлы в проектах разработки не отмечаются.",
-  "zh-Hant": "只找個人專屬資料夾裡你自己的檔案（不含資源庫、隱藏資料夾和照片圖庫）。每組預設留下最早的那份，開發專案裡的檔案預設不勾選。"
- },
  "只找个人文件夹里的文件（不含资源库、隐藏文件夹和 Toolula 数据）。默认不勾选，删除的文件会移到废纸篓。": {
   "de": "Sucht nur im Benutzerordner (ohne „Library“, versteckte Ordner und Toolula-Daten). Standardmäßig ist nichts ausgewählt; gelöschte Dateien kommen in den Papierkorb.",
   "en": "Only looks in your home folder (excluding Library, hidden folders and Toolula data). Nothing is selected by default; deleted files go to the Trash.",
@@ -2616,6 +2649,28 @@
   "pt": "Busca só na sua pasta pessoal (sem Biblioteca, pastas ocultas e dados do Toolula). Nada vem selecionado; o que for apagado vai para o Lixo.",
   "ru": "Ищет только в папке пользователя (без папки «Библиотеки», скрытых папок и данных Toolula). По умолчанию ничего не выбрано, удаленное попадет в Корзину.",
   "zh-Hant": "只搜尋個人資料夾中的檔案（不含資料庫、隱藏資料夾和 Toolula 資料）。預設不勾選，刪除的檔案會移到垃圾桶。"
+ },
+ "只找个人文件夹里的文件（不含资源库、隐藏文件夹和照片图库）。默认保留最新那份，开发项目里的文件默认不勾选。": {
+  "en": "Only looks at your own files in your Home folder (not Library, hidden folders or the Photos library). The newest copy is kept by default, and dev project files stay unchecked.",
+  "zh-Hant": "只找個人專屬資料夾裡的檔案（不含資源庫、隱藏資料夾和照片圖庫）。預設保留最新那份，開發專案裡的檔案預設不勾選。",
+  "ja": "ホームフォルダ内のファイルだけを探します（ライブラリ、隠しフォルダ、写真ライブラリは除く）。既定では最新のコピーを残し、開発プロジェクト内は未選択になります。",
+  "ko": "홈 폴더의 파일만 찾습니다(라이브러리, 숨김 폴더, 사진 보관함 제외). 기본으로 가장 최신 사본을 남기며 개발 프로젝트 파일은 선택되지 않습니다.",
+  "de": "Sucht nur Dateien im Benutzerordner (ohne Library, versteckte Ordner und Fotos-Mediathek). Standardmäßig bleibt die neueste Kopie; Dateien in Entwicklungsprojekten bleiben deaktiviert.",
+  "fr": "Ne cherche que dans votre dossier de départ (hors Bibliothèque, dossiers masqués et photothèque). La copie la plus récente est conservée par défaut et les projets restent décochés.",
+  "es": "Solo busca archivos en tu carpeta de inicio (sin Biblioteca, carpetas ocultas ni fototeca). Por omisión se conserva la copia más reciente y los proyectos quedan sin marcar.",
+  "pt": "Busca apenas arquivos na Pasta Pessoal (sem Biblioteca, pastas ocultas e fototeca). Por padrão, a cópia mais recente é mantida e os projetos ficam desmarcados.",
+  "ru": "Ищутся только файлы в папке пользователя (без «Библиотеки», скрытых папок и медиатеки Фото). По умолчанию остаётся самая новая копия, а файлы в проектах не отмечаются."
+ },
+ "只找个人文件夹里的文件（不含资源库、隐藏文件夹和照片图库）。默认保留最早那份，开发项目里的文件默认不勾选。": {
+  "en": "Only looks at your own files in your Home folder (not Library, hidden folders or the Photos library). The oldest copy is kept by default, and dev project files stay unchecked.",
+  "zh-Hant": "只找個人專屬資料夾裡的檔案（不含資源庫、隱藏資料夾和照片圖庫）。預設保留最早那份，開發專案裡的檔案預設不勾選。",
+  "ja": "ホームフォルダ内のファイルだけを探します（ライブラリ、隠しフォルダ、写真ライブラリは除く）。既定では最も古いコピーを残し、開発プロジェクト内は未選択になります。",
+  "ko": "홈 폴더의 파일만 찾습니다(라이브러리, 숨김 폴더, 사진 보관함 제외). 기본으로 가장 오래된 사본을 남기며 개발 프로젝트 파일은 선택되지 않습니다.",
+  "de": "Sucht nur Dateien im Benutzerordner (ohne Library, versteckte Ordner und Fotos-Mediathek). Standardmäßig bleibt die älteste Kopie; Dateien in Entwicklungsprojekten bleiben deaktiviert.",
+  "fr": "Ne cherche que dans votre dossier de départ (hors Bibliothèque, dossiers masqués et photothèque). La copie la plus ancienne est conservée par défaut et les projets restent décochés.",
+  "es": "Solo busca archivos en tu carpeta de inicio (sin Biblioteca, carpetas ocultas ni fototeca). Por omisión se conserva la copia más antigua y los proyectos quedan sin marcar.",
+  "pt": "Busca apenas arquivos na Pasta Pessoal (sem Biblioteca, pastas ocultas e fototeca). Por padrão, a cópia mais antiga é mantida e os projetos ficam desmarcados.",
+  "ru": "Ищутся только файлы в папке пользователя (без «Библиотеки», скрытых папок и медиатеки Фото). По умолчанию остаётся самая старая копия, а файлы в проектах не отмечаются."
  },
  "只有会自动重新下载的缓存默认勾选。模型、备份、虚拟机删了有代价，请看清再选。删除的东西会移到废纸篓。": {
   "de": "Standardmäßig sind nur Caches ausgewählt, die sich selbst neu laden. Modelle, Backups oder VMs zu löschen hat einen Preis – prüfe vorher. Gelöschtes kommt in den Papierkorb.",
@@ -4080,6 +4135,17 @@
   "ru": "из %@",
   "zh-Hant": "總 %@"
  },
+ "恢复不透明": {
+  "de": "Wieder deckend",
+  "en": "Make Opaque",
+  "es": "Volver a opaca",
+  "fr": "Rendre opaque",
+  "ja": "不透明に戻す",
+  "ko": "불투명으로 되돌리기",
+  "pt": "Repor opaco",
+  "ru": "Сделать непрозрачной",
+  "zh-Hant": "恢復不透明"
+ },
  "所有用户登录时都会启动。这里关掉只对你自己生效。": {
   "de": "Startet bei der Anmeldung jedes Benutzers. Ausschalten wirkt hier nur für dich.",
   "en": "Starts when any user logs in. Turning it off here only affects you.",
@@ -4145,6 +4211,17 @@
   "pt": "Abrir ajustes de “Itens de Início”…",
   "ru": "Открыть настройки «Объекты входа»…",
   "zh-Hant": "打開「登入項目」設定…"
+ },
+ "打开登录项设置": {
+  "de": "Anmeldeobjekte öffnen",
+  "en": "Open Login Items Settings",
+  "es": "Abrir ajustes de ítems de inicio",
+  "fr": "Ouvrir les réglages Ouverture",
+  "ja": "ログイン項目の設定を開く",
+  "ko": "로그인 항목 설정 열기",
+  "pt": "Abrir definições de Itens de início",
+  "ru": "Открыть настройки объектов входа",
+  "zh-Hant": "打開登入項目設定"
  },
  "扫描中": {
   "de": "Scannen …",
@@ -4674,6 +4751,28 @@
   "ru": "Временно не нужна и сжата",
   "zh-Hant": "暫時不用、已壓縮起來的"
  },
+ "最新": {
+  "en": "Newest",
+  "zh-Hant": "最新",
+  "ja": "最新",
+  "ko": "최신",
+  "de": "Neueste",
+  "fr": "Plus récente",
+  "es": "Más reciente",
+  "pt": "Mais recente",
+  "ru": "Самая новая"
+ },
+ "最早": {
+  "en": "Oldest",
+  "zh-Hant": "最早",
+  "ja": "最古",
+  "ko": "오래된 순",
+  "de": "Älteste",
+  "fr": "Plus ancienne",
+  "es": "Más antigua",
+  "pt": "Mais antiga",
+  "ru": "Самая старая"
+ },
  "最近 3 分钟的「已使用」": {
   "de": "„Belegt“ in den letzten 3 Minuten",
   "en": "“Used” over the last 3 minutes",
@@ -4805,6 +4904,17 @@
   "pt": "Mesa",
   "ru": "Рабочий стол",
   "zh-Hant": "桌面"
+ },
+ "检查更新…": {
+  "de": "Nach Updates suchen …",
+  "en": "Check for Updates…",
+  "es": "Buscar actualizaciones…",
+  "fr": "Rechercher des mises à jour…",
+  "ja": "アップデートを確認…",
+  "ko": "업데이트 확인…",
+  "pt": "Procurar Atualizações…",
+  "ru": "Проверить обновления…",
+  "zh-Hant": "檢查更新…"
  },
  "概览": {
   "de": "Übersicht",
@@ -5169,6 +5279,50 @@
   "ru": "Оставить по одному",
   "zh-Hant": "每組只留一份"
  },
+ "每组留最新（含开发项目）": {
+  "en": "Keep Newest (Include Dev Projects)",
+  "zh-Hant": "每組留最新（含開發專案）",
+  "ja": "最新を残す（開発プロジェクトを含む）",
+  "ko": "최신 유지 (개발 프로젝트 포함)",
+  "de": "Neueste behalten (inkl. Projekte)",
+  "fr": "Garder la plus récente (projets inclus)",
+  "es": "Conservar la más reciente (con proyectos)",
+  "pt": "Manter a mais recente (com projetos)",
+  "ru": "Оставить новую (включая проекты)"
+ },
+ "每组留最新（跳过开发项目）": {
+  "en": "Keep Newest (Skip Dev Projects)",
+  "zh-Hant": "每組留最新（跳過開發專案）",
+  "ja": "最新を残す（開発プロジェクトを除く）",
+  "ko": "최신 유지 (개발 프로젝트 제외)",
+  "de": "Neueste behalten (Projekte überspringen)",
+  "fr": "Garder la plus récente (hors projets)",
+  "es": "Conservar la más reciente (sin proyectos)",
+  "pt": "Manter a mais recente (pular projetos)",
+  "ru": "Оставить новую (кроме проектов)"
+ },
+ "每组留最早（含开发项目）": {
+  "en": "Keep Oldest (Include Dev Projects)",
+  "zh-Hant": "每組留最早（含開發專案）",
+  "ja": "最古を残す（開発プロジェクトを含む）",
+  "ko": "오래된 것 유지 (개발 프로젝트 포함)",
+  "de": "Älteste behalten (inkl. Projekte)",
+  "fr": "Garder la plus ancienne (projets inclus)",
+  "es": "Conservar la más antigua (con proyectos)",
+  "pt": "Manter a mais antiga (com projetos)",
+  "ru": "Оставить старую (включая проекты)"
+ },
+ "每组留最早（跳过开发项目）": {
+  "en": "Keep Oldest (Skip Dev Projects)",
+  "zh-Hant": "每組留最早（跳過開發專案）",
+  "ja": "最古を残す（開発プロジェクトを除く）",
+  "ko": "오래된 것 유지 (개발 프로젝트 제외)",
+  "de": "Älteste behalten (Projekte überspringen)",
+  "fr": "Garder la plus ancienne (hors projets)",
+  "es": "Conservar la más antigua (sin proyectos)",
+  "pt": "Manter a mais antiga (pular projetos)",
+  "ru": "Оставить старую (кроме проектов)"
+ },
  "每组至少要留下一个文件": {
   "de": "In jeder Gruppe muss mindestens eine Datei bleiben",
   "en": "Each group must keep at least one file",
@@ -5531,6 +5685,17 @@
   "pt": "Não foi possível alterar “%@”",
   "ru": "Не удалось изменить «%@»",
   "zh-Hant": "無法更改「%@」"
+ },
+ "没能设置登录时启动": {
+  "de": "„Bei der Anmeldung öffnen“ konnte nicht eingestellt werden",
+  "en": "Couldn’t Set Open at Login",
+  "es": "No se pudo configurar la apertura al iniciar sesión",
+  "fr": "Impossible de configurer l’ouverture à la connexion",
+  "ja": "ログイン時の起動を設定できませんでした",
+  "ko": "로그인 시 실행을 설정하지 못했습니다",
+  "pt": "Não foi possível configurar a abertura ao iniciar sessão",
+  "ru": "Не удалось включить запуск при входе",
+  "zh-Hant": "沒能設定登入時啟動"
  },
  "没能运行：%@": {
   "de": "Konnte nicht ausführen: %@",
@@ -5972,6 +6137,28 @@
   "ru": "Оставить",
   "zh-Hant": "留下"
  },
+ "留最新": {
+  "en": "Keep Newest",
+  "zh-Hant": "留最新",
+  "ja": "最新を残す",
+  "ko": "최신 유지",
+  "de": "Neueste behalten",
+  "fr": "Garder récente",
+  "es": "Dejar reciente",
+  "pt": "Manter recente",
+  "ru": "Оставить новую"
+ },
+ "留最早": {
+  "en": "Keep Oldest",
+  "zh-Hant": "留最早",
+  "ja": "最古を残す",
+  "ko": "오래된 것 유지",
+  "de": "Älteste behalten",
+  "fr": "Garder ancienne",
+  "es": "Dejar antigua",
+  "pt": "Manter antiga",
+  "ru": "Оставить старую"
+ },
  "略热": {
   "de": "Warm",
   "en": "Warm",
@@ -6070,6 +6257,17 @@
   "pt": "Abre quando você faz login. Desativado, não abre mais automaticamente; você pode reativá-lo a qualquer momento.",
   "ru": "Запускается при вашем входе. После отключения перестанет запускаться автоматически; включить снова можно в любой момент.",
   "zh-Hant": "登入時為你啟動。關掉後不再自動執行，隨時可以再打開。"
+ },
+ "登录时启动（只在菜单栏，不打开窗口）": {
+  "de": "Bei der Anmeldung öffnen (nur Menüleiste, kein Fenster)",
+  "en": "Open at Login (Menu Bar Only, No Window)",
+  "es": "Abrir al iniciar sesión (solo barra de menús, sin ventana)",
+  "fr": "Ouvrir à la connexion (barre des menus uniquement, sans fenêtre)",
+  "ja": "ログイン時に起動（メニューバーのみ、ウインドウなし）",
+  "ko": "로그인 시 실행 (메뉴 막대만, 윈도우 없음)",
+  "pt": "Abrir ao iniciar sessão (só barra de menus, sem janela)",
+  "ru": "Открывать при входе (только в строке меню, без окна)",
+  "zh-Hant": "登入時啟動（只在選單列，不打開視窗）"
  },
  "登录项…": {
   "de": "Anmeldeobjekte …",
@@ -6742,6 +6940,17 @@
   "ru": "Освободить место…",
   "zh-Hant": "騰出空間…"
  },
+ "自动检查更新": {
+  "de": "Automatisch nach Updates suchen",
+  "en": "Check for Updates Automatically",
+  "es": "Buscar actualizaciones automáticamente",
+  "fr": "Rechercher automatiquement les mises à jour",
+  "ja": "アップデートを自動的に確認",
+  "ko": "자동으로 업데이트 확인",
+  "pt": "Procurar atualizações automaticamente",
+  "ru": "Проверять обновления автоматически",
+  "zh-Hant": "自動檢查更新"
+ },
  "苹果自带的和你还装着的同一厂商的应用都已经排除。默认都不勾选，请看清再选。": {
   "de": "Apple-Apps und Hersteller, von denen noch Apps installiert sind, sind ausgeschlossen. Standardmäßig ist nichts ausgewählt – bitte genau prüfen.",
   "en": "Apple’s own apps and developers whose apps you still have installed are excluded. Nothing is selected by default — check carefully before selecting.",
@@ -6752,6 +6961,39 @@
   "pt": "Apps da Apple e de desenvolvedores que você ainda tem instalados foram excluídos. Nada vem selecionado; confira bem.",
   "ru": "Программы Apple и разработчиков, чьи программы у Вас еще установлены, исключены. По умолчанию ничего не выбрано — проверьте внимательно.",
   "zh-Hant": "Apple 內建的 App，以及與你仍安裝的 App 同一開發者的項目都已排除。預設都不勾選，請看清楚再選。"
+ },
+ "菜单栏卡片已经打开，拖动时可以直接看到效果。": {
+  "de": "Die Menüleisten-Karte ist geöffnet, du siehst die Änderung direkt beim Ziehen.",
+  "en": "The menu bar card is open, so you can see the change as you drag.",
+  "es": "La tarjeta de la barra de menús está abierta: verás el cambio mientras arrastras.",
+  "fr": "La carte de la barre des menus est ouverte : vous voyez le résultat en faisant glisser.",
+  "ja": "メニューバーカードが開いているので、ドラッグしながら効果を確認できます。",
+  "ko": "메뉴 막대 카드가 열려 있어 드래그하면서 바로 확인할 수 있습니다.",
+  "pt": "O cartão da barra de menus está aberto: vê a alteração enquanto arrasta.",
+  "ru": "Карточка в строке меню открыта — изменения видны сразу при перетаскивании.",
+  "zh-Hant": "選單列卡片已經打開，拖動時可以直接看到效果。"
+ },
+ "菜单栏卡片透明度": {
+  "de": "Transparenz der Menüleisten-Karte",
+  "en": "Menu Bar Card Transparency",
+  "es": "Transparencia de la tarjeta de la barra de menús",
+  "fr": "Transparence de la carte de la barre des menus",
+  "ja": "メニューバーカードの透明度",
+  "ko": "메뉴 막대 카드 투명도",
+  "pt": "Transparência do cartão da barra de menus",
+  "ru": "Прозрачность карточки в строке меню",
+  "zh-Hant": "選單列卡片透明度"
+ },
+ "菜单栏卡片透明度…": {
+  "de": "Transparenz der Menüleisten-Karte …",
+  "en": "Menu Bar Card Transparency…",
+  "es": "Transparencia de la tarjeta de la barra de menús…",
+  "fr": "Transparence de la carte de la barre des menus…",
+  "ja": "メニューバーカードの透明度…",
+  "ko": "메뉴 막대 카드 투명도…",
+  "pt": "Transparência do cartão da barra de menus…",
+  "ru": "Прозрачность карточки в строке меню…",
+  "zh-Hant": "選單列卡片透明度…"
  },
  "虚拟机": {
   "de": "Virtuelle Maschinen",
@@ -7852,115 +8094,5 @@
   "pt": "; disco “%@”%@: %@ no total, %@ disponíveis",
   "ru": "; диск «%@»%@: всего %@, доступно %@",
   "zh-Hant": "；磁碟「%@」%@ 共 %@，可用 %@"
- },
- "检查更新…": {
-  "de": "Nach Updates suchen …",
-  "en": "Check for Updates…",
-  "es": "Buscar actualizaciones…",
-  "fr": "Rechercher des mises à jour…",
-  "ja": "アップデートを確認…",
-  "ko": "업데이트 확인…",
-  "pt": "Procurar Atualizações…",
-  "ru": "Проверить обновления…",
-  "zh-Hant": "檢查更新…"
- },
- "自动检查更新": {
-  "de": "Automatisch nach Updates suchen",
-  "en": "Check for Updates Automatically",
-  "es": "Buscar actualizaciones automáticamente",
-  "fr": "Rechercher automatiquement les mises à jour",
-  "ja": "アップデートを自動的に確認",
-  "ko": "자동으로 업데이트 확인",
-  "pt": "Procurar atualizações automaticamente",
-  "ru": "Проверять обновления автоматически",
-  "zh-Hant": "自動檢查更新"
- },
- "登录时启动（只在菜单栏，不打开窗口）": {
-  "de": "Bei der Anmeldung öffnen (nur Menüleiste, kein Fenster)",
-  "en": "Open at Login (Menu Bar Only, No Window)",
-  "es": "Abrir al iniciar sesión (solo barra de menús, sin ventana)",
-  "fr": "Ouvrir à la connexion (barre des menus uniquement, sans fenêtre)",
-  "ja": "ログイン時に起動（メニューバーのみ、ウインドウなし）",
-  "ko": "로그인 시 실행 (메뉴 막대만, 윈도우 없음)",
-  "pt": "Abrir ao iniciar sessão (só barra de menus, sem janela)",
-  "ru": "Открывать при входе (только в строке меню, без окна)",
-  "zh-Hant": "登入時啟動（只在選單列，不打開視窗）"
- },
- "没能设置登录时启动": {
-  "de": "„Bei der Anmeldung öffnen“ konnte nicht eingestellt werden",
-  "en": "Couldn’t Set Open at Login",
-  "es": "No se pudo configurar la apertura al iniciar sesión",
-  "fr": "Impossible de configurer l’ouverture à la connexion",
-  "ja": "ログイン時の起動を設定できませんでした",
-  "ko": "로그인 시 실행을 설정하지 못했습니다",
-  "pt": "Não foi possível configurar a abertura ao iniciar sessão",
-  "ru": "Не удалось включить запуск при входе",
-  "zh-Hant": "沒能設定登入時啟動"
- },
- "打开登录项设置": {
-  "de": "Anmeldeobjekte öffnen",
-  "en": "Open Login Items Settings",
-  "es": "Abrir ajustes de ítems de inicio",
-  "fr": "Ouvrir les réglages Ouverture",
-  "ja": "ログイン項目の設定を開く",
-  "ko": "로그인 항목 설정 열기",
-  "pt": "Abrir definições de Itens de início",
-  "ru": "Открыть настройки объектов входа",
-  "zh-Hant": "打開登入項目設定"
- },
- "菜单栏卡片透明度": {
-  "de": "Transparenz der Menüleisten-Karte",
-  "en": "Menu Bar Card Transparency",
-  "es": "Transparencia de la tarjeta de la barra de menús",
-  "fr": "Transparence de la carte de la barre des menus",
-  "ja": "メニューバーカードの透明度",
-  "ko": "메뉴 막대 카드 투명도",
-  "pt": "Transparência do cartão da barra de menus",
-  "ru": "Прозрачность карточки в строке меню",
-  "zh-Hant": "選單列卡片透明度"
- },
- "不透明": {
-  "de": "Deckend",
-  "en": "Opaque",
-  "es": "Opaca",
-  "fr": "Opaque",
-  "ja": "不透明",
-  "ko": "불투명",
-  "pt": "Opaco",
-  "ru": "Непрозрачная",
-  "zh-Hant": "不透明"
- },
- "菜单栏卡片透明度…": {
-  "de": "Transparenz der Menüleisten-Karte …",
-  "en": "Menu Bar Card Transparency…",
-  "es": "Transparencia de la tarjeta de la barra de menús…",
-  "fr": "Transparence de la carte de la barre des menus…",
-  "ja": "メニューバーカードの透明度…",
-  "ko": "메뉴 막대 카드 투명도…",
-  "pt": "Transparência do cartão da barra de menus…",
-  "ru": "Прозрачность карточки в строке меню…",
-  "zh-Hant": "選單列卡片透明度…"
- },
- "菜单栏卡片已经打开，拖动时可以直接看到效果。": {
-  "de": "Die Menüleisten-Karte ist geöffnet, du siehst die Änderung direkt beim Ziehen.",
-  "en": "The menu bar card is open, so you can see the change as you drag.",
-  "es": "La tarjeta de la barra de menús está abierta: verás el cambio mientras arrastras.",
-  "fr": "La carte de la barre des menus est ouverte : vous voyez le résultat en faisant glisser.",
-  "ja": "メニューバーカードが開いているので、ドラッグしながら効果を確認できます。",
-  "ko": "메뉴 막대 카드가 열려 있어 드래그하면서 바로 확인할 수 있습니다.",
-  "pt": "O cartão da barra de menus está aberto: vê a alteração enquanto arrasta.",
-  "ru": "Карточка в строке меню открыта — изменения видны сразу при перетаскивании.",
-  "zh-Hant": "選單列卡片已經打開，拖動時可以直接看到效果。"
- },
- "恢复不透明": {
-  "de": "Wieder deckend",
-  "en": "Make Opaque",
-  "es": "Volver a opaca",
-  "fr": "Rendre opaque",
-  "ja": "不透明に戻す",
-  "ko": "불투명으로 되돌리기",
-  "pt": "Repor opaco",
-  "ru": "Сделать непрозрачной",
-  "zh-Hant": "恢復不透明"
  }
 }

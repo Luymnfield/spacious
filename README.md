@@ -56,7 +56,7 @@ The **Installed** tab removes an app with everything it left in `~/Library`. **L
 
 | ![Duplicates](docs/screenshots/duplicates.png) | ![Space map](docs/screenshots/spacemap.png) |
 |---|---|
-| Size first, then a full SHA-256 compare. The oldest copy is kept. | Bigger blocks take more space. Right-click to show in Finder. |
+| Size first, then a full SHA-256 compare. The newest copy is kept by default, with an option to keep the oldest. | Bigger blocks take more space. Right-click to show in Finder. |
 
 ## Startup and Maintain
 
