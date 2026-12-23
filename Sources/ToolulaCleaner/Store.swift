@@ -11,6 +11,7 @@ enum Section: Hashable {
     case maintenance
     case memory
     case utilities
+    case recovery
 }
 
 struct CategoryState {
@@ -102,6 +103,8 @@ struct Toast: Equatable {
 
 @MainActor
 final class CleanerStore: ObservableObject {
+    /// 主窗口和菜单栏卡片共用一个
+    static let shared = CleanerStore()
     /// 清理记录和清理设置存在这里. 端到端测试 (--fake-home) 时用单独的设置文件, 不混进真实记录
     nonisolated(unsafe) static var defaults = UserDefaults.standard
 
@@ -289,8 +292,13 @@ final class CleanerStore: ObservableObject {
 
     // MARK: 清理
 
-    /// 是否永久删除: 废纸篓总是永久; 你自己的文件永远只移到废纸篓
-    func permanent(_ k: CategoryKind) -> Bool { k == .trash || (deleteDirectly && !k.isUserData) }
+    /// 是否永久删除: 废纸篓清空时永久 (开着保管区时先留 7 天); 你自己的文件永远只移到废纸篓
+    func permanent(_ k: CategoryKind) -> Bool { k == .trash ? !keepEmptiedTrash : (deleteDirectly && !k.isUserData) }
+
+    /// 用 Spacious 清空废纸篓时, 东西先在保管区留 7 天
+    @Published var keepEmptiedTrash = Vault.enabled {
+        didSet { Vault.enabled = keepEmptiedTrash }
+    }
 
     func requestClean(_ kinds: [CategoryKind]) {
         let ks = kinds.filter { state($0).selectedCount > 0 }
@@ -306,6 +314,9 @@ final class CleanerStore: ObservableObject {
         var parts: [String] = []
         if !soft.isEmpty { parts.append(L("移到废纸篓：%@", soft.map(\.longTitle).joined(separator: L("、")))) }
         if !perm.isEmpty { parts.append(L("永久删除（无法恢复）：%@", perm.map(\.longTitle).joined(separator: L("、")))) }
+        if kinds.contains(.trash) && keepEmptiedTrash {
+            parts.append(L("清空废纸篓：先在保管区留 %@ 天，可以在「找回」里放回；空间 %@ 天后才腾出", "\(Vault.keepDays)", "\(Vault.keepDays)"))
+        }
         // 用命令清理的: 把要运行的命令原样写出来
         let cmds = items.compactMap(\.command)
         if !cmds.isEmpty {
@@ -318,6 +329,7 @@ final class CleanerStore: ObservableObject {
         let jobs = kinds.flatMap { k in state(k).selected.map { (k, $0, permanent(k)) } }
         guard !jobs.isEmpty else { return }
         cleaning = true
+        let batch = Vault.newBatch()
         Task.detached(priority: .userInitiated) {
             var freed: Int64 = 0
             var done: [String] = []
@@ -327,6 +339,14 @@ final class CleanerStore: ObservableObject {
                 do {
                     if let c = item.command {
                         try Commands.execute(c)
+                    } else if k == .trash && !perm {
+                        // 清空废纸篓, 开着保管区: 搬进保管区, 撤销时搬回废纸篓
+                        guard Safety.allowed(item.url, kind: .trash) else {
+                            throw NSError(domain: "ToolulaCleaner", code: 1,
+                                          userInfo: [NSLocalizedDescriptionKey: L("不在允许清理的位置：%@", item.url.path)])
+                        }
+                        let to = try Vault.keep(item.url, batch: batch)
+                        moves.append(Move(from: item.url.path, to: to.path))
                     } else if let to = try Safety.remove(item.url, kind: k, permanent: perm) {
                         moves.append(Move(from: item.url.path, to: to.path))
                     }

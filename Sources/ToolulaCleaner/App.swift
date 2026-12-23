@@ -4,7 +4,7 @@ import SwiftUI
 @main
 struct ToolulaCleanerApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var store = CleanerStore()
+    @StateObject private var store = CleanerStore.shared
     @StateObject private var uninstall = UninstallStore()
     @StateObject private var duplicates = DuplicateStore()
     @StateObject private var startup = StartupStore()
@@ -12,8 +12,6 @@ struct ToolulaCleanerApp: App {
     @StateObject private var maintenance = MaintenanceStore()
     /// 界面语言 (改了之后整个界面重画, 菜单栏也跟着变)
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system
-    /// 在菜单栏显示 Spacious 品牌图标与实时状态卡片（默认开启）
-    @AppStorage("menuBarExtra") private var menuBar = true
 
     init() {
         // 端到端测试: --fake-home <临时文件夹>  把这个文件夹当成个人文件夹 (scripts/e2e.swift 用).
@@ -62,6 +60,10 @@ struct ToolulaCleanerApp: App {
                 .onAppear {
                     // 关掉窗口后再从 Dock 打开, 窗口会重新创建: 下面这些只做一次 (扫描结果都还在)
                     guard !MainWindow.didSetUp else { return }
+                    // 轻量进程启动时系统自己开的窗口: 不扫描, 马上关掉 (WindowSetup 已经把它变成透明)
+                    if Background.launchedHidden && !Background.revealed { return }
+                    let s = store
+                    Background.isBusy = { s.isScanning || s.cleaning }
                     MainWindow.didSetUp = true
                     AppAppearance.apply(.current)
                     uninstall.cleaner = store
@@ -84,6 +86,7 @@ struct ToolulaCleanerApp: App {
                         else if arg == "maintenance" { store.section = .maintenance }
                         else if arg == "memory" { store.section = .memory }
                         else if arg == "utilities" { store.section = .utilities }
+                        else if arg == "recovery" { store.section = .recovery }
                         else if arg == "startup" { store.section = .startup }
                         else if arg == "duplicates" { store.section = .duplicates }
                         else if arg == "diskMap" { store.section = .diskMap }
@@ -106,10 +109,14 @@ struct ToolulaCleanerApp: App {
             uninstall.relocalize()
             SystemInfo.shared.loadHardware()
         }
+        .hiddenOnBackgroundLaunch()
         .defaultSize(width: WindowSetup.size.width, height: WindowSetup.size.height)
         .windowStyle(.hiddenTitleBar)
         .commands {
             CommandGroup(replacing: .newItem) {}
+            CommandGroup(after: .appInfo) {
+                if Updates.available { Button(L("检查更新…")) { Updates.shared.check() } }
+            }
             CommandGroup(replacing: .help) {
                 Button(L("Toolula 官网")) { NSWorkspace.shared.open(Toolula.website) }
             }
@@ -128,19 +135,11 @@ struct ToolulaCleanerApp: App {
                 Button(L("维护")) { store.section = .maintenance }.keyboardShortcut("7")
                 Button(L("监控")) { store.section = .memory }.keyboardShortcut("8")
                 Button(L("工具")) { store.section = .utilities }.keyboardShortcut("9")
+                Button(L("找回")) { store.section = .recovery }.keyboardShortcut("0")
                 Divider()
             }
         }
 
-        MenuBarExtra(isInserted: $menuBar) {
-            MenuBarContent()
-                .id(language)
-                .environment(\.locale, Locale(identifier: AppLanguage.resolved))
-                .environmentObject(store)
-        } label: {
-            MenuBarLabel()
-        }
-        .menuBarExtraStyle(.window)
     }
 }
 
@@ -155,13 +154,44 @@ enum SimulatorShutdown {
 // MARK: - 关掉窗口后点 Dock 图标重新打开
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // 轻量进程: 一开始就不显示 Dock 图标
+        if Background.launchedHidden { NSApp.setActivationPolicy(.accessory) }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppAppearance.apply(.current)
+        Background.install()
+        // 菜单栏图标和卡片
+        MenuBarPanel.install()
+        // 自动更新: 轻量进程打开窗口时才启动 (见 Background.leave)
+        if !Background.launchedHidden { Updates.shared.start() }
+        // 轻量进程没有窗口, 拿不到 openWindow: 用一个不显示的视图把它取出来
+        if Background.launchedHidden {
+            let host = NSHostingView(rootView: MainWindow.Grabber())
+            host.frame = NSRect(x: 0, y: 0, width: 1, height: 1)
+            host.layoutSubtreeIfNeeded()
+            MainWindow.grabberHost = host
+            // 已经有一个 (同一位置的) Spacious 在运行: 比如刚打开「登录时启动」时系统马上又启动了一个. 让给它
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                let me = Bundle.main.bundleURL.standardizedFileURL
+                let others = NSRunningApplication.runningApplications(withBundleIdentifier: Bundle.main.bundleIdentifier ?? "")
+                    .filter { $0.processIdentifier != getpid() && $0.bundleURL?.standardizedFileURL == me }
+                if !others.isEmpty && !Background.revealed { MainActor.assumeIsolated { Background.quit() } }
+            }
+            // 登录时启动了, 但菜单栏图标关着: 不能让应用看不见, 打开窗口
+            if !Background.menuBarShown { DispatchQueue.main.async { MainActor.assumeIsolated { _ = MainWindow.show() } } }
+        }
         // 关机 / 重启时先把模拟器关掉: 开着的 iOS 模拟器会让 macOS 多等半分钟
         NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willPowerOffNotification, object: nil, queue: nil) { _ in
             guard SimulatorShutdown.enabled, Commands.hasSimulators else { return }
             _ = Commands.run(["/usr/bin/xcrun", "simctl", "shutdown", "all"], timeout: 15)
         }
+    }
+
+    /// ⌘Q / Dock「退出」: 开着「关闭后在菜单栏继续运行」时只关窗口
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        Background.shouldTerminate() ? .terminateNow : .terminateCancel
     }
 
     /// 点 Dock 图标 (或在访达里再打开一次) 时, 没有可见窗口就把主窗口找回来
@@ -178,8 +208,10 @@ enum MainWindow {
     static var open: (() -> Void)?
 
     /// 已经有主窗口 (最小化 / 隐藏) 就把它拿到前面; 窗口被关掉了就新开一个
-    @discardableResult
+    @MainActor @discardableResult
     static func show() -> Bool {
+        if Background.launchedHidden { Background.revealed = true }
+        if NSApp.activationPolicy() != .regular { NSApp.setActivationPolicy(.regular) }
         NSApp.unhide(nil)
         if let w = NSApp.windows.first(where: { $0.canBecomeMain && !($0 is NSPanel) && $0.contentView != nil && $0.identifier?.rawValue.hasPrefix(id) == true }) {
             if w.isMiniaturized { w.deminiaturize(nil) }
@@ -191,6 +223,23 @@ enum MainWindow {
         open()
         NSApp.activate()
         return true
+    }
+
+    /// 是不是主窗口 (不算菜单栏卡片和其他小窗口)
+    static func isMain(_ w: NSWindow) -> Bool {
+        !(w is NSPanel) && w.identifier?.rawValue.hasPrefix(id) == true
+    }
+
+    static var grabberHost: NSView?
+
+    /// 不放进窗口也能取出 openWindow (body 一算就交出去)
+    struct Grabber: View {
+        @Environment(\.openWindow) private var openWindow
+        var body: some View {
+            let w = openWindow
+            MainWindow.open = MainWindow.open ?? { w(id: MainWindow.id) }
+            return Color.clear.frame(width: 1, height: 1)
+        }
     }
 
     /// 放在窗口里, 把 openWindow 交给 MainWindow
@@ -228,11 +277,15 @@ enum AppAppearance: String, CaseIterable, Identifiable {
         case .dark: return "moon"
         }
     }
+    /// 产品截图: --demo 时可以用环境变量 SPACIOUS_APPEARANCE=light|dark 指定外观, 不改真实设置
+    static var demoOverride: AppAppearance? {
+        Demo.on ? ProcessInfo.processInfo.environment["SPACIOUS_APPEARANCE"].flatMap(AppAppearance.init(rawValue:)) : nil
+    }
     static var current: AppAppearance {
-        AppAppearance(rawValue: UserDefaults.standard.string(forKey: "appearance") ?? "") ?? .system
+        demoOverride ?? AppAppearance(rawValue: UserDefaults.standard.string(forKey: "appearance") ?? "") ?? .system
     }
     static func apply(_ a: AppAppearance) {
-        UserDefaults.standard.set(a.rawValue, forKey: "appearance")
+        if demoOverride == nil { UserDefaults.standard.set(a.rawValue, forKey: "appearance") }
         switch a {
         case .system: NSApp.appearance = nil
         case .light: NSApp.appearance = NSAppearance(named: .aqua)
@@ -247,10 +300,9 @@ enum MenuBarPreview {
     static var window: NSWindow?
     static func show(store: CleanerStore) {
         let host = NSHostingView(rootView: MenuBarContent().environmentObject(store))
-        let w = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.titled, .fullSizeContentView],
+        // 和真的菜单栏卡片一样: 无边框透明窗口, 外形由 MenuBarChrome 画
+        let w = NSWindow(contentRect: NSRect(origin: .zero, size: host.fittingSize), styleMask: [.borderless],
                          backing: .buffered, defer: false)
-        w.titlebarAppearsTransparent = true
-        w.titleVisibility = .hidden
         w.title = "Spacious Menu Bar Preview"
         w.contentView = host
         w.setContentSize(host.fittingSize)
@@ -259,5 +311,16 @@ enum MenuBarPreview {
         window = w
         // 内容量好高度后再贴合一次
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { w.setContentSize(host.fittingSize) }
+    }
+}
+
+extension Scene {
+    /// 轻量进程 (--background) 启动时不开主窗口
+    func hiddenOnBackgroundLaunch() -> some Scene {
+        if #available(macOS 15.0, *) {
+            return defaultLaunchBehavior(Background.launchedHidden ? .suppressed : .automatic)
+        } else {
+            return self
+        }
     }
 }

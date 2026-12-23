@@ -6,7 +6,15 @@ enum WindowSetup {
     static let size = NSSize(width: 1220, height: 780)
 
     /// 不让系统记住上次的窗口大小, 每次都用固定大小并居中
+    @MainActor
     static func apply(to window: NSWindow) {
+        if Background.launchedHidden && !Background.revealed {
+            window.alphaValue = 0
+            window.orderOut(nil)
+            window.close()
+            return
+        }
+        window.alphaValue = 1
         window.isRestorable = false
         window.setFrameAutosaveName("")
         var h = size.height
